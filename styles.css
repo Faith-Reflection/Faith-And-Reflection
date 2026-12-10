@@ -1,12 +1,11 @@
-/* --- style block 1 --- */
 :root{
   --bg:#fcfaf6; --bg2:#f3eee3; --surface:#ffffff; --surface2:#f8f3e8;
   --ink:#1e1a13; --ink2:#5c5344; --ink3:#8a7f6d;
   --line:#e7ddc8; --gold:#9a7b2e; --gold2:#c5a253; --olive:#4a5d3a; --olive-light:#e9efe2;
-  --brown:#3b2f1e; --radius:20px; --shadow:0 12px 32px rgba(60,45,10,.08);
+  --brown:#3b2f1e; --onbrown:#f7eecb; --radius:20px; --shadow:0 12px 32px rgba(60,45,10,.08);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#131109; --bg2:#1c1910; --surface:#1e1b12; --surface2:#262114; --ink:#f2ead6; --ink2:#c9bfa8; --ink3:#9a8f78; --line:#35301f; --gold:#d4af5a; --gold2:#e8c87a; --olive:#a8bf8f; --olive-light:#222d1a; --brown:#f2ead6; --shadow:0 12px 32px rgba(0,0,0,.35); }
+  :root{ --bg:#131109; --bg2:#1c1910; --surface:#1e1b12; --surface2:#262114; --ink:#f2ead6; --ink2:#c9bfa8; --ink3:#9a8f78; --line:#35301f; --gold:#d4af5a; --gold2:#e8c87a; --olive:#a8bf8f; --olive-light:#222d1a; --brown:#f2ead6; --onbrown:#2a2113; --shadow:0 12px 32px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -20,7 +19,7 @@ img{display:block;max-width:100%}
 .topbar-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:2px;padding-bottom:6px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:15px;min-height:44px;position:relative;z-index:1;pointer-events:auto;flex:0 0 auto;order:1}
 .brand .brand-sub{display:block;font-weight:600;color:var(--ink2);font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.cross{width:36px;height:36px;border-radius:50%;background:var(--brown);color:#f7eecb;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1}
+.cross{width:36px;height:36px;border-radius:50%;background:var(--brown);color:var(--onbrown);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1}
 .nav{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-start;position:relative;z-index:1;pointer-events:auto;order:3;flex:1 1 100%;width:100%}
 .nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink2);padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;position:relative;pointer-events:auto;cursor:pointer}
 .nav a:hover{background:var(--surface2);color:var(--ink)}
@@ -73,7 +72,7 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 /* TEACHINGS */
 .teach-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px}
-.chip.active{background:var(--brown);color:#f7eecb;border-color:var(--brown)}
+.chip.active{background:var(--brown);color:var(--onbrown);border-color:var(--brown)}
 .teach-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media(max-width:720px){.teach-panel{grid-template-columns:1fr}}
 .teach-quote{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.3;font-weight:600}
@@ -92,7 +91,7 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .prayer-menu{display:flex;flex-direction:column;gap:8px}
 @media(max-width:760px){.prayer-menu{flex-direction:row;flex-wrap:wrap}.prayer-menu button{flex:1 1 44%;white-space:normal;text-align:center}}
 .prayer-menu button{text-align:left;border:1px solid var(--line);background:var(--surface);padding:14px 16px;border-radius:14px;font-weight:700}
-.prayer-menu button.active{background:var(--brown);color:#f7eecb;border-color:var(--brown)}
+.prayer-menu button.active{background:var(--brown);color:var(--onbrown);border-color:var(--brown)}
 .prayer-text{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.7;white-space:pre-line;color:var(--ink)}
 .prayer-meta{font-size:13px;color:var(--ink2);margin-top:14px}
 /* BREATHING PRAYER */
@@ -125,7 +124,7 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 @media(max-width:560px){.tl-item{grid-template-columns:40px 1fr;gap:14px}}
 .tl-dot{width:48px;height:48px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative;z-index:1;box-shadow:var(--shadow)}
 @media(max-width:560px){.tl-dot{width:40px;height:40px}}
-.tl-dot span{width:30px;height:30px;border-radius:50%;background:var(--brown);color:#f7eecb;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:15px;line-height:1}
+.tl-dot span{width:30px;height:30px;border-radius:50%;background:var(--brown);color:var(--onbrown);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:15px;line-height:1}
 @media(max-width:560px){.tl-dot span{width:24px;height:24px;font-size:13px}}
 .tl-dot.gold span{background:var(--gold)} .tl-dot.olive span{background:var(--olive)}
 .tl-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -185,12 +184,10 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .page.active{display:block;animation:pageIn .3s ease}
 @keyframes pageIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.page.active{animation:none}}
-.nav a.active{background:var(--brown);color:#f7eecb}
+.nav a.active{background:var(--brown);color:var(--onbrown)}
 a.brand{text-decoration:none;color:inherit}
 /* Pager spacing — tightened on every page (all 8 pages share .page>section + .pager) */
 .pager{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;padding-bottom:22px}
 .pager .btn{padding:6px 12px;min-height:38px;font-size:13.5px}
 @media(max-width:640px){.pager{padding-top:2px;padding-bottom:16px;gap:6px}.pager .btn{padding:5px 11px;min-height:36px;font-size:13px}}
-
-/* --- style block 2 --- */
 @media(max-width:720px){.jesus-grid{grid-template-columns:1fr !important}}

@@ -1,4 +1,3 @@
-// --- script block 1 ---
 var verses=[
  {text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",ref:"John 3:16",theme:"love"},
  {text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",ref:"Joshua 1:9",theme:"strength"},
@@ -568,8 +567,6 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('scroll',function(){ hideTip(); },{passive:true});
 window.addEventListener('resize',function(){ hideTip(); });
-
-// --- script block 2 ---
 // Page routing — each section is its own page. Tapping a page name switches
 // pages directly on the click itself, not only via the URL hash: in embedded
 // app webviews a hash change can be swallowed (or the history API restricted),
@@ -609,8 +606,6 @@ window.addEventListener('resize',function(){ hideTip(); });
   window.addEventListener('hashchange',function(){ render(fromHash()); });
   render(fromHash());
 })();
-
-// --- script block 3 ---
 // Background music — a soft solo-piano "Amazing Grace" that loops.
 // SWITCHED: the music is ON by default and the note button is an
 // OFF switch first. The old code decided what a tap meant from
