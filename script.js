@@ -606,3 +606,85 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('scroll',function(){ hideTip(); },{passive:true});
 window.addEventListener('resize',function(){ hideTip(); });
+// Prophecies sub-tabs (The Promises / Videos) and tap-to-play videos.
+// A video's YouTube player is only loaded when its cover is tapped, so the
+// page stays light; switching tabs or starting another video stops the one
+// that was playing by restoring its cover.
+(function(){
+  var frames=document.querySelectorAll('[data-video-frame]');
+  for(var i=0;i<frames.length;i++){ frames[i].setAttribute('data-cover',frames[i].innerHTML); }
+  function stopVideos(except){
+    for(var j=0;j<frames.length;j++){
+      if(frames[j]!==except&&frames[j].querySelector('iframe')){
+        frames[j].innerHTML=frames[j].getAttribute('data-cover');
+      }
+    }
+  }
+  var tabs=document.querySelectorAll('[data-prop-tab]');
+  var panels=document.querySelectorAll('[data-prop-panel]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var name=tab.getAttribute('data-prop-tab');
+      tabs.forEach(function(t){
+        var on=t===tab;
+        t.classList.toggle('active',on);
+        t.setAttribute('aria-selected',on?'true':'false');
+      });
+      panels.forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-prop-panel')===name); });
+      if(name!=='videos') stopVideos(null);
+    });
+  });
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('.video-play'):null;
+    if(!btn) return;
+    // Inside a host frame (the app preview) embedded players are blocked,
+    // so let the cover link open the video on YouTube where it will play.
+    // Opened on its own (the full site), play it right here instead.
+    if(window.top!==window.self) return;
+    e.preventDefault();
+    var frame=btn.closest('[data-video-frame]');
+    if(!frame) return;
+    stopVideos(frame);
+    var iframe=document.createElement('iframe');
+    iframe.src='https://www.youtube-nocookie.com/embed/'+btn.getAttribute('data-video-id')+'?autoplay=1&rel=0';
+    iframe.title=btn.getAttribute('data-video-title')||'Video';
+    iframe.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    iframe.setAttribute('allowfullscreen','');
+    frame.innerHTML='';
+    frame.appendChild(iframe);
+  });
+})();
+// Email list side panel — the small tab on the right edge slides the
+// signup form in from the side; the backdrop, the close button, or the
+// Escape key slides it back out.
+(function(){
+  var tab=document.getElementById('newsletterTab');
+  var panel=document.getElementById('emailPanel');
+  var backdrop=document.getElementById('newsletterBackdrop');
+  var closeBtn=document.getElementById('newsletterClose');
+  var email=document.getElementById('bd-email');
+  if(!tab||!panel||!backdrop||!closeBtn) return;
+  function openPanel(){
+    panel.classList.add('open');
+    backdrop.classList.add('open');
+    panel.setAttribute('aria-hidden','false');
+    tab.setAttribute('aria-expanded','true');
+    document.body.style.overflow='hidden';
+    window.setTimeout(function(){ if(email) email.focus(); },300);
+  }
+  function closePanel(){
+    if(!panel.classList.contains('open')) return;
+    panel.classList.remove('open');
+    backdrop.classList.remove('open');
+    panel.setAttribute('aria-hidden','true');
+    tab.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+    tab.focus();
+  }
+  tab.addEventListener('click',openPanel);
+  closeBtn.addEventListener('click',closePanel);
+  backdrop.addEventListener('click',closePanel);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
+})();
