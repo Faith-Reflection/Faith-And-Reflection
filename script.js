@@ -1,3 +1,42 @@
+// Page routing — each section is its own page. Tapping a page name switches
+// pages directly on the click itself, not only via the URL hash: in embedded
+// app webviews a hash change can be swallowed (or the history API restricted),
+// which left the nav links looking dead. The hash is still updated, best
+// effort and guarded, so deep links and back/forward keep working.
+(function(){
+  var pages=['home','today','prophecies','timeline','jesus','scripture','prayers','quiet','about'];
+  var titles={home:'Faith and Reflection — A Christian Devotion',today:"Today's Devotion — Faith and Reflection",prophecies:'Prophecies — Faith and Reflection',timeline:"God's Prophetic Timeline — Faith and Reflection",jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Scripture Verses — Faith and Reflection',prayers:'Prayers — Faith and Reflection',quiet:'Quiet Prayer — Faith and Reflection',about:'About Me — Faith and Reflection'};
+  function isPage(n){ return pages.indexOf(n)!==-1; }
+  function fromHash(){
+    var h=(window.location.hash||'').replace('#','');
+    return isPage(h)?h:'home';
+  }
+  function render(cur){
+    var all=document.querySelectorAll('.page');
+    for(var i=0;i<all.length;i++){ all[i].classList.toggle('active',all[i].getAttribute('data-page')===cur); }
+    var links=document.querySelectorAll('.nav a');
+    for(var j=0;j<links.length;j++){ links[j].classList.toggle('active',links[j].getAttribute('data-nav')===cur); }
+    document.title=titles[cur]||titles.home;
+    window.scrollTo(0,0);
+  }
+  function go(cur){
+    if(!isPage(cur)) cur='home';
+    render(cur);
+    try{ window.history.replaceState(null,'','#'+cur); }
+    catch(e){ try{ window.location.hash=cur; }catch(e2){} }
+  }
+  var navLinks=document.querySelectorAll('[data-nav]');
+  for(var k=0;k<navLinks.length;k++){
+    navLinks[k].addEventListener('click',function(e){
+      var target=this.getAttribute('data-nav');
+      if(!isPage(target)) return;
+      e.preventDefault();
+      go(target);
+    });
+  }
+  window.addEventListener('hashchange',function(){ render(fromHash()); });
+  render(fromHash());
+})();
 var verses=[
  {text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",ref:"John 3:16",theme:"love"},
  {text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",ref:"Joshua 1:9",theme:"strength"},
@@ -567,124 +606,3 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('scroll',function(){ hideTip(); },{passive:true});
 window.addEventListener('resize',function(){ hideTip(); });
-// Page routing — each section is its own page. Tapping a page name switches
-// pages directly on the click itself, not only via the URL hash: in embedded
-// app webviews a hash change can be swallowed (or the history API restricted),
-// which left the nav links looking dead. The hash is still updated, best
-// effort and guarded, so deep links and back/forward keep working.
-(function(){
-  var pages=['home','today','timeline','jesus','scripture','prayers','quiet','about'];
-  var titles={home:'Faith and Reflection — A Christian Devotion',today:"Today's Devotion — Faith and Reflection",timeline:"God's Prophetic Timeline — Faith and Reflection",jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Scripture Verses — Faith and Reflection',prayers:'Prayers — Faith and Reflection',quiet:'Quiet Prayer — Faith and Reflection',about:'About Me — Faith and Reflection'};
-  function isPage(n){ return pages.indexOf(n)!==-1; }
-  function fromHash(){
-    var h=(window.location.hash||'').replace('#','');
-    return isPage(h)?h:'home';
-  }
-  function render(cur){
-    var all=document.querySelectorAll('.page');
-    for(var i=0;i<all.length;i++){ all[i].classList.toggle('active',all[i].getAttribute('data-page')===cur); }
-    var links=document.querySelectorAll('.nav a');
-    for(var j=0;j<links.length;j++){ links[j].classList.toggle('active',links[j].getAttribute('data-nav')===cur); }
-    document.title=titles[cur]||titles.home;
-    window.scrollTo(0,0);
-  }
-  function go(cur){
-    if(!isPage(cur)) cur='home';
-    render(cur);
-    try{ window.history.replaceState(null,'','#'+cur); }
-    catch(e){ try{ window.location.hash=cur; }catch(e2){} }
-  }
-  var navLinks=document.querySelectorAll('[data-nav]');
-  for(var k=0;k<navLinks.length;k++){
-    navLinks[k].addEventListener('click',function(e){
-      var target=this.getAttribute('data-nav');
-      if(!isPage(target)) return;
-      e.preventDefault();
-      go(target);
-    });
-  }
-  window.addEventListener('hashchange',function(){ render(fromHash()); });
-  render(fromHash());
-})();
-// Background music — a soft solo-piano "Amazing Grace" that loops.
-// SWITCHED: the music is ON by default and the note button is an
-// OFF switch first. The old code decided what a tap meant from
-// audio.paused — but browsers block autoplay, so the music was
-// still paused on load, and tapping the button (to turn it OFF)
-// started it playing instead. Now the button follows the intended
-// state, musicWanted, not the blocked audio element: the button
-// starts out ON, and the first tap on it switches the music OFF
-// and cancels the pending autoplay — it never starts it. A second
-// tap turns it back on. Tapping anywhere else first still starts
-// the music, as browsers require a tap before sound can play.
-// This is separate from the Listen / read-aloud speech feature.
-(function(){
-  var btn=document.getElementById('musicToggle');
-  var audio=document.getElementById('bgMusic');
-  if(!btn||!audio) return;
-  try{ audio.volume=0.85; }catch(e){}
-  var musicWanted=true;
-  function render(){
-    btn.setAttribute('aria-pressed',musicWanted?'true':'false');
-    btn.setAttribute('aria-label',musicWanted?'Music on — tap to turn music off':'Music off — tap to play music');
-  }
-  function note(msg){ if(typeof showTtsNote==='function') showTtsNote(msg); }
-  function tryPlay(showError){
-    if(!musicWanted) return;
-    if(!audio.paused&&!audio.ended){ render(); return; }
-    var p=null;
-    try{ p=audio.play(); }catch(e){ if(showError) note("Music didn't start. Check your volume, then tap Music again."); render(); return; }
-    if(p&&typeof p.catch==='function'){
-      p.catch(function(){ render(); });
-    }
-    render();
-  }
-  function removeAutoListeners(){
-    document.removeEventListener('pointerdown',onFirstInteraction);
-    document.removeEventListener('touchstart',onFirstInteraction);
-    document.removeEventListener('click',onFirstInteraction);
-    document.removeEventListener('keydown',onFirstInteraction);
-  }
-  function onFirstInteraction(e){
-    if(!musicWanted){ removeAutoListeners(); return; }
-    // The Music button handles its own taps — don't double-toggle.
-    if(e&&e.target&&(e.target===btn||(btn.contains&&btn.contains(e.target)))) return;
-    tryPlay(false);
-    if(!audio.paused) removeAutoListeners();
-  }
-  function addAutoListeners(){
-    document.addEventListener('pointerdown',onFirstInteraction,{passive:true});
-    document.addEventListener('touchstart',onFirstInteraction,{passive:true});
-    document.addEventListener('click',onFirstInteraction);
-    document.addEventListener('keydown',onFirstInteraction);
-  }
-  btn.addEventListener('click',function(){
-    // Switched behaviour: toggle the intended state, not audio.paused.
-    musicWanted=!musicWanted;
-    if(musicWanted){
-      addAutoListeners();
-      var p=null;
-      try{ p=audio.play(); }catch(e){ note("Music didn't start. Check your volume, then tap Music again."); render(); return; }
-      if(p&&typeof p.catch==='function'){ p.catch(function(){ note("Music didn't start. Check your volume, then tap Music again."); render(); }); }
-      render();
-    }else{
-      removeAutoListeners();
-      try{ audio.pause(); }catch(e){}
-      render();
-    }
-  });
-  audio.addEventListener('play',function(){ render(); });
-  audio.addEventListener('pause',render);
-  audio.addEventListener('error',function(){ if(musicWanted) note("The music couldn't be loaded. Please try again in a moment."); render(); },true);
-  document.addEventListener('visibilitychange',function(){
-    if(!document.hidden&&musicWanted&&audio.paused) tryPlay(false);
-  });
-  // Attempt autoplay right away, and again once the page has fully loaded.
-  addAutoListeners();
-  tryPlay(false);
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',function(){ tryPlay(false); });
-  }
-  window.addEventListener('load',function(){ tryPlay(false); });
-  render();
-})();
