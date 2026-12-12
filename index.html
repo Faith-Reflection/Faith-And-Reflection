@@ -806,7 +806,40 @@
   <p class="newsletter-note">No spam — unsubscribe anytime. <a href="https://buttondown.com/refer/faithreflection" target="_blank" rel="noopener">Powered by Buttondown</a></p>
 </aside>
 
+<!-- TEN COMMANDMENTS SIDE PANEL -->
+<button type="button" class="commandments-tab" id="commandmentsTab" aria-haspopup="dialog" aria-expanded="false" aria-controls="commandmentsPanel">Ten Commandments</button>
+<div class="commandments-backdrop" id="commandmentsBackdrop"></div>
+<aside class="commandments-panel" id="commandmentsPanel" role="dialog" aria-modal="true" aria-labelledby="commandmentsPanelTitle" aria-hidden="true">
+  <button type="button" class="commandments-close" id="commandmentsClose" aria-label="Close Ten Commandments panel">&times;</button>
+  <div class="cross" aria-hidden="true">✝</div>
+  <h2 id="commandmentsPanelTitle">The Ten Commandments</h2>
+  <p class="commandments-intro">God gave these words to Moses on Mount Sinai — a way of life shaped by love for God and love for neighbour.</p>
+  <ol class="commandments-list">
+    <li>You shall have no other gods before me.</li>
+    <li>You shall not make for yourself an image, or bow down to it or worship it.</li>
+    <li>You shall not misuse the name of the Lord your God.</li>
+    <li>Remember the Sabbath day by keeping it holy.</li>
+    <li>Honour your father and your mother.</li>
+    <li>You shall not murder.</li>
+    <li>You shall not commit adultery.</li>
+    <li>You shall not steal.</li>
+    <li>You shall not give false testimony against your neighbour.</li>
+    <li>You shall not covet anything that belongs to your neighbour.</li>
+  </ol>
+  <p class="commandments-ref"><a href="https://www.biblegateway.com/passage/?search=Exodus%2020%3A1-17&amp;version=NIV" target="_blank" rel="noopener noreferrer">Exodus 20:1–17 (NIV) — read the full passage</a></p>
+  <div class="commandments-summary">
+    <b>Jesus summed them up</b>
+    <p>“‘Love the Lord your God with all your heart and with all your soul and with all your mind.’ … ‘Love your neighbour as yourself.’” — Matthew 22:37–39</p>
+  </div>
+</aside>
+
 <script src="script.js"></script>
+<!-- Data file: Verse of the Day list + daily devotions (assets/data.js).
+     When present, the page reads those lists from it (see the check just
+     before renderDevotion below). When absent — e.g. this single file on
+     its own — the built-in copies further down are used instead. -->
+<script src="assets/data.js"></script>
+
 
 
 
