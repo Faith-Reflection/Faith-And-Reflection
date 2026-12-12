@@ -674,8 +674,13 @@ teachBtns.forEach(function(btn){ btn.addEventListener('click',function(){
   teachBtns.forEach(function(b){b.classList.remove('active')}); btn.classList.add('active');
   var teachIdx=parseInt(btn.getAttribute('data-teach'),10);
   var t=teachings[teachIdx];
-  var tq=document.getElementById('teachQuote'); tq.textContent=t.quote;
-  if(t.quote.indexOf('\n')>-1){ tq.style.fontSize='21px'; tq.style.lineHeight='1.45'; } else { tq.style.fontSize=''; tq.style.lineHeight=''; }
+  var tq=document.getElementById('teachQuote');
+  // Only the Beatitudes get the coloured panel and gold “Blessed”s;
+  // the other teachings stay plain, as before.
+  document.getElementById('teachQuoteWrap').classList.toggle('is-beatitudes',teachIdx===0);
+  if(teachIdx===0){ tq.innerHTML=t.quote.split('\n').map(function(line){ return '<span class="beatitude-line">'+line.replace(/^(“?)(Blessed)/,'$1<span class="blessed-word">$2</span>')+'</span>'; }).join(''); }
+  else { tq.textContent=t.quote; }
+  if(t.quote.indexOf('\n')>-1){ tq.style.fontSize='21px'; tq.style.lineHeight='1.32'; } else { tq.style.fontSize=''; tq.style.lineHeight=''; }
   var tr=document.getElementById('teachRef'); tr.textContent=t.ref;
   tr.setAttribute('data-tip',t.quote.replace(/^“|”$/g,'')); tr.setAttribute('data-tipref',t.ref.split(' — ')[0]);
   document.getElementById('teachBody').innerHTML=t.body;
