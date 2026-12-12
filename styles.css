@@ -89,6 +89,21 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .prop-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
 .prop-panel{display:none}
 .prop-panel.active{display:block}
+/* ABOUT SUB-TABS + CONTACT */
+.about-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.about-panel{display:none}
+.about-panel.active{display:block}
+.contact-card h3{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.15;margin:8px 0 8px;font-weight:600}
+.contact-card p{color:var(--ink2);margin:0;max-width:560px}
+.contact-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;max-width:560px}
+.contact-form label{flex:1 1 100%;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.contact-form input[type="email"]{flex:1 1 240px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-family:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
+.contact-form input[type="email"]::placeholder{color:var(--ink3)}
+.contact-form input[type="email"]:focus{outline:2px solid var(--gold2);outline-offset:2px}
+.contact-form .btn{flex:0 0 auto}
+@media(max-width:560px){.contact-form{flex-direction:column}.contact-form .btn{width:100%}}
+.contact-note{font-size:12.5px;color:var(--ink3);margin-top:14px !important}
+.contact-note a{color:var(--ink2)}
 .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
 @media(max-width:760px){.video-grid{grid-template-columns:1fr}}
 .video-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
@@ -115,15 +130,27 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .prayer-menu button.active{background:var(--tan);color:var(--tan-ink);border-color:var(--tan-line)}
 .prayer-text{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.7;white-space:pre-line;color:var(--ink)}
 .prayer-meta{font-size:13px;color:var(--ink2);margin-top:14px}
-/* BREATHING PRAYER */
-.breath-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-@media(max-width:760px){.breath-wrap{grid-template-columns:1fr}}
-.breath-stage{display:grid;place-items:center;padding:28px 0}
-.breath-circle{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));display:grid;place-items:center;color:white;text-align:center;transition:transform 4s ease-in-out;box-shadow:0 20px 50px rgba(154,123,46,.35)}
-.breath-circle.inhale{transform:scale(1.28)} .breath-circle.exhale{transform:scale(.92)} .breath-circle.hold{transform:scale(1.28)}
-.breath-circle strong{font-family:"Cormorant Garamond",serif;font-size:22px;display:block;line-height:1.1}
-.breath-circle span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.9}
+/* QUIET PRAYER — A QUIET MOMENT WITH SCRIPTURE */
+.quiet-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:760px){.quiet-wrap{grid-template-columns:1fr}}
+.still-card h3{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.15;margin:6px 0 8px;font-weight:600}
+.still-intro{color:var(--ink2);font-size:15px;margin:0}
+.still-body{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);transition:opacity .25s ease}
+.still-body.fading{opacity:0}
+@media (prefers-reduced-motion: reduce){.still-body{transition:none}}
+.still-verse{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,2.6vw,29px);line-height:1.35;font-weight:600;margin:0 0 12px;min-height:118px}
+@media(max-width:760px){.still-verse{min-height:0}}
+.still-pray{background:var(--olive-light);border-radius:14px;padding:16px 18px;margin-top:18px}
+.still-pray b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.still-pray p{margin:6px 0 0;color:var(--ink2);font-size:15.5px;line-height:1.6}
+.still-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.still-dots{display:flex;gap:6px}
+.still-dots span{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.still-dots span.active{background:var(--gold)}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.still-card .controls .btn{flex:1 1 auto}
+.still-card .btn:disabled{opacity:.45;cursor:default}
+.still-card .btn:disabled:active{transform:none}
 /* JOURNAL */
 textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:inherit;font-size:16px;line-height:1.6;background:var(--surface);color:var(--ink);resize:vertical}
 textarea:focus{outline:2px solid var(--gold2);outline-offset:2px}
@@ -134,6 +161,8 @@ footer{padding:16px 0 20px;border-top:1px solid var(--line)}
 footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .footer-byline{font-family:"Cormorant Garamond",serif;font-size:19px;font-style:italic;color:var(--ink2);margin:10px 0 0}
 .footer-copyright{font-size:13px;color:var(--ink2);margin:14px 0 0}
+.footer-share{font-size:13.5px;color:var(--ink2);margin:14px 0 0;max-width:640px}
+.footer-share a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 /* EMAIL LIST SIGNUP (Buttondown) — side panel */
 .newsletter-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown);color:var(--onbrown);border:1px solid var(--tan-line);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22)}
 .newsletter-tab:hover,.newsletter-tab:focus-visible{background:var(--gold);color:#fff;outline:none}
@@ -215,6 +244,28 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 /* TOP ACTIONS */
 .top-actions{display:flex;align-items:center;gap:8px;flex:none;order:2;margin-left:auto}
 @media(max-width:640px){.top-actions{order:2;margin-left:auto;gap:4px}}
+/* HOME — welcome, today's devotion preview, guide to the pages */
+.page>.home-block{padding:44px 0}
+@media(max-width:640px){.page>.home-block{padding:34px 0}}
+.home-welcome p{color:var(--ink2);font-size:16.5px;margin:0 0 14px;max-width:600px}
+.home-welcome p:last-child{margin-bottom:0}
+.home-begin{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.home-begin a{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+.home-begin a:hover{border-color:var(--gold2);color:var(--gold)}
+.home-preview h3,.home-prayer h3{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.15;margin:8px 0 6px;font-weight:600}
+.home-preview .scripture-box{margin:16px 0 18px}
+.home-prayer{background:var(--olive-light);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.home-prayer p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.55;font-style:italic;margin:0;color:var(--ink)}
+.home-prayer .btn{margin-top:18px}
+.guide-list{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:24px}
+@media(max-width:760px){.guide-list{grid-template-columns:1fr}}
+.guide-item{display:flex;align-items:center;gap:14px;padding:16px 10px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px;border-radius:8px}
+.guide-item:hover{background:var(--surface2)}
+.guide-item:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.guide-item .guide-text{flex:1;min-width:0}
+.guide-item .guide-title{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.15;font-weight:600;display:block}
+.guide-item .guide-desc{display:block;color:var(--ink2);font-size:14.5px;line-height:1.5;margin-top:3px}
+.guide-item .guide-arrow{color:var(--gold);font-size:20px;flex:none}
 /* MULTI-PAGE VIEWS — each section is its own page */
 .page{display:none}
 .page.active{display:block;animation:pageIn .3s ease}
