@@ -4,19 +4,19 @@
 // which left the nav links looking dead. The hash is still updated, best
 // effort and guarded, so deep links and back/forward keep working.
 (function(){
-  var pages=['home','today','prophecies','timeline','jesus','scripture','prayers','quiet','about'];
-  var titles={home:'Faith and Reflection — Daily Christian Devotion & Bible Verses',today:'Daily Christian Devotion — Faith and Reflection',prophecies:'Bible Prophecies Fulfilled in Jesus — Faith and Reflection',timeline:"Bible Timeline: God's Prophetic Story — Faith and Reflection",jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Bible Verses for Hope, Peace & Strength — Faith and Reflection',prayers:'Christian Prayers for Peace, Healing & Gratitude — Faith and Reflection',quiet:"Quiet Prayer & God's Promises — Faith and Reflection",about:'About This Christian Devotion — Faith and Reflection'};
+  var pages=['home','today','prophecies','timeline','rapture','jesus','scripture','prayers','about'];
+  var titles={home:'Faith and Reflection — Daily Christian Devotion & Bible Verses',today:'Daily Christian Devotion — Faith and Reflection',prophecies:'Bible Prophecies Fulfilled in Jesus — Faith and Reflection',timeline:"Bible Timeline: God's Prophetic Story — Faith and Reflection",rapture:'The Rapture: Caught Up to Meet the Lord — Faith and Reflection',jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Bible Verses for Hope, Peace & Strength — Faith and Reflection',prayers:'Christian Prayers for Peace, Healing & Gratitude — Faith and Reflection',about:'About This Christian Devotion — Faith and Reflection'};
   // A short, honest description for each page, kept in step with the title so
   // search results, bookmarks, and shared links describe the page being viewed.
   var descriptions={
-    home:'A quiet Christian devotion site with a daily Bible verse and devotion, teachings of Jesus, prayers, prophecies, and Scripture for hope, peace, and strength.',
+    home:'A quiet Christian devotion site with a daily Bible verse and devotion, teachings of Jesus, prayers, prophecies, the rapture, and Scripture for hope, peace, and strength.',
     today:'A short daily Christian devotion with a Bible passage, a reflection, and a prayer — a new reading takes its place each morning.',
     prophecies:'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.',
     timeline:"God's one story from Genesis to Revelation: creation, the covenants, the prophets, Jesus, and the kingdom still to come.",
+    rapture:'The rapture in Scripture — caught up to meet the Lord, our blessed hope — with the key passages to read, hear aloud, and be encouraged by.',
     jesus:'The teachings of Jesus in His own words — the Beatitudes, loving your neighbour, forgiveness, and the way of the kingdom.',
     scripture:'Bible verses for what you are carrying — hope, peace, strength, love, and gratitude — to read, hear aloud, and carry with you.',
-    prayers:'Well-known Christian prayers for morning and evening, anxiety and healing, gratitude and surrender, including the Lord’s Prayer and Psalm 23.',
-    quiet:'A quiet place to rest in God’s promises one at a time, reflect on a gentle prompt, and receive a benediction.',
+    prayers:'Well-known Christian prayers for morning and evening, anxiety and healing, gratitude and surrender, including the Lord’s Prayer and Psalm 23 — plus Quiet Prayer, to rest in God’s promises.',
     about:'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the email list to stay in touch.'
   };
   function setMeta(selector,attr,value){
@@ -27,6 +27,7 @@
   function fromHash(){
     var h=(window.location.hash||'').replace('#','');
     if(h==='contact') return 'about';
+    if(h==='quiet') return 'prayers';
     return isPage(h)?h:'home';
   }
   function render(cur){
@@ -1117,6 +1118,47 @@ window.addEventListener('resize',function(){ hideTip(); });
   closeBtn.addEventListener('click',closePanel);
   backdrop.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
+})();
+// Prayers sub-tabs — Well-Known Prayers and Quiet Prayer. Quiet Prayer used
+// to be its own top-level tab; it now lives here under Prayers, and #quiet
+// still opens Prayers straight on it so older links keep working.
+(function(){
+  var tabs=document.querySelectorAll('[data-prayers-tab]');
+  var panels=document.querySelectorAll('[data-prayers-panel]');
+  if(!tabs.length) return;
+  function show(name,updateHash){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('data-prayers-tab')===name;
+      t.classList.toggle('active',on);
+      t.setAttribute('aria-selected',on?'true':'false');
+    });
+    panels.forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-prayers-panel')===name); });
+    var title=name==='quiet'?"Quiet Prayer & God's Promises — Faith and Reflection":'Christian Prayers for Peace, Healing & Gratitude — Faith and Reflection';
+    var desc=name==='quiet'?'A quiet place to rest in God’s promises one at a time, reflect on a gentle prompt, and receive a benediction.':'Well-known Christian prayers for morning and evening, anxiety and healing, gratitude and surrender, including the Lord’s Prayer and Psalm 23 — plus Quiet Prayer, to rest in God’s promises.';
+    document.title=title;
+    ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',desc);});
+    ['meta[property="og:title"]','meta[name="twitter:title"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',title);});
+    var ogUrl=document.querySelector('meta[property="og:url"]');
+    if(ogUrl) ogUrl.setAttribute('content','https://faithandreflection.com/#'+(name==='quiet'?'quiet':'prayers'));
+    if(updateHash){
+      try{ window.history.replaceState(null,'',name==='quiet'?'#quiet':'#prayers'); }catch(e){}
+    }
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){ show(tab.getAttribute('data-prayers-tab'),true); });
+  });
+  function fromHash(){
+    var h=(window.location.hash||'').replace('#','');
+    if(h==='quiet') show('quiet',false);
+    else if(h==='prayers') show('well-known',false);
+  }
+  window.addEventListener('hashchange',fromHash);
+  // Links to Prayers start on Well-Known Prayers, unless a link asks for
+  // Quiet Prayer by name (the homepage "weary" link does).
+  document.querySelectorAll('[data-nav="prayers"]').forEach(function(link){
+    link.addEventListener('click',function(){ show(link.getAttribute('data-open-prayers')||'well-known',true); });
+  });
+  fromHash();
 })();
 // About sub-tabs — About Me and Contact. Contact holds the email-list
 // signup and the contact@faithandreflection.com address.

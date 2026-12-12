@@ -23,7 +23,7 @@ img{display:block;max-width:100%}
 .nav{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-start;position:relative;z-index:1;pointer-events:auto;order:3;flex:1 1 100%;width:100%}
 .nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink2);padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;position:relative;pointer-events:auto;cursor:pointer}
 .nav a:hover{background:var(--surface2);color:var(--ink)}
-@media(max-width:640px){.topbar .wrap{padding-left:12px;padding-right:12px}.topbar-in{flex-wrap:wrap;gap:6px}.topbar .brand{gap:6px;font-size:13px;min-height:40px;flex:0 1 auto;min-width:0}.topbar .brand .brand-sub{display:block;white-space:nowrap;font-size:9px;letter-spacing:.07em}.topbar .cross{width:28px;height:28px;font-size:17px;flex:none}.nav{order:3;width:100%;flex:1 1 100%;flex-wrap:nowrap;overflow:visible;justify-content:flex-start;gap:0;padding-bottom:2px}.nav a{flex:0 0 auto;white-space:nowrap;padding:6px 1.5px;font-size:9px;min-height:36px}}
+@media(max-width:640px){.topbar .wrap{padding-left:12px;padding-right:12px}.topbar-in{flex-wrap:wrap;gap:6px}.topbar .brand{gap:6px;font-size:13px;min-height:40px;flex:0 1 auto;min-width:0}.topbar .brand .brand-sub{display:block;white-space:nowrap;font-size:9px;letter-spacing:.07em}.topbar .cross{width:28px;height:28px;font-size:17px;flex:none}.nav{order:3;width:100%;flex:1 1 100%;flex-wrap:wrap;overflow:visible;justify-content:flex-start;gap:2px;padding-bottom:2px}.nav a{flex:0 0 auto;white-space:nowrap;padding:6px 7px;font-size:10.5px;min-height:36px}}
 /* HERO */
 .hero{position:relative;overflow:hidden;width:100%}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
@@ -60,6 +60,20 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .btn.secondary{background:var(--surface);color:var(--ink)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:white}
 .btn:active{transform:scale(.98)}
+/* Copy this prayer — gentle tan hover, matching the selected-tab tan */
+#copyPrayerBtn{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+#copyPrayerBtn:hover{background:var(--tan);color:var(--tan-ink);border-color:var(--tan-line);transform:translateY(-1px);box-shadow:0 6px 16px rgba(60,45,10,.14)}
+#copyPrayerBtn:focus-visible{background:var(--tan);color:var(--tan-ink);border-color:var(--tan-line);outline:2px solid var(--gold2);outline-offset:2px}
+#copyPrayerBtn:active{transform:translateY(0) scale(.98)}
+@media (prefers-reduced-motion:reduce){#copyPrayerBtn{transition:none}#copyPrayerBtn:hover{transform:none}}
+/* Next / back buttons — page-bottom pager links and the Quiet Prayer
+   Previous / Next promise buttons. A softer hover than Copy: a pale wash
+   of the same tan, eased in slowly, with only a whisper of lift/shadow. */
+.pager .btn,#stillPrev,#stillNext{transition:background-color .28s ease,color .28s ease,border-color .28s ease,transform .28s ease,box-shadow .28s ease}
+.pager .btn:hover,#stillPrev:hover:not(:disabled),#stillNext:hover:not(:disabled){background:color-mix(in srgb,var(--tan) 42%,var(--surface));color:var(--ink);border-color:color-mix(in srgb,var(--tan-line) 55%,var(--line));transform:translateY(-1px);box-shadow:0 4px 12px rgba(60,45,10,.10)}
+.pager .btn:focus-visible,#stillPrev:focus-visible:not(:disabled),#stillNext:focus-visible:not(:disabled){background:color-mix(in srgb,var(--tan) 42%,var(--surface));color:var(--ink);border-color:color-mix(in srgb,var(--tan-line) 55%,var(--line));outline:2px solid var(--gold2);outline-offset:2px}
+.pager .btn:active,#stillPrev:active:not(:disabled),#stillNext:active:not(:disabled){transform:translateY(0) scale(.98);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.pager .btn,#stillPrev,#stillNext{transition:none}.pager .btn:hover,#stillPrev:hover:not(:disabled),#stillNext:hover:not(:disabled){transform:none}}
 .date-line{font-size:13px;color:var(--ink2);font-weight:600}
 /* DEVOTION */
 .devotion-body p{color:var(--ink2);font-size:16px}
@@ -93,6 +107,11 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .about-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
 .about-panel{display:none}
 .about-panel.active{display:block}
+/* PRAYERS SUB-TABS — WELL-KNOWN PRAYERS + QUIET PRAYER */
+.prayers-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.prayers-panel{display:none}
+.prayers-panel.active{display:block}
+.prayers-panel-title{font-family:"Cormorant Garamond",serif;font-size:32px;line-height:1.1;margin:20px 0 8px;font-weight:600}
 .contact-card h3{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.15;margin:8px 0 8px;font-weight:600}
 .contact-card p{color:var(--ink2);margin:0;max-width:560px}
 .contact-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;max-width:560px}
@@ -274,7 +293,7 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 @media (prefers-reduced-motion: reduce){.page.active{animation:none}}
 .nav a.active{background:var(--tan);color:var(--tan-ink)}
 a.brand{text-decoration:none;color:inherit}
-/* Pager spacing — tightened on every page (all 8 pages share .page>section + .pager) */
+/* Pager spacing — tightened on every page (all pages share .page>section + .pager) */
 .pager{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;padding-bottom:22px}
 .pager .btn{padding:6px 12px;min-height:38px;font-size:13.5px}
 @media(max-width:640px){.pager{padding-top:2px;padding-bottom:16px;gap:6px}.pager .btn{padding:5px 11px;min-height:36px;font-size:13px}}
