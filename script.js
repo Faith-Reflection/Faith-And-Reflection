@@ -1118,8 +1118,9 @@ window.addEventListener('resize',function(){ hideTip(); });
   backdrop.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
 })();
-// About sub-tabs — About Me and Contact. Contact is the email-list signup
-// (no public email address). #contact opens About straight on Contact.
+// About sub-tabs — About Me and Contact. Contact holds the email-list
+// signup and the contact@faithandreflection.com address.
+// #contact opens About straight on Contact.
 (function(){
   var tabs=document.querySelectorAll('[data-about-tab]');
   var panels=document.querySelectorAll('[data-about-panel]');
