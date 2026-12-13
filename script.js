@@ -63,6 +63,7 @@
   window.addEventListener('hashchange',function(){ render(fromHash()); });
   render(fromHash());
 })();
+
 var verses=[
  {text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",ref:"John 3:16",theme:"love"},
  {text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",ref:"Joshua 1:9",theme:"strength"},
@@ -1389,11 +1390,10 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('scroll',function(){ hideTip(); },{passive:true});
 window.addEventListener('resize',function(){ hideTip(); });
-// Prophecies sub-tabs (The Promises / End Time Prophecies / Videos)
-// and tap-to-play videos.
-// A video's YouTube player is only loaded when its cover is tapped, so the
-// page stays light; switching tabs or starting another video stops the one
-// that was playing by restoring its cover.
+
+// Prophecies sub-tabs (The Promises / End Time Prophecies / Videos).
+// Switching tabs stops the embedded video by restoring its frame markup,
+// which reloads the player.
 (function(){
   var frames=document.querySelectorAll('[data-video-frame]');
   for(var i=0;i<frames.length;i++){ frames[i].setAttribute('data-cover',frames[i].innerHTML); }
@@ -1407,8 +1407,8 @@ window.addEventListener('resize',function(){ hideTip(); });
   var tabs=document.querySelectorAll('[data-prop-tab]');
   var panels=document.querySelectorAll('[data-prop-panel]');
   function applyTitle(name){
-    var title=name==='videos'?'Bible Prophecy Videos — Faith and Reflection':name==='end-times'?'End Time Prophecies — Faith and Reflection':'Bible Prophecies Fulfilled in Jesus — Faith and Reflection';
-    var desc=name==='videos'?'Short animated BibleProject videos on the prophets, the promised Messiah, and the book of Isaiah.':name==='end-times'?'Bible prophecies about the end times — birth pains, the gospel to all nations, Christ’s return as King, and the world made new.':'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.';
+    var title=name==='videos'?'Prophecy Video — Faith and Reflection':name==='end-times'?'End Time Prophecies — Faith and Reflection':'Bible Prophecies Fulfilled in Jesus — Faith and Reflection';
+    var desc=name==='videos'?'A short video to watch and sit with, in the Prophecies section of Faith and Reflection.':name==='end-times'?'Bible prophecies about the end times — birth pains, the gospel to all nations, Christ’s return as King, and the world made new.':'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus a short video.';
     document.title=title;
     ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',desc);});
     ['meta[property="og:title"]','meta[name="twitter:title"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',title);});
@@ -1433,28 +1433,8 @@ window.addEventListener('resize',function(){ hideTip(); });
       if(open) applyTitle(open.getAttribute('data-prop-tab'));
     });
   });
-  document.addEventListener('click',function(e){
-    var btn=e.target.closest?e.target.closest('.video-play'):null;
-    if(!btn) return;
-    // Inside a host frame (the app preview) embedded players are blocked,
-    // so let the cover link open the video on YouTube where it will play.
-    // Opened on its own (the full site), play it right here instead.
-    if(window.top!==window.self) return;
-    e.preventDefault();
-    var frame=btn.closest('[data-video-frame]');
-    if(!frame) return;
-    stopVideos(frame);
-    var iframe=document.createElement('iframe');
-    iframe.src='https://www.youtube-nocookie.com/embed/'+btn.getAttribute('data-video-id')+'?autoplay=1&rel=0';
-    iframe.title=btn.getAttribute('data-video-title')||'Video';
-    iframe.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-    iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
-    iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-    iframe.setAttribute('allowfullscreen','');
-    frame.innerHTML='';
-    frame.appendChild(iframe);
-  });
 })();
+
 // Email list side panel — the small tab on the right edge slides the
 // signup form in from the side; the backdrop, the close button, or the
 // Escape key slides it back out.
@@ -1487,6 +1467,7 @@ window.addEventListener('resize',function(){ hideTip(); });
   backdrop.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
 })();
+
 // Ten Commandments side panel — the small tab on the left edge slides the
 // commandments in from that side; the backdrop, the close button, or the
 // Escape key slides it back out.
@@ -1518,6 +1499,7 @@ window.addEventListener('resize',function(){ hideTip(); });
   backdrop.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
 })();
+
 // Prayers sub-tabs — Well-Known Prayers and Quiet Prayer. Quiet Prayer used
 // to be its own top-level tab; it now lives here under Prayers, and #quiet
 // still opens Prayers straight on it so older links keep working.
@@ -1559,6 +1541,7 @@ window.addEventListener('resize',function(){ hideTip(); });
   });
   fromHash();
 })();
+
 // About sub-tabs — About Me and Contact. Contact holds the email-list
 // signup and the contact@faithandreflection.com address.
 // #contact opens About straight on Contact.
