@@ -1389,7 +1389,8 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('scroll',function(){ hideTip(); },{passive:true});
 window.addEventListener('resize',function(){ hideTip(); });
-// Prophecies sub-tabs (The Promises / Videos) and tap-to-play videos.
+// Prophecies sub-tabs (The Promises / End Time Prophecies / Videos)
+// and tap-to-play videos.
 // A video's YouTube player is only loaded when its cover is tapped, so the
 // page stays light; switching tabs or starting another video stops the one
 // that was playing by restoring its cover.
@@ -1406,8 +1407,8 @@ window.addEventListener('resize',function(){ hideTip(); });
   var tabs=document.querySelectorAll('[data-prop-tab]');
   var panels=document.querySelectorAll('[data-prop-panel]');
   function applyTitle(name){
-    var title=name==='videos'?'Bible Prophecy Videos — Faith and Reflection':'Bible Prophecies Fulfilled in Jesus — Faith and Reflection';
-    var desc=name==='videos'?'Short animated BibleProject videos on the prophets, the promised Messiah, and the book of Isaiah.':'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.';
+    var title=name==='videos'?'Bible Prophecy Videos — Faith and Reflection':name==='end-times'?'End Time Prophecies — Faith and Reflection':'Bible Prophecies Fulfilled in Jesus — Faith and Reflection';
+    var desc=name==='videos'?'Short animated BibleProject videos on the prophets, the promised Messiah, and the book of Isaiah.':name==='end-times'?'Bible prophecies about the end times — birth pains, the gospel to all nations, Christ’s return as King, and the world made new.':'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.';
     document.title=title;
     ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',desc);});
     ['meta[property="og:title"]','meta[name="twitter:title"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',title);});
@@ -1422,7 +1423,7 @@ window.addEventListener('resize',function(){ hideTip(); });
       });
       panels.forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-prop-panel')===name); });
       applyTitle(name);
-      if(name!=='videos') stopVideos(null);
+      stopVideos(null);
     });
   });
   // Coming back to Prophecies keeps the title matching the sub-tab left open.
