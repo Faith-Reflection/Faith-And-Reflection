@@ -63,7 +63,6 @@
   window.addEventListener('hashchange',function(){ render(fromHash()); });
   render(fromHash());
 })();
-
 var verses=[
  {text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",ref:"John 3:16",theme:"love"},
  {text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",ref:"Joshua 1:9",theme:"strength"},
@@ -1390,7 +1389,6 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('scroll',function(){ hideTip(); },{passive:true});
 window.addEventListener('resize',function(){ hideTip(); });
-
 // Prophecies sub-tabs (The Promises / End Time Prophecies / Videos).
 // Switching tabs stops the embedded video by restoring its frame markup,
 // which reloads the player.
@@ -1434,7 +1432,6 @@ window.addEventListener('resize',function(){ hideTip(); });
     });
   });
 })();
-
 // Email list side panel — the small tab on the right edge slides the
 // signup form in from the side; the backdrop, the close button, or the
 // Escape key slides it back out.
@@ -1467,7 +1464,6 @@ window.addEventListener('resize',function(){ hideTip(); });
   backdrop.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
 })();
-
 // Ten Commandments side panel — the small tab on the left edge slides the
 // commandments in from that side; the backdrop, the close button, or the
 // Escape key slides it back out.
@@ -1499,7 +1495,6 @@ window.addEventListener('resize',function(){ hideTip(); });
   backdrop.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
 })();
-
 // Prayers sub-tabs — Well-Known Prayers and Quiet Prayer. Quiet Prayer used
 // to be its own top-level tab; it now lives here under Prayers, and #quiet
 // still opens Prayers straight on it so older links keep working.
@@ -1541,7 +1536,6 @@ window.addEventListener('resize',function(){ hideTip(); });
   });
   fromHash();
 })();
-
 // About sub-tabs — About Me and Contact. Contact holds the email-list
 // signup and the contact@faithandreflection.com address.
 // #contact opens About straight on Contact.
@@ -1581,4 +1575,368 @@ window.addEventListener('resize',function(){ hideTip(); });
     link.addEventListener('click',function(){ show('about-me',false); });
   });
   fromHash();
+})();
+// A little quiet life. Everything in this script is decoration layered over
+// the page as it already worked: a greeting for the time of day, dawn light
+// drifting in the hero, a reading-progress thread, soft transitions when
+// verses/prayers/teachings change, lamplight that follows the cursor across
+// cards, the Beatitudes lit one at a time, and a timeline that fills in as
+// you read. It all stands down for reduced-motion and data-saver settings,
+// pauses when off-screen or in a hidden tab, and stores nothing.
+(function(){
+  var reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var finePointer=!!(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var saveData=!!(navigator.connection&&navigator.connection.saveData);
+
+  // ---- A greeting for the time of day, beside today's date in the hero ----
+  var heroDate=document.getElementById('heroDate');
+  if(heroDate&&heroDate.textContent&&heroDate.textContent!=='Today'){
+    var hour=new Date().getHours();
+    var greeting=hour<5?'Peace in the night':hour<12?'Good morning':hour<17?'Good afternoon':hour<21?'Good evening':'Peace in the night';
+    // On a phone the full date would wrap the pill onto two lines, so the
+    // hero shows the short form there (the Verse of the Day keeps it full).
+    var dateText=(window.matchMedia&&window.matchMedia('(max-width: 640px)').matches)
+      ? new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})
+      : heroDate.textContent;
+    heroDate.textContent=greeting+' · '+dateText;
+  }
+
+  // ---- Light that shifts quietly with the time of day ----
+  // The hero glow follows the sun across the sky — low and warm at dawn,
+  // high and pale at midday, golden again in the evening — and after dark
+  // it cools to moonlight. Colour and strength are blended between the
+  // stops below and refreshed once a minute, so the change is never seen
+  // happening; the page simply feels like the hour it is.
+  (function(){
+    var root=document.documentElement;
+    // [hour, red, green, blue, glow strength]
+    var stops=[
+      [0,126,154,214,.16],[5,126,154,214,.16],[6.5,255,176,102,.3],
+      [9,255,226,160,.16],[15.5,255,226,160,.16],[17.5,255,166,88,.3],
+      [19,214,132,112,.22],[20.5,126,154,214,.16],[24,126,154,214,.16]
+    ];
+    function blend(hour){
+      for(var i=1;i<stops.length;i++){
+        if(hour<=stops[i][0]){
+          var a=stops[i-1],b=stops[i],t=(hour-a[0])/(b[0]-a[0]);
+          return [1,2,3,4].map(function(k){ return a[k]+(b[k]-a[k])*t; });
+        }
+      }
+      return stops[stops.length-1].slice(1);
+    }
+    function updateDaylight(){
+      var now=new Date();
+      var hour=now.getHours()+now.getMinutes()/60;
+      var c=blend(hour);
+      // The sun crosses between 6am and 6pm; the moon takes the same path
+      // through the night. Height follows a gentle arc.
+      var day=hour>=6&&hour<18;
+      var t=day?(hour-6)/12:(((hour+6)%24)/12);
+      root.style.setProperty('--sun-x',(12+76*t).toFixed(1)+'%');
+      root.style.setProperty('--sun-y',(42-Math.sin(Math.PI*t)*30).toFixed(1)+'%');
+      root.style.setProperty('--daylight-rgb',
+        Math.round(c[0])+' '+Math.round(c[1])+' '+Math.round(c[2]));
+      root.style.setProperty('--daylight-alpha',c[3].toFixed(3));
+      root.setAttribute('data-daypart',
+        hour<5?'night':hour<8?'dawn':hour<16.5?'day':
+        hour<18.5?'golden':hour<20?'dusk':'night');
+    }
+    updateDaylight();
+    // Let the first setting land as-is; only later minutes ease across.
+    window.requestAnimationFrame(function(){
+      window.requestAnimationFrame(function(){ root.classList.add('daylight-ready'); });
+    });
+    window.setInterval(updateDaylight,60000);
+    document.addEventListener('visibilitychange',function(){
+      if(!document.hidden) updateDaylight();
+    });
+  })();
+
+  // ---- Verses fade in slowly as you come to them ----
+  // Each verse starts softened and settles to full strength over about a
+  // second as it nears the screen; the one resting near the middle of the
+  // screen is lit a little warmer than the rest, in the daylight colour
+  // above. Reveal happens once — a verse never fades back out.
+  if(!reduced&&'IntersectionObserver' in window){
+    var revealObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.01,rootMargin:'0px 0px 15% 0px'});
+    var nearObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        entry.target.classList.toggle('is-near',entry.isIntersecting);
+      });
+    },{threshold:0,rootMargin:'-42% 0px -42% 0px'});
+    function tagVerse(el,index){
+      if(!el||el.classList.contains('reveal-verse')) return;
+      el.classList.add('reveal-verse');
+      // Cards sit two to a row; let the second follow the first by a beat.
+      if(el.classList.contains('verse-card')&&index%2===1){
+        el.style.setProperty('--reveal-delay','90ms');
+      }
+      revealObserver.observe(el);
+      nearObserver.observe(el);
+    }
+    document.querySelectorAll('.verse-card,.scripture-box,.votd,.still-verse')
+      .forEach(function(el,i){ tagVerse(el,i); });
+    // Filtering the Scripture page rebuilds its cards; tag the new ones too.
+    var verseList=document.getElementById('verseList');
+    if(verseList&&'MutationObserver' in window){
+      new MutationObserver(function(){
+        verseList.querySelectorAll('.verse-card')
+          .forEach(function(el,i){ tagVerse(el,i); });
+      }).observe(verseList,{childList:true});
+    }
+  }
+
+  // ---- Soft entrances when content changes under the reader's tap ----
+  // These listeners are registered after the page's own handlers, so the
+  // new words are already in place when the animation runs.
+  function gentleIn(el,delay){
+    if(reduced||!el||!el.animate) return;
+    el.animate(
+      [{opacity:'0',transform:'translateY(9px)'},{opacity:'1',transform:'translateY(0)'}],
+      {duration:480,delay:delay||0,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'}
+    );
+  }
+  function onTap(id,fn){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener('click',fn);
+  }
+  onTap('nextVerseBtn',function(){
+    gentleIn(document.getElementById('votdText'),0);
+    gentleIn(document.getElementById('votdRef'),70);
+  });
+  onTap('newPromptBtn',function(){ gentleIn(document.getElementById('promptText'),0); });
+  var themeFilters=document.getElementById('themeFilters');
+  if(themeFilters) themeFilters.addEventListener('click',function(e){
+    if(!e.target||e.target.tagName!=='BUTTON') return;
+    var cards=document.querySelectorAll('#verseList .verse-card');
+    for(var i=0;i<cards.length;i++) gentleIn(cards[i],Math.min(i,9)*55);
+  });
+  document.querySelectorAll('[data-teach]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      gentleIn(document.getElementById('teachQuote'),0);
+      gentleIn(document.getElementById('teachBody'),80);
+      gentleIn(document.getElementById('teachApply'),140);
+    });
+  });
+  document.querySelectorAll('[data-prayer]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      gentleIn(document.getElementById('prayerTitle'),0);
+      gentleIn(document.getElementById('prayerText'),70);
+    });
+  });
+  // Sub-tab panels (Prophecies / Prayers / About) ease in the same way;
+  // the video panel is left alone so the player is never disturbed.
+  [['data-prop-tab','data-prop-panel'],['data-prayers-tab','data-prayers-panel'],['data-about-tab','data-about-panel']].forEach(function(pair){
+    document.querySelectorAll('['+pair[0]+']').forEach(function(tab){
+      tab.addEventListener('click',function(){
+        var name=tab.getAttribute(pair[0]);
+        if(name==='videos') return;
+        gentleIn(document.querySelector('['+pair[1]+'="'+name+'"]'),0);
+      });
+    });
+  });
+
+  // ---- Lamplight following the cursor across cards ----
+  if(finePointer&&!reduced){
+    var spotEvent=null,spotQueued=false;
+    document.addEventListener('pointermove',function(e){
+      spotEvent=e;
+      if(spotQueued) return;
+      spotQueued=true;
+      window.requestAnimationFrame(function(){
+        spotQueued=false;
+        if(!spotEvent||!spotEvent.target||!spotEvent.target.closest) return;
+        var card=spotEvent.target.closest('.card,.verse-card,.tl-card');
+        if(!card) return;
+        var rect=card.getBoundingClientRect();
+        card.style.setProperty('--mx',(spotEvent.clientX-rect.left)+'px');
+        card.style.setProperty('--my',(spotEvent.clientY-rect.top)+'px');
+      });
+    },{passive:true});
+  }
+
+  // ---- Reading-progress thread, back-to-top, and the filling timeline ----
+  var progress=document.createElement('div');
+  progress.id='scrollProgress';
+  progress.setAttribute('aria-hidden','true');
+  document.body.appendChild(progress);
+  var backTop=document.createElement('button');
+  backTop.id='backToTop';
+  backTop.type='button';
+  backTop.setAttribute('aria-label','Back to top');
+  backTop.innerHTML='<span aria-hidden="true">↑</span>';
+  backTop.hidden=true;
+  document.body.appendChild(backTop);
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+  });
+  var timeline=document.querySelector('.timeline');
+  var tlItems=timeline?timeline.querySelectorAll('.tl-item'):[];
+  function updateScroll(){
+    var doc=document.documentElement;
+    var max=doc.scrollHeight-window.innerHeight;
+    var ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    progress.style.transform='scaleX('+ratio+')';
+    var shouldShow=window.scrollY>650;
+    if(shouldShow&&backTop.hidden){
+      backTop.hidden=false;
+      if(!reduced&&backTop.animate){
+        backTop.animate(
+          [{opacity:'0',transform:'translateY(10px)'},{opacity:'1',transform:'translateY(0)'}],
+          {duration:320,easing:'ease-out'}
+        );
+      }
+    }else if(!shouldShow&&!backTop.hidden){
+      backTop.hidden=true;
+    }
+    if(timeline){
+      var rect=timeline.getBoundingClientRect();
+      if(rect.height>0){
+        // The gold thread reaches as far as the reader's eye has travelled:
+        // a line about two-thirds down the screen.
+        var reach=window.innerHeight*0.66-rect.top;
+        var fill=Math.min(rect.height-16,Math.max(0,reach));
+        timeline.style.setProperty('--tl-fill',fill+'px');
+        for(var i=0;i<tlItems.length;i++){
+          var itemTop=tlItems[i].getBoundingClientRect().top;
+          tlItems[i].classList.toggle('is-passed',itemTop<window.innerHeight*0.66);
+        }
+      }
+    }
+  }
+  var scrollQueued=false;
+  function queueScroll(){
+    if(scrollQueued) return;
+    scrollQueued=true;
+    window.requestAnimationFrame(function(){ scrollQueued=false; updateScroll(); });
+  }
+  window.addEventListener('scroll',queueScroll,{passive:true});
+  window.addEventListener('resize',queueScroll);
+  window.addEventListener('hashchange',function(){ window.setTimeout(updateScroll,60); });
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('[data-nav]')){
+      window.setTimeout(updateScroll,60);
+    }
+  });
+  updateScroll();
+
+  // ---- The Beatitudes, lit one blessing at a time ----
+  var teachWrap=document.getElementById('teachQuoteWrap');
+  if(teachWrap&&!reduced&&'IntersectionObserver' in window){
+    var beatVisible=false,beatHover=false,beatIndex=-1;
+    new IntersectionObserver(function(entries){
+      beatVisible=entries[0].isIntersecting;
+    },{threshold:0.2}).observe(teachWrap);
+    teachWrap.addEventListener('mouseenter',function(){ beatHover=true; });
+    teachWrap.addEventListener('mouseleave',function(){ beatHover=false; });
+    teachWrap.addEventListener('focusin',function(){ beatHover=true; });
+    teachWrap.addEventListener('focusout',function(){ beatHover=false; });
+    window.setInterval(function(){
+      if(!beatVisible||beatHover||document.hidden) return;
+      if(!teachWrap.classList.contains('is-beatitudes')) return;
+      var lines=teachWrap.querySelectorAll('.beatitude-line');
+      if(!lines.length) return;
+      beatIndex=(beatIndex+1)%lines.length;
+      for(var i=0;i<lines.length;i++){
+        lines[i].classList.toggle('is-lit',i===beatIndex);
+      }
+    },2700);
+  }
+
+  // ---- Dawn light drifting in the hero, with the gentlest parallax ----
+  var hero=document.querySelector('.hero');
+  var heroImg=hero?hero.querySelector('.hero-img'):null;
+  var heroContent=hero?hero.querySelector('.hero-content'):null;
+  if(hero&&heroImg&&heroContent&&!reduced&&!saveData&&'IntersectionObserver' in window){
+    var canvas=document.createElement('canvas');
+    canvas.className='hero-dust';
+    canvas.setAttribute('aria-hidden','true');
+    hero.insertBefore(canvas,heroContent);
+    hero.classList.add('has-dust');
+    var ctx=canvas.getContext('2d');
+    var motes=[],heroW=0,heroH=0;
+    function seedMotes(){
+      var count=Math.max(26,Math.min(70,Math.round(heroW*heroH/24000)));
+      motes=[];
+      for(var i=0;i<count;i++){
+        motes.push({
+          x:Math.random()*heroW,
+          y:Math.random()*heroH,
+          r:0.6+Math.random()*1.7,
+          rise:5+Math.random()*13,          // pixels per second, upward
+          sway:Math.random()*Math.PI*2,     // phase of the sideways drift
+          twinkle:0.5+Math.random()*1.1,    // how fast the light breathes
+          glow:0.25+Math.random()*0.55,
+          warm:Math.random()<0.75
+        });
+      }
+    }
+    function sizeCanvas(){
+      var w=hero.clientWidth,h=hero.clientHeight;
+      if(!w||!h||(w===heroW&&h===heroH)) return;
+      heroW=w;heroH=h;
+      var dpr=Math.min(window.devicePixelRatio||1,1.5);
+      canvas.width=Math.round(w*dpr);
+      canvas.height=Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      seedMotes();
+    }
+    var pointerX=0,pointerY=0,driftX=0,driftY=0;
+    if(finePointer){
+      hero.addEventListener('pointermove',function(e){
+        var rect=hero.getBoundingClientRect();
+        pointerX=((e.clientX-rect.left)/rect.width-0.5)*-10;
+        pointerY=((e.clientY-rect.top)/rect.height-0.5)*-6;
+      },{passive:true});
+      hero.addEventListener('pointerleave',function(){ pointerX=0;pointerY=0; });
+    }
+    var heroVisible=false,rafId=null,lastTime=0;
+    function frame(now){
+      rafId=null;
+      if(!heroVisible||document.hidden) return;
+      sizeCanvas();
+      var dt=Math.min(50,now-(lastTime||now))/1000;
+      lastTime=now;
+      ctx.clearRect(0,0,heroW,heroH);
+      for(var i=0;i<motes.length;i++){
+        var m=motes[i];
+        m.y-=m.rise*dt;
+        m.x+=Math.sin(now/1700+m.sway)*7*dt;
+        if(m.y<-4){ m.y=heroH+4;m.x=Math.random()*heroW; }
+        if(m.x<-4) m.x=heroW+4;
+        if(m.x>heroW+4) m.x=-4;
+        var alpha=m.glow*(0.55+0.45*Math.sin(now/1000*m.twinkle+m.sway));
+        ctx.beginPath();
+        ctx.arc(m.x,m.y,m.r,0,Math.PI*2);
+        ctx.fillStyle=m.warm?'rgba(255,224,158,'+alpha+')':'rgba(255,248,230,'+alpha+')';
+        ctx.fill();
+      }
+      // The sunrise itself leans a little as you scroll or move across it.
+      driftX+=(pointerX-driftX)*0.045;
+      driftY+=(pointerY-driftY)*0.045;
+      var scrollLean=Math.min(Math.max(window.scrollY,0),heroH)*0.16;
+      heroImg.style.transform='translate3d('+driftX.toFixed(2)+'px,'+(scrollLean+driftY).toFixed(2)+'px,0) scale(1.08)';
+      rafId=window.requestAnimationFrame(frame);
+    }
+    function startHero(){
+      if(rafId===null&&heroVisible&&!document.hidden){
+        lastTime=0;
+        rafId=window.requestAnimationFrame(frame);
+      }
+    }
+    new IntersectionObserver(function(entries){
+      heroVisible=entries[0].isIntersecting;
+      if(heroVisible) startHero();
+    },{threshold:0.02}).observe(hero);
+    document.addEventListener('visibilitychange',startHero);
+    window.addEventListener('resize',function(){ heroW=0;heroH=0;sizeCanvas(); });
+    sizeCanvas();
+  }
 })();
