@@ -431,5 +431,4 @@ html[data-daypart="night"] .hero-img{filter:brightness(.8) saturate(.88)}
   html.daylight-ready,.hero-img{transition:none}
   .reveal-verse{opacity:1;transform:none;transition:none}
 }
-.page,.prop-panel,.prayers-panel,.about-panel{display:block!important}.newsletter-tab,.commandments-tab,.tts-toggle,.prop-tabs,.prayers-tabs,.about-tabs,.teach-tabs,.filters,.prayer-menu{display:none!important}
 @media(max-width:720px){.jesus-grid{grid-template-columns:1fr !important}}
