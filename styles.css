@@ -133,6 +133,7 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .verse-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
 .verse-card p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.35;margin:0 0 10px;font-weight:600}
 .verse-card span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.verse-card h3{font-family:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--gold);margin:0 0 8px;line-height:1.5}
 .prop-note{font-family:"Manrope",sans-serif !important;font-size:14px !important;font-weight:400 !important;line-height:1.55 !important;color:var(--ink2);margin:0}
 /* PROPHECIES SUB-TABS + VIDEOS */
 .prop-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
@@ -159,7 +160,8 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .contact-note{font-size:12.5px;color:var(--ink3);margin-top:14px !important}
 .contact-note a{color:var(--ink2)}
 .contact-email{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-size:17px;font-weight:800;color:var(--gold);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
-.video-single{width:min(280px,78%);margin:20px auto 0}
+.video-pair{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin:20px auto 0}
+.video-pair .video-card{width:min(280px,78%);flex:0 1 280px}
 .video-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 .video-card h3{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.15;margin:14px 0 6px;font-weight:600}
 .video-card p{color:var(--ink2);font-size:15px;line-height:1.6;margin:0}
@@ -210,6 +212,16 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .footer-copyright{font-size:13px;color:var(--ink2);margin:14px 0 0}
 .footer-share{font-size:13.5px;color:var(--ink2);margin:14px 0 0;max-width:640px}
 .footer-share a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 0 4px}
+.footer-nav a{font-size:13.5px;font-weight:700;color:var(--ink2);text-decoration:none;padding:6px 0}
+.footer-nav a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.faq{margin-top:36px}
+.faq-title{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.1;margin:6px 0 10px;font-weight:600}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-item summary{font-weight:700;font-size:15.5px;padding:14px 2px;list-style-position:outside}
+.faq-item p{color:var(--ink2);font-size:15px;margin:0 0 16px;max-width:640px}
+.page{scroll-margin-top:96px}
 /* EMAIL LIST SIGNUP (Buttondown) — side panel */
 .newsletter-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown);color:var(--onbrown);border:1px solid var(--tan-line);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22)}
 .newsletter-tab:hover,.newsletter-tab:focus-visible{background:var(--gold);color:#fff;outline:none}
@@ -419,4 +431,5 @@ html[data-daypart="night"] .hero-img{filter:brightness(.8) saturate(.88)}
   html.daylight-ready,.hero-img{transition:none}
   .reveal-verse{opacity:1;transform:none;transition:none}
 }
+.page,.prop-panel,.prayers-panel,.about-panel{display:block!important}.newsletter-tab,.commandments-tab,.tts-toggle,.prop-tabs,.prayers-tabs,.about-tabs,.teach-tabs,.filters,.prayer-menu{display:none!important}
 @media(max-width:720px){.jesus-grid{grid-template-columns:1fr !important}}

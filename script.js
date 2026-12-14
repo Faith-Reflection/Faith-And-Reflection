@@ -9,7 +9,7 @@
   // A short, honest description for each page, kept in step with the title so
   // search results, bookmarks, and shared links describe the page being viewed.
   var descriptions={
-    home:'A quiet Christian devotion site with a daily Bible verse and devotion, teachings of Jesus, prayers, prophecies, the rapture, and Scripture for hope, peace, and strength.',
+    home:'Daily Christian devotion and Bible verse, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God’s love.',
     today:'A short daily Christian devotion with a Bible passage, a reflection, and a prayer — a new reading takes its place each morning.',
     prophecies:'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.',
     timeline:"God's one story from Genesis to Revelation: creation, the covenants, the prophets, Jesus, and the kingdom still to come.",
@@ -34,7 +34,7 @@
     var all=document.querySelectorAll('.page');
     for(var i=0;i<all.length;i++){ all[i].classList.toggle('active',all[i].getAttribute('data-page')===cur); }
     var links=document.querySelectorAll('.nav a');
-    for(var j=0;j<links.length;j++){ links[j].classList.toggle('active',links[j].getAttribute('data-nav')===cur); }
+    for(var j=0;j<links.length;j++){ var on=links[j].getAttribute('data-nav')===cur; links[j].classList.toggle('active',on); if(on){links[j].setAttribute('aria-current','page');}else{links[j].removeAttribute('aria-current');} }
     document.title=titles[cur]||titles.home;
     var desc=descriptions[cur]||descriptions.home;
     setMeta('meta[name="description"]','content',desc);
@@ -1405,8 +1405,8 @@ window.addEventListener('resize',function(){ hideTip(); });
   var tabs=document.querySelectorAll('[data-prop-tab]');
   var panels=document.querySelectorAll('[data-prop-panel]');
   function applyTitle(name){
-    var title=name==='videos'?'Prophecy Video — Faith and Reflection':name==='end-times'?'End Time Prophecies — Faith and Reflection':'Bible Prophecies Fulfilled in Jesus — Faith and Reflection';
-    var desc=name==='videos'?'A short video to watch and sit with, in the Prophecies section of Faith and Reflection.':name==='end-times'?'Bible prophecies about the end times — birth pains, the gospel to all nations, Christ’s return as King, and the world made new.':'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus a short video.';
+    var title=name==='videos'?'Prophecy Videos — Faith and Reflection':name==='end-times'?'End Time Prophecies — Faith and Reflection':'Bible Prophecies Fulfilled in Jesus — Faith and Reflection';
+    var desc=name==='videos'?'Short videos to watch and sit with, in the Prophecies section of Faith and Reflection.':name==='end-times'?'Bible prophecies about the end times — birth pains, the gospel to all nations, Christ’s return as King, and the world made new.':'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.';
     document.title=title;
     ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',desc);});
     ['meta[property="og:title"]','meta[name="twitter:title"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',title);});
