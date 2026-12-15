@@ -4,8 +4,8 @@
 // which left the nav links looking dead. The hash is still updated, best
 // effort and guarded, so deep links and back/forward keep working.
 (function(){
-  var pages=['home','today','prophecies','timeline','rapture','jesus','scripture','prayers','about'];
-  var titles={home:'Faith and Reflection — Daily Christian Devotion & Bible Verses',today:'Daily Christian Devotion — Faith and Reflection',prophecies:'Bible Prophecies Fulfilled in Jesus — Faith and Reflection',timeline:"Bible Timeline: God's Prophetic Story — Faith and Reflection",rapture:'The Rapture: Caught Up to Meet the Lord — Faith and Reflection',jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Bible Verses for Hope, Peace & Strength — Faith and Reflection',prayers:'Christian Prayers for Peace, Healing & Gratitude — Faith and Reflection',about:'About This Christian Devotion — Faith and Reflection'};
+  var pages=['home','today','prophecies','timeline','rapture','jesus','scripture','prayers','questions','about'];
+  var titles={home:'Faith and Reflection — Daily Christian Devotion & Bible Verses',today:'Daily Christian Devotion — Faith and Reflection',prophecies:'Bible Prophecies Fulfilled in Jesus — Faith and Reflection',timeline:"Bible Timeline: God's Prophetic Story — Faith and Reflection",rapture:'The Rapture: Caught Up to Meet the Lord — Faith and Reflection',jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Bible Verses for Hope, Peace & Strength — Faith and Reflection',prayers:'Christian Prayers for Peace, Healing & Gratitude — Faith and Reflection',questions:'Questions of Faith — Faith and Reflection',about:'About This Christian Devotion — Faith and Reflection'};
   // A short, honest description for each page, kept in step with the title so
   // search results, bookmarks, and shared links describe the page being viewed.
   var descriptions={
@@ -17,6 +17,7 @@
     jesus:'The teachings of Jesus in His own words — the Beatitudes, loving your neighbour, forgiveness, and the way of the kingdom.',
     scripture:'Bible verses for what you are carrying — hope, peace, strength, love, and gratitude — to read, hear aloud, and carry with you.',
     prayers:'Well-known Christian prayers for morning and evening, anxiety and healing, gratitude and surrender, including the Lord’s Prayer and Psalm 23 — plus Quiet Prayer, to rest in God’s promises.',
+    questions:'Honest answers to common questions about Jesus, prayer, suffering, forgiveness and following God — grounded in Scripture, with passages to read for yourself.',
     about:'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the newsletter to stay in touch.'
   };
   function setMeta(selector,attr,value){
@@ -1736,7 +1737,7 @@ window.addEventListener('resize',function(){ hideTip(); });
       revealObserver.observe(el);
       nearObserver.observe(el);
     }
-    document.querySelectorAll('.verse-card,.scripture-box,.votd,.still-verse')
+    document.querySelectorAll('.verse-card,.scripture-box,.votd,.still-verse,.faith-faq .faq-item')
       .forEach(function(el,i){ tagVerse(el,i); });
     // Filtering the Scripture page rebuilds its cards; tag the new ones too.
     var verseList=document.getElementById('verseList');

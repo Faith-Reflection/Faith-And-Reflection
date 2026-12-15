@@ -253,6 +253,17 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .faq-item:last-child{border-bottom:1px solid var(--line)}
 .faq-item summary{font-weight:700;font-size:15.5px;padding:14px 2px;list-style-position:outside}
 .faq-item p{color:var(--ink2);font-size:15px;margin:0 0 16px;max-width:640px}
+/* QUESTIONS OF FAITH — the faith FAQ page. Same quiet list as the About
+   questions, with roomier answers and Scripture references to tap. */
+.faith-faq{margin-top:28px}
+.faith-faq .faq-item summary{font-family:"Cormorant Garamond",serif;font-size:clamp(23px,3vw,27px);font-weight:600;line-height:1.2;padding:18px 2px;color:var(--ink)}
+.faith-faq .faq-item summary:hover{color:var(--gold)}
+.faith-faq .faq-item summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:6px}
+.faith-faq details[open] summary{color:var(--olive)}
+.faith-faq .faq-answer{padding:0 2px 22px;max-width:760px}
+.faith-faq .faq-answer p{font-size:15.5px;line-height:1.7;margin:0 0 12px;max-width:none}
+.faith-faq .faq-answer p:last-child{margin-bottom:0}
+.faith-faq .faq-prayer{font-family:"Cormorant Garamond",serif;font-size:19px !important;line-height:1.55 !important;font-style:italic;color:var(--ink) !important}
 .page{scroll-margin-top:96px}
 /* NEWSLETTER SIGNUP (Buttondown) — side panel */
 .newsletter-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown);color:var(--onbrown);border:1px solid var(--tan-line);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22)}
