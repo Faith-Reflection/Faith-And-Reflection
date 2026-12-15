@@ -239,6 +239,7 @@ textarea:focus{outline:2px solid var(--gold2);outline-offset:2px}
 /* FOOTER */
 footer{padding:16px 0 20px;border-top:1px solid var(--line)}
 footer p{color:var(--ink2);font-size:14px;max-width:640px}
+.footer-logo{width:40px;height:44px;border-radius:11px}
 .footer-byline{font-family:"Cormorant Garamond",serif;font-size:19px;font-style:italic;color:var(--ink2);margin:10px 0 0}
 .footer-copyright{font-size:13px;color:var(--ink2);margin:14px 0 0}
 .footer-share{font-size:13.5px;color:var(--ink2);margin:14px 0 0;max-width:640px}
