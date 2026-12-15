@@ -17,7 +17,7 @@
     jesus:'The teachings of Jesus in His own words — the Beatitudes, loving your neighbour, forgiveness, and the way of the kingdom.',
     scripture:'Bible verses for what you are carrying — hope, peace, strength, love, and gratitude — to read, hear aloud, and carry with you.',
     prayers:'Well-known Christian prayers for morning and evening, anxiety and healing, gratitude and surrender, including the Lord’s Prayer and Psalm 23 — plus Quiet Prayer, to rest in God’s promises.',
-    about:'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the email list to stay in touch.'
+    about:'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the newsletter to stay in touch.'
   };
   function setMeta(selector,attr,value){
     var el=document.querySelector(selector);
@@ -28,6 +28,7 @@
     var h=(window.location.hash||'').replace('#','');
     if(h==='contact') return 'about';
     if(h==='quiet') return 'prayers';
+    if(h==='podcast') return 'home';
     return isPage(h)?h:'home';
   }
   function render(cur){
@@ -43,6 +44,7 @@
     setMeta('meta[property="og:url"]','content','https://faithandreflection.com/'+(cur==='home'?'':'#'+cur));
     setMeta('meta[name="twitter:title"]','content',document.title);
     setMeta('meta[name="twitter:description"]','content',desc);
+    if(cur!=='home'){ var audio=document.querySelector('.podcast-player'); if(audio&&!audio.paused) audio.pause(); }
     window.scrollTo(0,0);
   }
   function go(cur){
@@ -981,6 +983,35 @@ function dayIndex(){ var start=new Date(now.getFullYear(),0,0); return Math.floo
 var votdIdx=(dayIndex()-1)%dailyVerses.length;
 function showVotd(i){ var v=dailyVerses[i]; document.getElementById('votdText').textContent='“'+v.text+'”'; var r=document.getElementById('votdRef'); r.textContent=v.ref; r.setAttribute('data-tip',v.text); r.setAttribute('data-tipref',v.ref); }
 showVotd(votdIdx);
+// Today's podcast episode — seven quiet episodes rotating by day of year,
+// the same way the Verse of the Day does: Jan 1 plays episode 1, and a
+// different episode takes its place each morning.
+(function(){
+  var episodes=[
+    {title:'The Shepherd Who Stays Close',ref:'Psalm 23',duration:'4 minutes 58 seconds',desc:'A quiet Psalm 23 devotion about the Shepherd who leads us beside quiet waters and stays close through every valley.',src:'assets/podcast-the-shepherd-who-stays-close.mp3'},
+    {title:'Rest for the Weary',ref:'Matthew 11:28',duration:'5 minutes 16 seconds',desc:'Jesus invites the weary and burdened to come to Him and rest — a gentle word for tired hearts.',src:'assets/podcast-rest-for-the-weary.mp3'},
+    {title:'Do Not Fear, For I Am With You',ref:'Isaiah 41:10',duration:'5 minutes 8 seconds',desc:'God\u2019s promise to strengthen, help, and uphold us — for the days when fear feels close.',src:'assets/podcast-do-not-fear-for-i-am-with-you.mp3'},
+    {title:'Peace for Anxious Hearts',ref:'Philippians 4:6\u20137',duration:'5 minutes 18 seconds',desc:'Bringing our worries to God in prayer, and receiving the peace that guards our hearts and minds.',src:'assets/podcast-peace-for-anxious-hearts.mp3'},
+    {title:'Mercies New Every Morning',ref:'Lamentations 3:22\u201323',duration:'5 minutes 10 seconds',desc:'Great is His faithfulness — a morning reminder that God\u2019s mercies never come to an end.',src:'assets/podcast-mercies-new-every-morning.mp3'},
+    {title:'Be Still and Rest in His Peace',ref:'John 14:27 / Psalm 46:10',duration:'5 minutes 10 seconds',desc:'The peace Jesus leaves with us, and the quiet trust of being still and knowing He is God.',src:'assets/podcast-be-still-and-rest-in-his-peace.mp3'},
+    {title:'Filled With Hope',ref:'Romans 15:13',duration:'4 minutes 54 seconds',desc:'May the God of hope fill you with all joy and peace — a blessing to carry into the day.',src:'assets/podcast-filled-with-hope.mp3'}
+  ];
+  var i=(dayIndex()-1)%episodes.length, ep=episodes[i];
+  var label=document.getElementById('podcastEpisodeLabel');
+  if(label) label.textContent='Listen \u00b7 Today\u2019s episode \u00b7 Faith and Reflection podcast, episode '+(i+1)+' of '+episodes.length;
+  var title=document.getElementById('podcastEpisodeTitle');
+  if(title) title.textContent=ep.title;
+  var meta=document.getElementById('podcastEpisodeMeta');
+  if(meta) meta.textContent=ep.ref+' \u00b7 '+ep.duration+' \u00b7 with Still Waters and Jordan';
+  var desc=document.getElementById('podcastEpisodeDesc');
+  if(desc) desc.textContent=ep.desc;
+  var player=document.getElementById('podcastPlayer');
+  if(player){ player.src=ep.src; player.setAttribute('aria-label','Play Faith and Reflection: '+ep.title); }
+  var fallback=document.getElementById('podcastFallbackLink');
+  if(fallback) fallback.href=ep.src;
+  var download=document.getElementById('podcastDownload');
+  if(download) download.href=ep.src;
+})();
 document.getElementById('nextVerseBtn').addEventListener('click',function(){ votdIdx=(votdIdx+1)%dailyVerses.length; showVotd(votdIdx); document.getElementById('copyMsg').textContent=''; });
 // Shared copy helper: the async Clipboard API is blocked inside some embedded
 // frames, so fall back to the classic select-and-copy method, and always tell
@@ -1432,7 +1463,7 @@ window.addEventListener('resize',function(){ hideTip(); });
     });
   });
 })();
-// Email list side panel — the small tab on the right edge slides the
+// Newsletter side panel — the small tab on the right edge slides the
 // signup form in from the side; the backdrop, the close button, or the
 // Escape key slides it back out.
 (function(){
@@ -1536,7 +1567,7 @@ window.addEventListener('resize',function(){ hideTip(); });
   });
   fromHash();
 })();
-// About sub-tabs — About Me and Contact. Contact holds the email-list
+// About sub-tabs — About Me and Contact. Contact holds the newsletter
 // signup and the contact@faithandreflection.com address.
 // #contact opens About straight on Contact.
 (function(){
@@ -1550,8 +1581,8 @@ window.addEventListener('resize',function(){ hideTip(); });
       t.setAttribute('aria-selected',on?'true':'false');
     });
     panels.forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-about-panel')===name); });
-    var title=name==='contact'?'Contact & Email List — Faith and Reflection':'About This Christian Devotion — Faith and Reflection';
-    var desc=name==='contact'?'Stay in touch with Faith and Reflection — join the email list to hear about new devotions and updates.':'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the email list to stay in touch.';
+    var title=name==='contact'?'Contact & Newsletter — Faith and Reflection':'About This Christian Devotion — Faith and Reflection';
+    var desc=name==='contact'?'Stay in touch with Faith and Reflection — join the newsletter to hear about new devotions and updates.':'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the newsletter to stay in touch.';
     if(name==='contact'||(window.location.hash||'')==='#about'||(window.location.hash||'')==='#contact'){
       document.title=title;
       ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',desc);});
