@@ -1420,7 +1420,7 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('scroll',function(){ hideTip(); },{passive:true});
 window.addEventListener('resize',function(){ hideTip(); });
-// Prophecies sub-tabs (The Promises / End Time Prophecies / Videos).
+// Prophecies sub-tabs (The Promises / End Time Prophecies / Parables / Videos).
 // Switching tabs stops the embedded video by restoring its frame markup,
 // which reloads the player.
 (function(){
@@ -1436,8 +1436,8 @@ window.addEventListener('resize',function(){ hideTip(); });
   var tabs=document.querySelectorAll('[data-prop-tab]');
   var panels=document.querySelectorAll('[data-prop-panel]');
   function applyTitle(name){
-    var title=name==='videos'?'Prophecy Videos — Faith and Reflection':name==='end-times'?'End Time Prophecies — Faith and Reflection':'Bible Prophecies Fulfilled in Jesus — Faith and Reflection';
-    var desc=name==='videos'?'Short videos to watch and sit with, in the Prophecies section of Faith and Reflection.':name==='end-times'?'Bible prophecies about the end times — birth pains, the gospel to all nations, Christ’s return as King, and the world made new.':'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.';
+    var title=name==='videos'?'Prophecy Videos — Faith and Reflection':name==='parables'?'Parables — Faith and Reflection':name==='end-times'?'End Time Prophecies — Faith and Reflection':'Bible Prophecies Fulfilled in Jesus — Faith and Reflection';
+    var desc=name==='videos'?'Short videos to watch and sit with, in the Prophecies section of Faith and Reflection.':name==='parables'?'Parables of the kingdom Jesus told — the fig tree, the ten virgins, and the mustard seed — with gentle reflections.':name==='end-times'?'Bible prophecies about the end times — birth pains, the gospel to all nations, Christ’s return as King, and the world made new.':'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.';
     document.title=title;
     ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',desc);});
     ['meta[property="og:title"]','meta[name="twitter:title"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',title);});
@@ -1460,6 +1460,23 @@ window.addEventListener('resize',function(){ hideTip(); });
     link.addEventListener('click',function(){
       var open=document.querySelector('[data-prop-tab].active');
       if(open) applyTitle(open.getAttribute('data-prop-tab'));
+    });
+  });
+})();
+// Parables inner sub-tabs (The Fig Tree / More Parables), inside
+// Prophecies > Parables. The Fig Tree is open by default.
+(function(){
+  var tabs=document.querySelectorAll('[data-parable-tab]');
+  var panels=document.querySelectorAll('[data-parable-panel]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var name=tab.getAttribute('data-parable-tab');
+      tabs.forEach(function(t){
+        var on=t===tab;
+        t.classList.toggle('active',on);
+        t.setAttribute('aria-selected',on?'true':'false');
+      });
+      panels.forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-parable-panel')===name); });
     });
   });
 })();
