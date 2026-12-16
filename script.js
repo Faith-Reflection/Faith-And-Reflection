@@ -984,9 +984,10 @@ function dayIndex(){ var start=new Date(now.getFullYear(),0,0); return Math.floo
 var votdIdx=(dayIndex()-1)%dailyVerses.length;
 function showVotd(i){ var v=dailyVerses[i]; document.getElementById('votdText').textContent='“'+v.text+'”'; var r=document.getElementById('votdRef'); r.textContent=v.ref; r.setAttribute('data-tip',v.text); r.setAttribute('data-tipref',v.ref); }
 showVotd(votdIdx);
-// Today's podcast episode — fourteen quiet episodes rotating by day of year,
-// the same way the Verse of the Day does: Jan 1 plays episode 1, and a
-// different episode takes its place each morning.
+// Today's podcast episode — twenty-one quiet episodes in a daily rotation
+// anchored to Dec 16, 2026, which plays episode 1; it counts up one each
+// day through all twenty-one, then starts back at 1. The count runs
+// continuously across the year boundary rather than resetting on Jan 1.
 (function(){
   var episodes=[
     {title:'The Shepherd Who Stays Close',ref:'Psalm 23',duration:'4 minutes 58 seconds',desc:'A quiet Psalm 23 devotion about the Shepherd who leads us beside quiet waters and stays close through every valley.',src:'assets/podcast-the-shepherd-who-stays-close.mp3'},
@@ -1002,9 +1003,19 @@ showVotd(votdIdx);
     {title:'Light in the Darkness',ref:'John 1:1\u20135',duration:'5 minutes 14 seconds',desc:'The light shines in the darkness, and the darkness has not overcome it — hope that holds in hard seasons.',src:'assets/podcast-light-in-the-darkness.mp3'},
     {title:'Forgiven and Free',ref:'Psalm 103:8\u201312',duration:'5 minutes 8 seconds',desc:'As far as the east is from the west, so far has He removed our transgressions from us.',src:'assets/podcast-forgiven-and-free.mp3'},
     {title:'Joy That Stays',ref:'John 15:9\u201311',duration:'5 minutes 17 seconds',desc:'Remain in His love, and His joy will be in you — a joy that stays, whatever the day brings.',src:'assets/podcast-joy-that-stays.mp3'},
-    {title:'Trust While You Wait',ref:'Psalm 27:13\u201314',duration:'5 minutes 13 seconds',desc:'Wait for the Lord; be strong and take heart — trusting God in the in-between seasons.',src:'assets/podcast-trust-while-you-wait.mp3'}
+    {title:'Trust While You Wait',ref:'Psalm 27:13\u201314',duration:'5 minutes 13 seconds',desc:'Wait for the Lord; be strong and take heart — trusting God in the in-between seasons.',src:'assets/podcast-trust-while-you-wait.mp3'},
+    {title:'Held in His Hand',ref:'John 10:28\u201329',duration:'5 minutes 4 seconds',desc:'No one can snatch us out of His hand — resting in the safety of being held by Jesus and the Father.',src:'assets/podcast-held-in-his-hand.mp3'},
+    {title:'Grace for Today',ref:'2 Corinthians 12:9',duration:'4 minutes 57 seconds',desc:'My grace is sufficient for you — God\u2019s strength made perfect in our weakness, one day at a time.',src:'assets/podcast-grace-for-today.mp3'},
+    {title:'Walk in Love',ref:'Ephesians 5:1\u20132',duration:'5 minutes 10 seconds',desc:'Follow God\u2019s example and walk in the way of love, just as Christ loved us and gave Himself for us.',src:'assets/podcast-walk-in-love.mp3'},
+    {title:'God Hears Prayer',ref:'Psalm 65:2',duration:'4 minutes 58 seconds',desc:'You who answer prayer — a quiet reminder that God hears us when we come to Him.',src:'assets/podcast-god-hears-prayer.mp3'},
+    {title:'New Life in Christ',ref:'2 Corinthians 5:17',duration:'5 minutes 2 seconds',desc:'If anyone is in Christ, the new creation has come — the old has gone, the new is here.',src:'assets/podcast-new-life-in-christ.mp3'},
+    {title:'The Shepherd Knows You',ref:'John 10:14\u201315, 27',duration:'4 minutes 55 seconds',desc:'I am the good shepherd; I know my sheep — known, loved, and led by Jesus Himself.',src:'assets/podcast-the-shepherd-knows-you.mp3'},
+    {title:'Prince of Peace',ref:'Isaiah 9:6',duration:'5 minutes 11 seconds',desc:'Wonderful Counselor, Mighty God, Prince of Peace — resting in who Jesus is for us today.',src:'assets/podcast-prince-of-peace.mp3'}
   ];
-  var i=(dayIndex()-1)%14, ep=episodes[i];
+  var anchor=new Date(2026,11,16);
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var daysSince=Math.round((today-anchor)/86400000);
+  var i=((daysSince%episodes.length)+episodes.length)%episodes.length, ep=episodes[i];
   var label=document.getElementById('podcastEpisodeLabel');
   if(label) label.textContent='Listen \u00b7 Today\u2019s episode \u00b7 Faith and Reflection podcast, episode '+(i+1)+' of '+episodes.length;
   var title=document.getElementById('podcastEpisodeTitle');
