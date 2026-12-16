@@ -32,6 +32,9 @@
     if(h==='podcast') return 'home';
     return isPage(h)?h:'home';
   }
+  // GoatCounter counts the first load itself (snippet before </body>), so
+  // remember that page and only count later switches between main pages.
+  var countedPage=null;
   function render(cur){
     var all=document.querySelectorAll('.page');
     for(var i=0;i<all.length;i++){ all[i].classList.toggle('active',all[i].getAttribute('data-page')===cur); }
@@ -46,6 +49,16 @@
     setMeta('meta[name="twitter:title"]','content',document.title);
     setMeta('meta[name="twitter:description"]','content',desc);
     if(cur!=='home'){ var audio=document.querySelector('.podcast-player'); if(audio&&!audio.paused) audio.pause(); }
+    if(countedPage===null){
+      countedPage=cur;
+    }else if(cur!==countedPage){
+      countedPage=cur;
+      try{
+        if(window.goatcounter&&typeof window.goatcounter.count==='function'){
+          window.goatcounter.count({path:'/'+(cur==='home'?'':'#'+cur),title:document.title});
+        }
+      }catch(e){}
+    }
     window.scrollTo(0,0);
   }
   function go(cur){
