@@ -79,6 +79,10 @@
   window.addEventListener('hashchange',function(){ render(fromHash()); });
   render(fromHash());
 })();
+// Scripture page explorer — 25 themed verses, five each for hope, peace,
+// strength, love and gratitude. The first 16 also open the Verse of the
+// Day rotation below; the last nine belong to the Scripture page only,
+// so adding to this list never shifts the daily rotation.
 var verses=[
  {text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",ref:"John 3:16",theme:"love"},
  {text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",ref:"Joshua 1:9",theme:"strength"},
@@ -95,13 +99,23 @@ var verses=[
  {text:"Because of the Lord's great love we are not consumed, for his compassions never fail. They are new every morning: great is your faithfulness.",ref:"Lamentations 3:22–23",theme:"hope"},
  {text:"Love is patient, love is kind. It does not envy, it does not boast, it is not proud.",ref:"1 Corinthians 13:4",theme:"love"},
  {text:"Your word is a lamp for my feet, a light on my path.",ref:"Psalm 119:105",theme:"hope"},
- {text:"Rejoice in the Lord always. I will say it again: Rejoice!",ref:"Philippians 4:4",theme:"gratitude"}
+ {text:"Rejoice in the Lord always. I will say it again: Rejoice!",ref:"Philippians 4:4",theme:"gratitude"},
+ {text:"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.",ref:"Jeremiah 29:11",theme:"hope"},
+ {text:"You will keep in perfect peace those whose minds are steadfast, because they trust in you.",ref:"Isaiah 26:3",theme:"peace"},
+ {text:"But those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.",ref:"Isaiah 40:31",theme:"strength"},
+ {text:"For I am convinced that neither death nor life, neither angels nor demons, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.",ref:"Romans 8:38–39",theme:"love"},
+ {text:"Enter his gates with thanksgiving and his courts with praise; give thanks to him and praise his name. For the Lord is good and his love endures forever; his faithfulness continues through all generations.",ref:"Psalm 100:4–5",theme:"gratitude"},
+ {text:"Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.",ref:"Philippians 4:6–7",theme:"peace"},
+ {text:"God is our refuge and strength, an ever-present help in trouble.",ref:"Psalm 46:1",theme:"strength"},
+ {text:"Greater love has no one than this: to lay down one's life for one's friends.",ref:"John 15:13",theme:"love"},
+ {text:"And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through him.",ref:"Colossians 3:17",theme:"gratitude"}
 ];
-// Verse of the Day — a full year: the 16 verses above, then 350 more that
-// journey through the Bible from Genesis to Revelation. 366 in all, so every
-// day of the year (leap years included) has its own verse. The Scripture page
-// explorer above keeps using the original 16 themed verses.
-var dailyVerses=verses.concat([
+// Verse of the Day — a full year: the first 16 verses above, then 350 more
+// that journey through the Bible from Genesis to Revelation. 366 in all, so
+// every day of the year (leap years included) has its own verse. Only those
+// first 16 join the rotation — the nine extra Scripture-page verses above
+// stay on the Scripture page, so the daily order never shifts.
+var dailyVerses=verses.slice(0,16).concat([
  {text:"In the beginning God created the heavens and the earth.",ref:"Genesis 1:1"},
  {text:"So God created mankind in his own image, in the image of God he created them; male and female he created them.",ref:"Genesis 1:27"},
  {text:"Then the Lord God formed a man from the dust of the ground and breathed into his nostrils the breath of life, and the man became a living being.",ref:"Genesis 2:7"},
@@ -943,10 +957,12 @@ var devotions=[
   }
   if(validVerses(data.dailyVerses)){
     dailyVerses=data.dailyVerses;
-    // The first 16 carry the themes for the Scripture page explorer, so
-    // keep that page reading from the same file when they are present.
+    // The first 16 carry themes for the Scripture page explorer, so keep
+    // that page reading those from the same file when they are present —
+    // and keep the nine extra built-in verses after them, so the page
+    // still holds five verses for every theme.
     var themed=data.dailyVerses.slice(0,16);
-    if(themed.length===16&&themed.every(function(v){ return isText(v.theme); })) verses=themed;
+    if(themed.length===16&&themed.every(function(v){ return isText(v.theme); })) verses=themed.concat(verses.slice(16));
   }
   if(validDevotions(data.devotions)) devotions=data.devotions;
 })();
