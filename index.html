@@ -450,6 +450,7 @@
      folded into the delivered page file, swelling it past half a megabyte, and
      phones could not load the page at all — while the design itself uses none of
      Bootstrap's classes or components (every class here is the site's own). -->
+
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.page,.prop-panel,.prayers-panel,.about-panel,.parable-panel,.endtime-panel{display:block!important}.newsletter-tab,.commandments-tab,.tts-toggle,.prop-tabs,.prayers-tabs,.about-tabs,.teach-tabs,.filters,.prayer-menu,.parable-tabs,.endtime-tabs{display:none!important}</style></noscript>
 </head>
@@ -683,6 +684,7 @@
     <div class="endtime-tabs" role="tablist" aria-label="End Time Prophecies">
       <button class="chip active" type="button" role="tab" aria-selected="true" data-endtime-tab="passages">The Passages</button>
       <button class="chip" type="button" role="tab" aria-selected="false" data-endtime-tab="world-events">World Events</button>
+      <button class="chip" type="button" role="tab" aria-selected="false" data-endtime-tab="archive">Archive</button>
     </div>
 
     <div class="endtime-panel active" data-endtime-panel="passages" role="tabpanel">
@@ -813,6 +815,30 @@
       <p class="world-sources">Sources: news reports from December 15–16, 2026, describing the events above as reported at the time. Figures and details may change as reporting continues. This page is updated weekly. Photos are illustrative place/file photos from Wikimedia Commons, not news photos from this week.</p>
     </div>
     </div><!-- /world-events panel -->
+
+    <div class="endtime-panel" data-endtime-panel="archive" role="tabpanel">
+    <div class="world-events world-archive">
+      <div class="label">World Events</div>
+      <h3 class="fig-title">Past Weeks</h3>
+      <p class="fig-lede">Past weeks will be kept here as new editions are added, newest first. The current edition — December 16, 2026 — is under the World Events tab.</p>
+
+      <!-- WORLD EVENTS ARCHIVE — how to add a week:
+           When a new weekly edition goes into the World Events tab, move the
+           previous edition's sections (its fig-section blocks, Pause and
+           reflect card, and sources line) in here as one expandable entry,
+           placed above any older weeks so the newest past week stays first:
+
+           <details class="archive-week">
+             <summary>Week of December 16, 2026</summary>
+             <div class="archive-week-body">
+               ...the previous edition's sections go here...
+             </div>
+           </details>
+
+           Once the first past week is added, remove the archive-empty note. -->
+      <p class="archive-empty">No past weeks yet — this archive will grow week by week, so earlier editions can always be read again here.</p>
+    </div>
+    </div><!-- /archive panel -->
   </div><!-- /end-times panel -->
 
   <div class="prop-panel" data-prop-panel="parables" role="tabpanel">

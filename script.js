@@ -1537,9 +1537,9 @@ window.addEventListener('resize',function(){ hideTip(); });
 })();
 
 
-// End Time inner sub-tabs (The Passages / World Events), inside
+// End Time inner sub-tabs (The Passages / World Events / Archive), inside
 // Prophecies > End Time Prophecies. The Passages is open by default;
-// World Events is the weekly-updated page.
+// World Events is the weekly-updated page, and Archive keeps past weeks.
 (function(){
   var tabs=document.querySelectorAll('[data-endtime-tab]');
   var panels=document.querySelectorAll('[data-endtime-panel]');
