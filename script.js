@@ -1,3 +1,4 @@
+
 // Page routing — each section is its own page. Tapping a page name switches
 // pages directly on the click itself, not only via the URL hash: in embedded
 // app webviews a hash change can be swallowed (or the history API restricted),
@@ -79,6 +80,8 @@
   window.addEventListener('hashchange',function(){ render(fromHash()); });
   render(fromHash());
 })();
+
+
 // Scripture page explorer — 25 themed verses, five each for hope, peace,
 // strength, love and gratitude. The first 16 also open the Verse of the
 // Day rotation below; the last nine belong to the Scripture page only,
@@ -1468,6 +1471,8 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('scroll',function(){ hideTip(); },{passive:true});
 window.addEventListener('resize',function(){ hideTip(); });
+
+
 // Prophecies sub-tabs (The Promises / End Time Prophecies / Parables / Videos).
 // Switching tabs stops the embedded video by restoring its frame markup,
 // which reloads the player.
@@ -1511,6 +1516,8 @@ window.addEventListener('resize',function(){ hideTip(); });
     });
   });
 })();
+
+
 // Parables inner sub-tabs (The Fig Tree / More Parables), inside
 // Prophecies > Parables. The Fig Tree is open by default.
 (function(){
@@ -1528,6 +1535,28 @@ window.addEventListener('resize',function(){ hideTip(); });
     });
   });
 })();
+
+
+// End Time inner sub-tabs (The Passages / World Events), inside
+// Prophecies > End Time Prophecies. The Passages is open by default;
+// World Events is the weekly-updated page.
+(function(){
+  var tabs=document.querySelectorAll('[data-endtime-tab]');
+  var panels=document.querySelectorAll('[data-endtime-panel]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var name=tab.getAttribute('data-endtime-tab');
+      tabs.forEach(function(t){
+        var on=t===tab;
+        t.classList.toggle('active',on);
+        t.setAttribute('aria-selected',on?'true':'false');
+      });
+      panels.forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-endtime-panel')===name); });
+    });
+  });
+})();
+
+
 // Newsletter side panel — the small tab on the right edge slides the
 // signup form in from the side; the backdrop, the close button, or the
 // Escape key slides it back out.
@@ -1560,6 +1589,8 @@ window.addEventListener('resize',function(){ hideTip(); });
   backdrop.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
 })();
+
+
 // Ten Commandments side panel — the small tab on the left edge slides the
 // commandments in from that side; the backdrop, the close button, or the
 // Escape key slides it back out.
@@ -1591,6 +1622,8 @@ window.addEventListener('resize',function(){ hideTip(); });
   backdrop.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
 })();
+
+
 // Prayers sub-tabs — Well-Known Prayers and Quiet Prayer. Quiet Prayer used
 // to be its own top-level tab; it now lives here under Prayers, and #quiet
 // still opens Prayers straight on it so older links keep working.
@@ -1632,6 +1665,8 @@ window.addEventListener('resize',function(){ hideTip(); });
   });
   fromHash();
 })();
+
+
 // About sub-tabs — About Me and Contact. Contact holds the newsletter
 // signup and the contact@faithandreflection.com address.
 // #contact opens About straight on Contact.
@@ -1672,6 +1707,8 @@ window.addEventListener('resize',function(){ hideTip(); });
   });
   fromHash();
 })();
+
+
 // A little quiet life. Everything in this script is decoration layered over
 // the page as it already worked: a greeting for the time of day, dawn light
 // drifting in the hero, a reading-progress thread, soft transitions when
@@ -1829,7 +1866,7 @@ window.addEventListener('resize',function(){ hideTip(); });
   });
   // Sub-tab panels (Prophecies / Prayers / About) ease in the same way;
   // the video panel is left alone so the player is never disturbed.
-  [['data-prop-tab','data-prop-panel'],['data-prayers-tab','data-prayers-panel'],['data-about-tab','data-about-panel']].forEach(function(pair){
+  [['data-prop-tab','data-prop-panel'],['data-prayers-tab','data-prayers-panel'],['data-about-tab','data-about-panel'],['data-parable-tab','data-parable-panel'],['data-endtime-tab','data-endtime-panel']].forEach(function(pair){
     document.querySelectorAll('['+pair[0]+']').forEach(function(tab){
       tab.addEventListener('click',function(){
         var name=tab.getAttribute(pair[0]);
