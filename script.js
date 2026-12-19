@@ -1020,9 +1020,9 @@ function dayIndex(){ var start=new Date(now.getFullYear(),0,0); return Math.floo
 var votdIdx=(dayIndex()-1)%dailyVerses.length;
 function showVotd(i){ var v=dailyVerses[i]; document.getElementById('votdText').textContent='“'+v.text+'”'; var r=document.getElementById('votdRef'); r.textContent=v.ref; r.setAttribute('data-tip',v.text); r.setAttribute('data-tipref',v.ref); }
 showVotd(votdIdx);
-// Today's podcast episode — twenty-one quiet episodes in a daily rotation
+// Today's podcast episode — thirty quiet episodes in a daily rotation
 // anchored to Dec 16, 2026, which plays episode 1; it counts up one each
-// day through all twenty-one, then starts back at 1. The count runs
+// day through all thirty, then starts back at 1. The count runs
 // continuously across the year boundary rather than resetting on Jan 1.
 (function(){
   var episodes=[
@@ -1046,7 +1046,16 @@ showVotd(votdIdx);
     {title:'God Hears Prayer',ref:'Psalm 65:2',duration:'4 minutes 58 seconds',desc:'You who answer prayer — a quiet reminder that God hears us when we come to Him.',src:'assets/podcast-god-hears-prayer.mp3'},
     {title:'New Life in Christ',ref:'2 Corinthians 5:17',duration:'5 minutes 2 seconds',desc:'If anyone is in Christ, the new creation has come — the old has gone, the new is here.',src:'assets/podcast-new-life-in-christ.mp3'},
     {title:'The Shepherd Knows You',ref:'John 10:14\u201315, 27',duration:'4 minutes 55 seconds',desc:'I am the good shepherd; I know my sheep — known, loved, and led by Jesus Himself.',src:'assets/podcast-the-shepherd-knows-you.mp3'},
-    {title:'Prince of Peace',ref:'Isaiah 9:6',duration:'5 minutes 11 seconds',desc:'Wonderful Counselor, Mighty God, Prince of Peace — resting in who Jesus is for us today.',src:'assets/podcast-prince-of-peace.mp3'}
+    {title:'Prince of Peace',ref:'Isaiah 9:6',duration:'5 minutes 11 seconds',desc:'Wonderful Counselor, Mighty God, Prince of Peace — resting in who Jesus is for us today.',src:'assets/podcast-prince-of-peace.mp3'},
+    {title:'The Lord Is My Light',ref:'Psalm 27:1',duration:'5 minutes',desc:'The Lord is my light and my salvation; whom shall I fear? — courage for the days when the way ahead feels dark.',src:'assets/podcast-the-lord-is-my-light.mp3'},
+    {title:'Streams in the Desert',ref:'Isaiah 43:19',duration:'4 minutes 45 seconds',desc:'See, I am doing a new thing — God making streams in the desert, even in dry and weary seasons.',src:'assets/podcast-streams-in-the-desert.mp3'},
+    {title:'Abide in My Love',ref:'John 15:9\u201310',duration:'4 minutes 59 seconds',desc:'As the Father has loved me, so have I loved you — now remain in my love, and rest in the love of Jesus.',src:'assets/podcast-abide-in-my-love.mp3'},
+    {title:'His Love Endures Forever',ref:'Psalm 136:1',duration:'5 minutes 17 seconds',desc:'Give thanks to the Lord, for He is good; His love endures forever — gratitude for a love that never runs out.',src:'assets/podcast-his-love-endures-forever.mp3'},
+    {title:'Be Strong and Courageous',ref:'Joshua 1:9',duration:'4 minutes 50 seconds',desc:'Be strong and courageous, for the Lord your God will be with you wherever you go — strength for the road ahead.',src:'assets/podcast-be-strong-and-courageous.mp3'},
+    {title:'The God Who Sees Me',ref:'Genesis 16:13',duration:'4 minutes 55 seconds',desc:'You are the God who sees me — comfort in knowing God sees us, knows us, and has not forgotten us.',src:'assets/podcast-the-god-who-sees-me.mp3'},
+    {title:'Cast Your Cares on Him',ref:'1 Peter 5:7',duration:'5 minutes 7 seconds',desc:'Cast all your anxiety on Him because He cares for you — laying our worries down in His hands.',src:'assets/podcast-cast-your-cares-on-him.mp3'},
+    {title:'A Lamp for My Feet',ref:'Psalm 119:105',duration:'4 minutes 47 seconds',desc:'Your word is a lamp for my feet, a light on my path — guidance for the next step, one day at a time.',src:'assets/podcast-a-lamp-for-my-feet.mp3'},
+    {title:'He Makes All Things New',ref:'Revelation 21:5',duration:'5 minutes 8 seconds',desc:'I am making everything new — hope in the God who restores, renews, and makes all things new.',src:'assets/podcast-he-makes-all-things-new.mp3'}
   ];
   var anchor=new Date(2026,11,16);
   var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
