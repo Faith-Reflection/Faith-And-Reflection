@@ -5,8 +5,8 @@
 // which left the nav links looking dead. The hash is still updated, best
 // effort and guarded, so deep links and back/forward keep working.
 (function(){
-  var pages=['home','today','prophecies','timeline','rapture','jesus','scripture','prayers','questions','about'];
-  var titles={home:'Faith and Reflection — Daily Christian Devotion & Bible Verses',today:'Daily Christian Devotion — Faith and Reflection',prophecies:'Bible Prophecies Fulfilled in Jesus — Faith and Reflection',timeline:"Bible Timeline: God's Prophetic Story — Faith and Reflection",rapture:'The Rapture: Caught Up to Meet the Lord — Faith and Reflection',jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Bible Verses for Hope, Peace & Strength — Faith and Reflection',prayers:'Christian Prayers for Peace, Healing & Gratitude — Faith and Reflection',questions:'Questions of Faith — Faith and Reflection',about:'About This Christian Devotion — Faith and Reflection'};
+  var pages=['home','today','prophecies','timeline','rapture','jesus','scripture','questions','about'];
+  var titles={home:'Faith and Reflection — Daily Christian Devotion & Bible Verses',today:'Daily Christian Devotion — Faith and Reflection',prophecies:'Bible Prophecies Fulfilled in Jesus — Faith and Reflection',timeline:"Bible Timeline: God's Prophetic Story — Faith and Reflection",rapture:'The Rapture: Caught Up to Meet the Lord — Faith and Reflection',jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Bible Verses for Hope, Peace & Strength — Faith and Reflection',questions:'Questions of Faith — Faith and Reflection',about:'About This Christian Devotion — Faith and Reflection'};
   // A short, honest description for each page, kept in step with the title so
   // search results, bookmarks, and shared links describe the page being viewed.
   var descriptions={
@@ -17,7 +17,6 @@
     rapture:'The rapture in Scripture — caught up to meet the Lord, our blessed hope — with the key passages to read, hear aloud, and be encouraged by.',
     jesus:'The teachings of Jesus in His own words — the Beatitudes, loving your neighbour, forgiveness, and the way of the kingdom.',
     scripture:'Bible verses for what you are carrying — hope, peace, strength, love, and gratitude — to read, hear aloud, and carry with you.',
-    prayers:'Well-known Christian prayers for morning and evening, anxiety and healing, gratitude and surrender, including the Lord’s Prayer and Psalm 23 — plus Quiet Prayer, to rest in God’s promises.',
     questions:'Honest answers to common questions about Jesus, prayer, suffering, forgiveness and following God — grounded in Scripture, with passages to read for yourself.',
     about:'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the newsletter to stay in touch.'
   };
@@ -29,9 +28,16 @@
   function fromHash(){
     var h=(window.location.hash||'').replace('#','');
     if(h==='contact') return 'about';
-    if(h==='quiet') return 'prayers';
     if(h==='podcast') return 'home';
     return isPage(h)?h:'home';
+  }
+  // Prayers has its own page now; older #prayers and #quiet links to this
+  // page forward straight to it (Quiet Prayer keeps its #quiet anchor).
+  function forwardPrayers(){
+    var h=(window.location.hash||'').replace('#','');
+    if(h!=='prayers'&&h!=='quiet') return false;
+    window.location.replace('prayers.html'+(h==='quiet'?'#quiet':''));
+    return true;
   }
   // GoatCounter counts the first load itself (snippet before </body>), so
   // remember that page and only count later switches between main pages.
@@ -77,8 +83,8 @@
       go(target);
     });
   }
-  window.addEventListener('hashchange',function(){ render(fromHash()); });
-  render(fromHash());
+  window.addEventListener('hashchange',function(){ if(!forwardPrayers()) render(fromHash()); });
+  if(!forwardPrayers()) render(fromHash());
 })();
 
 
@@ -477,37 +483,17 @@ var teachings=[
  {quote:"“Come to me, all you who are weary and burdened, and I will give you rest. Take my yoke upon you and learn from me, for I am gentle and humble in heart, and you will find rest for your souls.”",ref:"Matthew 11:28–29",body:"<strong>This is one of Jesus' most tender invitations.</strong> He does not say 'try harder' to the weary — He says 'come to me.' Rest is not found in having no burdens, but in carrying them with Him, learning His gentleness.",apply:"<strong>Living it:</strong> Name your heaviest burden out loud to Jesus in prayer. Picture handing it to Him, not just worrying about it near Him. Then take one small step He shows you — and leave the rest with Him tonight."},
  {quote:"“For if you forgive other people when they sin against you, your heavenly Father will also forgive you.” — and He taught us to pray, 'Forgive us our debts, as we also have forgiven our debtors.'",ref:"Matthew 6:14; 6:12",body:"<strong>Jesus links receiving forgiveness and giving it.</strong> Forgiveness in His teaching is not pretending it didn't hurt — it is releasing the debt to God instead of carrying revenge or bitterness ourselves. It is hard, and it is freeing.",apply:"<strong>Living it:</strong> Is there a name that still tightens your chest? Start not with a feeling, but with a prayer: 'Lord, I release them to You. Help my heart catch up.' Repeat it as often as you need to."}
 ];
-var prayers=[
- {title:"The Lord's Prayer",tipref:"Matthew 6:9–13",tip:"Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven. Give us today our daily bread. And forgive us our debts, as we also have forgiven our debtors. And lead us not into temptation, but deliver us from the evil one.",ref:"Matthew 6:9–13 — Taught by Jesus",text:"Our Father in heaven,\nhallowed be your name,\nyour kingdom come,\nyour will be done,\non earth as it is in heaven.\nGive us today our daily bread.\nAnd forgive us our debts,\nas we also have forgiven our debtors.\nAnd lead us not into temptation,\nbut deliver us from the evil one.\nFor yours is the kingdom and the power\nand the glory forever. Amen.",meta:"Jesus gave this prayer when His disciples asked, “Lord, teach us to pray” (Luke 11:1). Christians have prayed it together in worship for two thousand years."},
- {title:"Psalm 23 — The Lord Is My Shepherd",tipref:"Psalm 23",tip:"The Lord is my shepherd, I lack nothing. He makes me lie down in green pastures, he leads me beside quiet waters, he refreshes my soul. He guides me along the right paths for his name's sake. Even though I walk through the darkest valley, I will fear no evil, for you are with me; your rod and your staff, they comfort me. You prepare a table before me in the presence of my enemies. You anoint my head with oil; my cup overflows. Surely your goodness and love will follow me all the days of my life, and I will dwell in the house of the Lord forever.",ref:"Psalm 23 — A Psalm of David",text:"The Lord is my shepherd, I lack nothing.\nHe makes me lie down in green pastures,\nhe leads me beside quiet waters,\nhe refreshes my soul.\nHe guides me along the right paths for his name's sake.\nEven though I walk through the darkest valley,\nI will fear no evil, for you are with me;\nyour rod and your staff, they comfort me.\nYou prepare a table before me in the presence of my enemies.\nYou anoint my head with oil; my cup overflows.\nSurely your goodness and love will follow me\nall the days of my life,\nand I will dwell in the house of the Lord forever.",meta:"Perhaps the most loved passage in the whole Bible — prayed at bedsides, funerals, and in times of fear and gratitude alike."},
- {title:"The Serenity Prayer",ref:"Commonly attributed to Reinhold Niebuhr",text:"God, grant me the serenity\nto accept the things I cannot change,\ncourage to change the things I can,\nand wisdom to know the difference.\n\nLiving one day at a time,\nenjoying one moment at a time,\naccepting hardships as the pathway to peace;\ntaking, as He did, this sinful world as it is,\nnot as I would have it;\ntrusting that He will make all things right\nif I surrender to His will;\nthat I may be reasonably happy in this life\nand supremely happy with Him forever in the next. Amen.",meta:"Prayed daily by millions, especially in recovery — a prayer for surrender, courage, and trust in God's wisdom."},
- {title:"Prayer of St. Francis",ref:"Traditional Franciscan prayer",text:"Lord, make me an instrument of your peace.\nWhere there is hatred, let me sow love;\nwhere there is injury, pardon;\nwhere there is doubt, faith;\nwhere there is despair, hope;\nwhere there is darkness, light;\nand where there is sadness, joy.\n\nO Divine Master, grant that I may not so much seek\nto be consoled as to console;\nto be understood as to understand;\nto be loved as to love.\nFor it is in giving that we receive;\nit is in pardoning that we are pardoned;\nand it is in dying that we are born to eternal life. Amen.",meta:"A prayer for becoming like Christ in how we treat others — seeking to give more than we seek to get."},
- {title:"A Morning Prayer",tipref:"Lamentations 3:22–23",tip:"Because of the Lord's great love we are not consumed, for his compassions never fail. They are new every morning: great is your faithfulness.",ref:"A prayer to begin the day — after Lamentations 3:22–23",text:"Lord, thank You for this new morning\nand for mercies that are new with it.\nGreat is Your faithfulness.\n\nGuide my steps, guard my words,\nand give me a heart quick to love and slow to anger.\nHelp me to work faithfully, rest trustingly,\nand notice Your goodness in ordinary things.\nGo before me today, Jesus — I will follow. Amen.",meta:"A simple way to start the day in gratitude and trust, echoing “great is your faithfulness.”"},
- {title:"The Jesus Prayer",tipref:"Luke 18:13",tip:"But the tax collector stood at a distance. He would not even look up to heaven, but beat his breast and said, 'God, have mercy on me, a sinner.'",ref:"After Luke 18:13 — The tax collector's prayer",text:"Lord Jesus Christ, Son of God,\nhave mercy on me, a sinner.\n\nLord Jesus Christ, Son of God,\nhave mercy on me, a sinner.\n\nLord Jesus Christ, Son of God,\nhave mercy on me, a sinner. Amen.",meta:"One of the oldest and simplest prayers in the Church, prayed slowly and repeatedly for centuries — often with the breath — to keep the heart turned toward Jesus and His mercy."},
- {title:"An Evening Prayer",tipref:"Psalm 4:8",tip:"In peace I will lie down and sleep, for you alone, Lord, make me dwell in safety.",ref:"A prayer to close the day — after Psalm 4:8",text:"Lord, thank You for this day —\nfor every good gift in it,\nand for carrying me through all it held.\n\nForgive me for the ways I fell short today:\nthe unkind word, the kindness I missed,\nthe moments I forgot You.\nWash it clean in Your mercy.\n\nNow I lie down to sleep in peace,\nfor You alone, Lord, make me dwell in safety.\nWatch over those I love tonight,\nand give us all rest in You. Amen.",meta:"The companion to the Morning Prayer — a way to end the day with gratitude, honest confession, and trust in God's watch through the night."},
- {title:"A Prayer of Thanksgiving",tipref:"Psalm 100:4–5",tip:"Enter his gates with thanksgiving and his courts with praise; give thanks to him and praise his name. For the Lord is good and his love endures forever; his faithfulness continues through all generations.",ref:"After Psalm 100 & 1 Thessalonians 5:18",text:"Father, I thank You —\nnot only for what You have given,\nbut for who You are.\n\nThank You for life and breath,\nfor food and home and people to love,\nfor work for my hands and rest for my body.\nThank You for mercies I noticed today,\nand for a thousand I did not.\n\nAbove all, thank You for Jesus —\nfor forgiveness, for hope,\nand for a love that endures forever.\nMake my whole life a thank-you. Amen.",meta:"Gratitude is a prayer all by itself. Pray this when you want to count your blessings slowly, and remember the Giver behind every gift."},
- {title:"Christ Be With Me",ref:"From St. Patrick's Breastplate — 5th century",text:"Christ with me, Christ before me,\nChrist behind me, Christ in me,\nChrist beneath me, Christ above me,\nChrist on my right, Christ on my left,\nChrist when I lie down, Christ when I sit down,\nChrist when I arise.\n\nChrist in the heart of everyone who thinks of me,\nChrist in the mouth of everyone who speaks of me,\nChrist in every eye that sees me,\nChrist in every ear that hears me.\n\nI arise today through a mighty strength —\nthe invocation of the Trinity,\nthrough belief in the Threeness,\nthrough confession of the Oneness\nof the Creator of creation. Amen.",meta:"From the ancient prayer attributed to St. Patrick, missionary to Ireland. A prayer for God's presence in every direction and every moment of the day."},
- {title:"A Prayer of Surrender",ref:"The Wesley Covenant Prayer — traditional",text:"I am no longer my own, but Yours.\nPut me to what You will, rank me with whom You will.\nPut me to doing, put me to suffering.\nLet me be employed for You or laid aside for You,\nexalted for You or brought low for You.\nLet me be full, let me be empty.\nLet me have all things, let me have nothing.\nI freely and heartily yield all things\nto Your pleasure and disposal.\n\nAnd now, O glorious and blessed God,\nFather, Son, and Holy Spirit,\nYou are mine, and I am Yours.\nSo be it.\nAnd the covenant which I have made on earth,\nlet it be ratified in heaven. Amen.",meta:"The covenant prayer John Wesley taught his followers to pray as they renewed their commitment to God — a wholehearted handing over of one's life, plans, and future."},
- {title:"A Prayer for Healing",tipref:"Psalm 147:3",tip:"He heals the brokenhearted and binds up their wounds.",ref:"After Psalm 147:3 — For body, mind & spirit",text:"Lord Jesus, Great Physician,\nYou healed the sick and comforted the suffering\nwhile You walked this earth,\nand You have not changed.\n\nI bring You my body, my pain, and my fear.\nTouch what is hurting, mend what is broken,\nand give me strength for today.\nBless the hands of those who care for me,\nand work through every treatment for my good.\n\nWhen I am anxious in the night, be near.\nWhen I am weary, carry me.\nHeal me, Lord, in body, mind, and spirit,\nand let me rest in Your love. Amen.",meta:"For times of illness, pain, or recovery — and for praying on behalf of someone you love who is unwell. Just speak their name where this prayer says “me.”"},
- {title:"A Prayer When Anxious",tipref:"Philippians 4:6–7",tip:"Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.",ref:"After Philippians 4:6–7",text:"Lord, my heart is anxious,\nand my thoughts will not be still.\nYou tell me not to be anxious about anything,\nbut to bring everything to You in prayer —\nso here it is, all of it, by name.\n\nI give You my worries about tomorrow,\nmy fears for those I love,\nand the things I cannot control or fix.\nThank You that You hear me,\nand that You have carried me through every day so far.\n\nNow let Your peace —\nthe peace that passes all understanding —\nguard my heart and my mind in Christ Jesus.\nQuiet me, Lord, and help me trust You\nwith what I cannot see. Amen.",meta:"Paul wrote Philippians 4 from prison. This prayer follows his pattern exactly: bring it all to God, with thanksgiving, and receive the peace that guards heart and mind."},
- {title:"Grace Before Meals",ref:"A traditional table blessing",text:"Bless us, O Lord, and these Your gifts\nwhich we are about to receive from Your bounty,\nthrough Christ our Lord. Amen.\n\nThank You for this food,\nand for the hands that grew it, prepared it,\nand brought it to our table.\nRemember those who are hungry today,\nand make us as generous in sharing\nas You have been generous to us. Amen.",meta:"The classic grace prayed at Christian tables for generations, with a short thanksgiving added — a reminder that every meal is a gift received, not just a thing consumed."}
-];
-var prompts=[
- "What is one way you have seen God's faithfulness in the last week — even in something small?",
- "Which verse on this page do you most need today, and why? Write it out in your own words as a prayer.",
- "What burden are you carrying that Jesus invites you to hand to Him (Matthew 11:28)? Name it honestly.",
- "Who could you show the love of Christ to today in one practical way? Write their name and what you'll do.",
- "What are three gifts from God today — ordinary or extraordinary — that you want to thank Him for?",
- "Is there someone you need to forgive, or ask forgiveness from? What would a first step look like?",
- "Where do you need God's peace right now? Picture Jesus speaking 'Peace I leave with you' (John 14:27) into that exact place."
-];
+// The thirteen well-known prayers and the Quiet Prayer prompts live in
+// the Prayers page itself (prayers.html), written into its HTML.
 
 // Date handling
 var now=new Date();
 var niceDate=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 document.getElementById('heroDate').textContent=niceDate;
 document.getElementById('votdDate').textContent=niceDate;
-// Daily devotions — rotates by day of year, the same way the Verse of the Day does.
+// Daily devotions — rotates by day of year, the same way the Verse of the Day does,
+// except Christmas Eve and Christmas Day, which are pinned (see the Christmas
+// pin beside renderDevotion below).
 // Body paragraphs may contain {0}, {1}… placeholders, replaced with tappable verse
 // references from inlineRefs so they use the same pop-up / BibleGateway behaviour.
 var devotions=[
@@ -997,7 +983,25 @@ function renderDevotion(d){
   prayerEl.innerHTML='<strong>Prayer:</strong> <em></em>';
   prayerEl.querySelector('em').textContent=d.prayer;
 }
+// Christmas pin: every year, Christmas Eve shows "The Prince of Peace"
+// and Christmas Day shows "Immanuel, God With Us", whatever the rotation
+// would otherwise land on those dates (in a non-leap year it would show
+// "He Has Risen" and "The Advocate Who Teaches"). Every other day keeps
+// the plain rotation untouched. The two are looked up by title in
+// whichever list is in use — the assets/data.js list when it loaded, the
+// built-in list above when it didn't — so the pin holds either way, in
+// leap years too; if a title is ever renamed, that date quietly falls
+// back to the rotation.
 var devotionIdx=dayIndex()%devotions.length;
+(function(){
+  var pinnedTitle=null;
+  if(now.getMonth()===11&&now.getDate()===24) pinnedTitle='The Prince of Peace';
+  if(now.getMonth()===11&&now.getDate()===25) pinnedTitle='Immanuel, God With Us';
+  if(!pinnedTitle) return;
+  for(var i=0;i<devotions.length;i++){
+    if(devotions[i].title===pinnedTitle){ devotionIdx=i; return; }
+  }
+})();
 renderDevotion(devotions[devotionIdx]);
 // Home page preview of today's devotion — kept in step with the Today page.
 (function(){
@@ -1130,82 +1134,8 @@ teachBtns.forEach(function(btn){ btn.addEventListener('click',function(){
 });});
 (function(){ var t=teachings[0]; var tr=document.getElementById('teachRef'); tr.setAttribute('data-tip',t.quote.replace(/^“|”$/g,'')); tr.setAttribute('data-tipref',t.ref.split(' — ')[0]); })();
 
-// Prayers tabs
-function showPrayer(i){
-  var p=prayers[i];
-  document.getElementById('prayerTitle').textContent=p.title;
-  var pr=document.getElementById('prayerRef'); pr.textContent=p.ref;
-  if(p.tip){ pr.classList.add('vref'); pr.tabIndex=0; pr.setAttribute('role','link'); pr.setAttribute('data-tip',p.tip); pr.setAttribute('data-tipref',p.tipref||p.ref); }
-  else{ pr.classList.remove('vref'); pr.removeAttribute('tabindex'); pr.removeAttribute('role'); pr.removeAttribute('data-tip'); pr.removeAttribute('data-tipref'); }
-  document.getElementById('prayerText').textContent=p.text;
-  document.getElementById('prayerMeta').textContent=p.meta;
-  document.getElementById('prayerCopyMsg').textContent='';
-}
-showPrayer(0);
-var prayerBtns=document.querySelectorAll('[data-prayer]');
-prayerBtns.forEach(function(btn){ btn.addEventListener('click',function(){
-  prayerBtns.forEach(function(b){b.classList.remove('active')}); btn.classList.add('active');
-  showPrayer(parseInt(btn.getAttribute('data-prayer'),10));
-});});
-document.getElementById('copyPrayerBtn').addEventListener('click',function(){
-  var active=document.querySelector('[data-prayer].active'); var idx=active?parseInt(active.getAttribute('data-prayer'),10):0; var p=prayers[idx];
-  copyTextToClipboard(p.title+'\n'+p.text,document.getElementById('prayerCopyMsg'),'Copied — the prayer is on your clipboard.');
-});
-
-// Quiet Prayer — a quiet moment with Scripture: one promise at a time,
-// each with a short prayer to pray back. Previous/Next step through the
-// list; on the last promise, Next becomes "Start again".
-var stillPromises=[
- {ref:"Psalm 46:10",text:"Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.",prayer:"Lord, I stop striving for a moment. You are God, and You are with me — that is enough for right now."},
- {ref:"Isaiah 41:10",text:"So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.",prayer:"Lord, when I feel afraid, remind me You are holding me up. Strengthen me for today."},
- {ref:"Matthew 11:28",text:"Come to me, all you who are weary and burdened, and I will give you rest.",prayer:"Jesus, I come to You just as I am — tired and carrying too much. Teach me to rest in You."},
- {ref:"Psalm 62:1–2",text:"Truly my soul finds rest in God; my salvation comes from him. Truly he is my rock and my salvation; he is my fortress, I will never be shaken.",prayer:"Lord, be my rock when everything feels unsteady. Let my soul find its rest in You alone."},
- {ref:"Lamentations 3:22–23",text:"Because of the Lord's great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.",prayer:"Father, thank You that Your mercy met me again this morning. Great is Your faithfulness."},
- {ref:"John 14:27",text:"Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid.",prayer:"Jesus, let Your peace settle my heart. I receive it, and I will not be afraid. Amen."}
-];
-var stillIdx=0;
-function showStill(idx){
-  stillIdx=Math.max(0,Math.min(idx,stillPromises.length-1));
-  var p=stillPromises[stillIdx];
-  var body=document.getElementById('stillBody');
-  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function apply(){
-    document.getElementById('stillVerse').textContent='“'+p.text+'”';
-    var refEl=document.getElementById('stillRef');
-    refEl.textContent=p.ref;
-    refEl.setAttribute('data-tipref',p.ref);
-    refEl.setAttribute('data-tip',p.text);
-    document.getElementById('stillPrayer').textContent=p.prayer;
-    document.getElementById('stillCount').textContent='Promise '+(stillIdx+1)+' of '+stillPromises.length;
-    var dots=document.getElementById('stillDots').children;
-    for(var i=0;i<dots.length;i++){ dots[i].className=(i===stillIdx)?'active':''; }
-    document.getElementById('stillPrev').disabled=(stillIdx===0);
-    document.getElementById('stillNext').textContent=(stillIdx===stillPromises.length-1)?'↻ Start again':'Next promise →';
-    body.classList.remove('fading');
-  }
-  if(reduced){ apply(); }
-  else{ body.classList.add('fading'); setTimeout(apply,250); }
-}
-document.getElementById('stillNext').addEventListener('click',function(){
-  showStill(stillIdx===stillPromises.length-1?0:stillIdx+1);
-});
-document.getElementById('stillPrev').addEventListener('click',function(){ showStill(stillIdx-1); });
-
-// Journal — Today's prompt rotates daily by day of year, the same way the
-// Verse of the Day and the daily devotion do. The New prompt button still
-// steps forward through the list from today's prompt.
-var promptIdx=dayIndex()%prompts.length;
-document.getElementById('promptText').textContent=prompts[promptIdx];
-document.getElementById('newPromptBtn').addEventListener('click',function(){ promptIdx=(promptIdx+1)%prompts.length; document.getElementById('promptText').textContent=prompts[promptIdx]; });
-var journal=document.getElementById('journal');
-journal.addEventListener('input',function(){ var words=journal.value.trim()?journal.value.trim().split(/\s+/).length:0; document.getElementById('wordCount').textContent=words; });
-document.getElementById('copyJournalBtn').addEventListener('click',function(){ if(!journal.value.trim()){document.getElementById('journalMsg').textContent='Write something first.';return;} copyTextToClipboard(journal.value,document.getElementById('journalMsg'),'Reflection copied.'); });
-document.getElementById('downloadJournalBtn').addEventListener('click',function(){
-  if(!journal.value.trim()){document.getElementById('journalMsg').textContent='Write something first, then download.';return;}
-  var content='Faith & Reflection — '+niceDate+'\nPrompt: '+document.getElementById('promptText').textContent+'\n\n'+journal.value+'\n';
-  var blob=new Blob([content],{type:'text/plain'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='reflection-'+now.toISOString().slice(0,10)+'.txt'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-  document.getElementById('journalMsg').textContent='Downloaded — keep it somewhere you\'ll revisit.';
-});
+// Prayer menu, Quiet Prayer, and the reflection journal live on the
+// Prayers page (prayers.html) with the prayers themselves.
 
 // Verse hover tags — tooltip with the actual words of each referenced verse
 var vtip=document.createElement('div'); vtip.id='vtip'; vtip.setAttribute('role','tooltip');
@@ -1624,49 +1554,6 @@ window.addEventListener('resize',function(){ hideTip(); });
 })();
 
 
-// Prayers sub-tabs — Well-Known Prayers and Quiet Prayer. Quiet Prayer used
-// to be its own top-level tab; it now lives here under Prayers, and #quiet
-// still opens Prayers straight on it so older links keep working.
-(function(){
-  var tabs=document.querySelectorAll('[data-prayers-tab]');
-  var panels=document.querySelectorAll('[data-prayers-panel]');
-  if(!tabs.length) return;
-  function show(name,updateHash){
-    tabs.forEach(function(t){
-      var on=t.getAttribute('data-prayers-tab')===name;
-      t.classList.toggle('active',on);
-      t.setAttribute('aria-selected',on?'true':'false');
-    });
-    panels.forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-prayers-panel')===name); });
-    var title=name==='quiet'?"Quiet Prayer & God's Promises — Faith and Reflection":'Christian Prayers for Peace, Healing & Gratitude — Faith and Reflection';
-    var desc=name==='quiet'?'A quiet place to rest in God’s promises one at a time, reflect on a gentle prompt, and receive a benediction.':'Well-known Christian prayers for morning and evening, anxiety and healing, gratitude and surrender, including the Lord’s Prayer and Psalm 23 — plus Quiet Prayer, to rest in God’s promises.';
-    document.title=title;
-    ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',desc);});
-    ['meta[property="og:title"]','meta[name="twitter:title"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',title);});
-    var ogUrl=document.querySelector('meta[property="og:url"]');
-    if(ogUrl) ogUrl.setAttribute('content','https://faithandreflection.com/#'+(name==='quiet'?'quiet':'prayers'));
-    if(updateHash){
-      try{ window.history.replaceState(null,'',name==='quiet'?'#quiet':'#prayers'); }catch(e){}
-    }
-  }
-  tabs.forEach(function(tab){
-    tab.addEventListener('click',function(){ show(tab.getAttribute('data-prayers-tab'),true); });
-  });
-  function fromHash(){
-    var h=(window.location.hash||'').replace('#','');
-    if(h==='quiet') show('quiet',false);
-    else if(h==='prayers') show('well-known',false);
-  }
-  window.addEventListener('hashchange',fromHash);
-  // Links to Prayers start on Well-Known Prayers, unless a link asks for
-  // Quiet Prayer by name (the homepage "weary" link does).
-  document.querySelectorAll('[data-nav="prayers"]').forEach(function(link){
-    link.addEventListener('click',function(){ show(link.getAttribute('data-open-prayers')||'well-known',true); });
-  });
-  fromHash();
-})();
-
-
 // About sub-tabs — About Me and Contact. Contact holds the newsletter
 // signup and the contact@faithandreflection.com address.
 // #contact opens About straight on Contact.
@@ -1844,7 +1731,6 @@ window.addEventListener('resize',function(){ hideTip(); });
     gentleIn(document.getElementById('votdText'),0);
     gentleIn(document.getElementById('votdRef'),70);
   });
-  onTap('newPromptBtn',function(){ gentleIn(document.getElementById('promptText'),0); });
   var themeFilters=document.getElementById('themeFilters');
   if(themeFilters) themeFilters.addEventListener('click',function(e){
     if(!e.target||e.target.tagName!=='BUTTON') return;
@@ -1858,15 +1744,9 @@ window.addEventListener('resize',function(){ hideTip(); });
       gentleIn(document.getElementById('teachApply'),140);
     });
   });
-  document.querySelectorAll('[data-prayer]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      gentleIn(document.getElementById('prayerTitle'),0);
-      gentleIn(document.getElementById('prayerText'),70);
-    });
-  });
-  // Sub-tab panels (Prophecies / Prayers / About) ease in the same way;
+  // Sub-tab panels (Prophecies / About) ease in the same way;
   // the video panel is left alone so the player is never disturbed.
-  [['data-prop-tab','data-prop-panel'],['data-prayers-tab','data-prayers-panel'],['data-about-tab','data-about-panel'],['data-parable-tab','data-parable-panel'],['data-endtime-tab','data-endtime-panel']].forEach(function(pair){
+  [['data-prop-tab','data-prop-panel'],['data-about-tab','data-about-panel'],['data-parable-tab','data-parable-panel'],['data-endtime-tab','data-endtime-panel']].forEach(function(pair){
     document.querySelectorAll('['+pair[0]+']').forEach(function(tab){
       tab.addEventListener('click',function(){
         var name=tab.getAttribute(pair[0]);

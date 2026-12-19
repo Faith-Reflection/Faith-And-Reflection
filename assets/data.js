@@ -10,7 +10,15 @@
    or devotion together as one block. In a devotion body, {0}, {1} mark
    where the tappable verse references from inlineRefs appear.
    If an entry is malformed, the page falls back to its built-in list
-   for that section rather than showing a broken page. */
+   for that section rather than showing a broken page.
+
+   Christmas pin: the page always shows "The Prince of Peace" on
+   December 24 and "Immanuel, God With Us" on December 25, every year,
+   overriding the rotation on those two dates only (the pin itself
+   lives in script.js, beside renderDevotion, and looks the two up
+   by title in whichever list is in use — this file's or the built-in
+   copy). Please keep those two titles worded exactly as they are,
+   or the pin will quietly stop applying. */
 
 window.FAITH_DATA = {
 

@@ -177,7 +177,7 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .world-events .fig-points{display:block}
 .world-events .fig-points li{margin-top:12px;display:flow-root}
 .world-events .fig-points li:first-child{margin-top:0}
-@media(max-width:560px){.world-photo{width:46%}.world-photo.right{margin-left:14px}.world-photo.left{margin-right:14px}.world-photo figcaption{font-size:11.5px}}
+@media(max-width:560px){.world-photo{width:34%;max-width:132px;margin-bottom:10px}.world-photo.right{margin-left:12px}.world-photo.left{margin-right:12px}.world-photo figcaption{font-size:11px}.world-events .fig-points li{padding:14px 16px}.world-events ul.watch-points{margin-top:0}.world-events ul.watch-points li{display:block;background:none;border:none;border-radius:0;padding:0;line-height:1.7}}
 .parable-fig{max-width:860px;margin:18px auto 0}
 .parable-fig .verse-card{padding:30px 32px}
 @media(max-width:560px){.parable-fig .verse-card{padding:24px 22px}}
