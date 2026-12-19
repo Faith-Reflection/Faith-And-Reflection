@@ -6,7 +6,7 @@
 // effort and guarded, so deep links and back/forward keep working.
 (function(){
   var pages=['home','today','prophecies','timeline','rapture','jesus','scripture','questions','about'];
-  var titles={home:'Faith and Reflection — Daily Christian Devotion & Bible Verses',today:'Daily Christian Devotion — Faith and Reflection',prophecies:'Bible Prophecies Fulfilled in Jesus — Faith and Reflection',timeline:"Bible Timeline: God's Prophetic Story — Faith and Reflection",rapture:'The Rapture: Caught Up to Meet the Lord — Faith and Reflection',jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Bible Verses for Hope, Peace & Strength — Faith and Reflection',questions:'Questions of Faith — Faith and Reflection',about:'About This Christian Devotion — Faith and Reflection'};
+  var titles={home:'Faith and Reflection — Daily Christian Devotion & Bible Verses',today:'Daily Christian Devotion — Faith and Reflection',prophecies:'Bible Prophecies Fulfilled in Jesus — Faith and Reflection',timeline:"Bible Timeline: God's Prophetic Story — Faith and Reflection",rapture:'The Rapture Before the Tribulation — Faith and Reflection',jesus:'Teachings of Jesus — Faith and Reflection',scripture:'Bible Verses for Hope, Peace & Strength — Faith and Reflection',questions:'Questions of Faith — Faith and Reflection',about:'About This Christian Devotion — Faith and Reflection'};
   // A short, honest description for each page, kept in step with the title so
   // search results, bookmarks, and shared links describe the page being viewed.
   var descriptions={
@@ -14,7 +14,7 @@
     today:'A short daily Christian devotion with a Bible passage, a reflection, and a prayer — a new reading takes its place each morning.',
     prophecies:'Bible prophecies spoken centuries before Jesus — His birth, suffering, and kingdom — each paired with where it came true, plus short videos.',
     timeline:"God's one story from Genesis to Revelation: creation, the covenants, the prophets, Jesus, and the kingdom still to come.",
-    rapture:'The rapture in Scripture — caught up to meet the Lord, our blessed hope — with the key passages to read, hear aloud, and be encouraged by.',
+    rapture:'The pre-tribulation rapture in Scripture — caught up to meet the Lord before the Tribulation: ten arguments, answers to post-tribulation objections, a timeline, and the blessed hope.',
     jesus:'The teachings of Jesus in His own words — the Beatitudes, loving your neighbour, forgiveness, and the way of the kingdom.',
     scripture:'Bible verses for what you are carrying — hope, peace, strength, love, and gratitude — to read, hear aloud, and carry with you.',
     questions:'Honest answers to common questions about Jesus, prayer, suffering, forgiveness and following God — grounded in Scripture, with passages to read for yourself.',
@@ -1961,4 +1961,184 @@ window.addEventListener('resize',function(){ hideTip(); });
     window.addEventListener('resize',function(){ heroW=0;heroH=0;sizeCanvas(); });
     sizeCanvas();
   }
+})();
+
+
+// Rapture page — sub-navigation, the interactive timeline, gold BibleGateway
+// references, and listen-aloud for the promise passages and closing prayer.
+// Sub-navigation scrolls without touching the URL hash, because the hash is
+// the site's page router (#rapture, #jesus, ...).
+(function(){
+  var page=document.getElementById('rapture');
+  if(!page) return;
+
+  // Gold references: wrap every full Scripture citation in the Rapture
+  // content in a BibleGateway (NIV) link, the same destination the verse
+  // pop-ups use. Quoted references keep their pop-up (.vref) instead, and
+  // citations inside summaries stay plain so tapping them still opens the
+  // argument rather than leaving the page.
+  var rapRefRe=/\b(?:(?:1|2|3)\s+)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation)\s+\d+(?::\d+(?:[–-]\d+)?(?:\s*,\s*\d+(?:[–-]\d+)?)*)?(?:\s*[–-]\s*\d+)?\b/g;
+  function linkifyRefs(root){
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false);
+    var nodes=[];
+    while(walker.nextNode()){
+      var n=walker.currentNode;
+      if(!n.nodeValue||!/\d/.test(n.nodeValue)) continue;
+      var p=n.parentElement;
+      if(!p||p.closest('a,button,summary,.vref,script,style')) continue;
+      nodes.push(n);
+    }
+    nodes.forEach(function(node){
+      var text=node.nodeValue, frag=document.createDocumentFragment(), last=0, m;
+      rapRefRe.lastIndex=0;
+      while((m=rapRefRe.exec(text))!==null){
+        if(m.index>last) frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+        var a=document.createElement('a');
+        a.className='rap-ref';
+        a.href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(m[0].replace(/–/g,'-'))+'&version=NIV';
+        a.target='_blank'; a.rel='noopener noreferrer';
+        a.title='Read '+m[0]+' on BibleGateway (NIV)';
+        a.textContent=m[0];
+        frag.appendChild(a);
+        last=m.index+m[0].length;
+      }
+      if(last>0){
+        if(last<text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag,node);
+      }
+    });
+  }
+  linkifyRefs(page);
+
+  // Sub-navigation: smooth-scroll to each part, tan tab for where you are.
+  var subBtns=Array.prototype.slice.call(page.querySelectorAll('.rap-subnav button'));
+  function setActiveSub(id){
+    subBtns.forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-rap-scroll')===id); });
+  }
+  page.querySelectorAll('[data-rap-scroll]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var target=document.getElementById(btn.getAttribute('data-rap-scroll'));
+      if(!target) return;
+      setActiveSub(target.id);
+      var bar=document.querySelector('.topbar');
+      var offset=(bar?bar.offsetHeight:0)+14;
+      var y=target.getBoundingClientRect().top+window.pageYOffset-offset;
+      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+    });
+  });
+  if('IntersectionObserver' in window){
+    var secObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) setActiveSub(e.target.id); });
+    },{rootMargin:'-28% 0px -62% 0px'});
+    page.querySelectorAll('.rap-sec').forEach(function(s){ secObs.observe(s); });
+  }
+  setActiveSub('rap-promise');
+
+  // Interactive timeline — Church Age to eternity.
+  var stages=[
+    {
+      title:"The Church Age", when:"Now — from Pentecost until the trumpet",
+      body:"<p>God is building His Church, taking out of the nations “a people for his name” (Acts 15:14). Daniel’s prophetic clock for Israel is paused between the sixty-ninth and seventieth weeks. No prophesied event must happen before the Rapture — <strong>this is the age of grace, and it could end today.</strong></p>",
+      quote:"“Behold, now is the accepted time; behold, now is the day of salvation.”", cite:"2 Corinthians 6:2"
+    },
+    {
+      title:"The Rapture", when:"Any moment — signless and sudden",
+      body:"<p>The Lord descends with a shout and the trump of God. The dead in Christ rise first; living believers are changed in the twinkling of an eye; together we are <strong>caught up to meet Him in the air</strong> and taken to the Father’s house. The Restrainer is removed, and the stage is set on earth for the man of sin.</p>",
+      quote:"“Then we which are alive and remain shall be caught up together with them in the clouds, to meet the Lord in the air.”", cite:"1 Thessalonians 4:17"
+    },
+    {
+      title:"Seven Years — Heaven and Earth", when:"Daniel’s seventieth week",
+      body:"<p>Two stories unfold at once:</p><div class='rap-parallel'><div><h4>In heaven — the Church</h4><p>The judgment seat of Christ, where our works are tried and rewards given (2 Corinthians 5:10; 1 Corinthians 3:12–15), and the marriage supper of the Lamb, where the Bride is presented in fine linen (Revelation 19:7–9).</p></div><div><h4>On earth — the Tribulation</h4><p>A covenant with Israel confirmed and broken (Daniel 9:27); seal, trumpet, and bowl judgments; the Antichrist revealed; Israel refined and a great multitude saved out of great tribulation (Revelation 7:14). The Church is absent from the earth — kept from the hour.</p></div></div>",
+      quote:"“I also will keep thee from the hour of temptation, which shall come upon all the world.”", cite:"Revelation 3:10"
+    },
+    {
+      title:"The Second Coming", when:"To the earth, in glory",
+      body:"<p>Heaven opens. Christ returns <strong>with</strong> His saints — the bride already with Him, following Him out of heaven — to the Mount of Olives. Every eye sees Him. The beast and false prophet are cast into the lake of fire, Israel looks on Him whom they pierced and mourns, and the nations are judged.</p>",
+      quote:"“And his feet shall stand in that day upon the mount of Olives… and the LORD my God shall come, and all the saints with thee.”", cite:"Zechariah 14:4–5"
+    },
+    {
+      title:"The Millennial Kingdom", when:"One thousand years",
+      body:"<p>Satan is bound, and Christ reigns from Jerusalem with His resurrected saints. The curse is lifted in measure, the wolf dwells with the lamb, and “the earth shall be full of the knowledge of the LORD, as the waters cover the sea” (Isaiah 11:9). The promises to Israel are fulfilled in the land, before the watching nations.</p>",
+      quote:"“And they lived and reigned with Christ a thousand years.”", cite:"Revelation 20:4"
+    },
+    {
+      title:"Eternity", when:"New heaven and new earth — forever",
+      body:"<p>After the final judgment, God makes all things new. The holy city descends, the tabernacle of God is with men, and He wipes away every tear. No more death, sorrow, crying, or pain — and no more separation, ever.</p>",
+      quote:"“And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain.”", cite:"Revelation 21:4"
+    }
+  ];
+  var panel=document.getElementById('rapTlPanel');
+  var tlBtns=Array.prototype.slice.call(page.querySelectorAll('.rap-tl-btn'));
+  function showStage(i){
+    var s=stages[i]; if(!s||!panel) return;
+    var quoteText=s.quote.replace(/^[“\"]+|[”\"]+$/g,'');
+    panel.innerHTML='<h4>'+s.title+'</h4><p class="rap-when">'+s.when+'</p>'+s.body+
+      '<blockquote>'+s.quote+'<cite class="vref" tabindex="0" role="link"></cite></blockquote>';
+    var cite=panel.querySelector('cite');
+    cite.textContent=s.cite;
+    cite.setAttribute('data-tipref',s.cite+' (KJV)');
+    cite.setAttribute('data-tip',quoteText);
+    linkifyRefs(panel);
+    tlBtns.forEach(function(b,j){ b.setAttribute('aria-selected',j===i?'true':'false'); });
+  }
+  tlBtns.forEach(function(b){
+    b.addEventListener('click',function(){ showStage(parseInt(b.getAttribute('data-rap-stage'),10)); });
+  });
+  showStage(0);
+
+  // Listen aloud — the site's natural-voice reader, slow and calm.
+  var rapCurrent=null;
+  function resetRapBtn(){
+    if(!rapCurrent) return;
+    rapCurrent.classList.remove('playing');
+    rapCurrent.setAttribute('aria-pressed','false');
+    var label=rapCurrent.querySelector('span');
+    if(label) label.textContent=rapCurrent.getAttribute('data-label')||'Listen';
+    rapCurrent=null;
+  }
+  page.querySelectorAll('[data-speak]').forEach(function(btn){
+    var label=btn.querySelector('span');
+    if(label) btn.setAttribute('data-label',label.textContent);
+    if(!('speechSynthesis' in window)){
+      btn.disabled=true;
+      if(label) label.textContent='Listen unavailable';
+      return;
+    }
+    btn.addEventListener('click',function(){
+      if(rapCurrent===btn){
+        if(typeof stopSpeech==='function') stopSpeech();
+        else window.speechSynthesis.cancel();
+        resetRapBtn();
+        return;
+      }
+      if(typeof stopSpeech==='function') stopSpeech();
+      resetRapBtn();
+      var utter=new SpeechSynthesisUtterance(btn.getAttribute('data-speak'));
+      utter.rate=0.9; utter.pitch=0.95;
+      utter.onend=function(){ if(rapCurrent===btn) resetRapBtn(); };
+      utter.onerror=function(e){
+        if(rapCurrent===btn) resetRapBtn();
+        var en=e&&e.error?e.error:'';
+        if(en!=='canceled'&&en!=='interrupted'&&typeof showTtsNote==='function'){
+          showTtsNote("Audio didn't play. Check your phone's volume, then tap Listen again.");
+        }
+      };
+      rapCurrent=btn;
+      btn.classList.add('playing');
+      btn.setAttribute('aria-pressed','true');
+      if(label) label.textContent='Stop';
+      if(typeof speakWithBestVoice==='function') speakWithBestVoice(utter);
+      else window.speechSynthesis.speak(utter);
+    });
+  });
+  // Leaving the Rapture page stops its reading, like the podcast pauses.
+  document.querySelectorAll('[data-nav]').forEach(function(link){
+    link.addEventListener('click',function(){
+      if(rapCurrent){
+        if(typeof stopSpeech==='function') stopSpeech();
+        resetRapBtn();
+      }
+    });
+  });
 })();
