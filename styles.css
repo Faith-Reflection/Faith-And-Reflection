@@ -1,4 +1,3 @@
-
 :root{
   --bg:#fcfaf6; --bg2:#f3eee3; --surface:#ffffff; --surface2:#f8f3e8;
   --ink:#1e1a13; --ink2:#5c5344; --ink3:#8a7f6d;
@@ -526,13 +525,19 @@ html[data-daypart="night"] .hero-img{filter:brightness(.8) saturate(.88)}
 .rap-hero-verse p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.5;margin:0}
 .rap-hero-verse cite{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#f4dd9f}
 .rap-begin{margin-top:26px}
-.rap-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+/* Section sub-tabs, as on Adam's private page: the bar sticks under the
+   site header (the script sets --rap-sticky-top to the header's height)
+   and each tap switches to that section alone, instead of one long
+   scroll through all nine. */
+.rap-subnav{position:sticky;top:var(--rap-sticky-top,118px);z-index:55;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;padding:10px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .rap-subnav button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);padding:9px 15px;border-radius:999px;font-family:inherit;font-weight:700;font-size:13.5px;min-height:40px}
 .rap-subnav button:hover{border-color:var(--tan-line);color:var(--ink)}
 .rap-subnav button.active{background:var(--tan);color:var(--tan-ink);border-color:var(--tan-line)}
 .rap-subnav button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .rap-howto{color:var(--ink3);font-size:13.5px;margin:8px 0 0;max-width:640px}
-.rap-sec{padding:48px 0 4px;scroll-margin-top:132px}
+.rap-sec{display:none;padding:34px 0 4px;scroll-margin-top:132px}
+.rap-sec.active{display:block;animation:pageIn .3s ease}
+@media print{.rap-sec{display:block!important}.rap-subnav{display:none!important}}
 .rap-h{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:8px 0 12px;font-weight:600}
 .rap-h em{font-style:italic;color:var(--gold)}
 .rap .lede{max-width:720px;font-size:17px}
@@ -662,6 +667,9 @@ p.rap-cite{display:inline-block;align-self:flex-start}
   .rap-col-b::before{content:"The Second Coming";display:block;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:700;color:var(--ink);margin-bottom:4px}
 }
 @media(max-width:560px){
+  /* Compact sub-tabs on phones, so the sticky bar stays three rows. */
+  .rap-subnav{gap:6px;padding:8px 0}
+  .rap-subnav button{padding:6px 9px;font-size:12.5px}
   .rap-sec{padding-top:38px;scroll-margin-top:158px}
   .rap-hero{min-height:480px}
   .rap-arg summary{gap:13px;padding:19px 2px}
@@ -675,7 +683,7 @@ p.rap-cite{display:inline-block;align-self:flex-start}
   .rap-col-b{padding-top:0}
   .rap-ref{white-space:normal}
 }
-@media (prefers-reduced-motion:reduce){.rap-chev,.rap-dot{transition:none}}
+@media (prefers-reduced-motion:reduce){.rap-chev,.rap-dot{transition:none}.rap-sec.active{animation:none}}
 /* Rapture colours — exact palette of the private page
    "The Rapture — before the storm" (Adam, Dec 18, 2026), scoped to
    this section only. Values copied from that page, light and dark. */
@@ -724,5 +732,3 @@ section.alt.rap{background:var(--bg)}
 .rap-closing .rap-listen:hover{border-color:#f4dd9f;color:#f4dd9f}
 .rap-closing .rap-listen.playing{background:var(--rap-gold-soft);border-color:var(--gold);color:var(--gold)}
 @media(max-width:860px){.rap-tl-track::before{background:linear-gradient(180deg,var(--gold),var(--line))}}
-
-@media(max-width:720px){.jesus-grid{grid-template-columns:1fr !important}}

@@ -1964,10 +1964,10 @@ window.addEventListener('resize',function(){ hideTip(); });
 })();
 
 
-// Rapture page — sub-navigation, the interactive timeline, gold BibleGateway
-// references, and listen-aloud for the promise passages and closing prayer.
-// Sub-navigation scrolls without touching the URL hash, because the hash is
-// the site's page router (#rapture, #jesus, ...).
+// Rapture page — section sub-tabs, the interactive timeline, gold
+// BibleGateway references, and listen-aloud for the promise passages and
+// closing prayer. The sub-tabs switch sections without touching the URL
+// hash, because the hash is the site's page router (#rapture, #jesus, ...).
 (function(){
   var page=document.getElementById('rapture');
   if(!page) return;
@@ -2010,30 +2010,64 @@ window.addEventListener('resize',function(){ hideTip(); });
   }
   linkifyRefs(page);
 
-  // Sub-navigation: smooth-scroll to each part, tan tab for where you are.
-  var subBtns=Array.prototype.slice.call(page.querySelectorAll('.rap-subnav button'));
-  function setActiveSub(id){
-    subBtns.forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-rap-scroll')===id); });
+  // Section sub-tabs, like the private page: one section shows at a time
+  // and the tab bar sticks under the site header, so visitors switch
+  // sections instead of scrolling through all nine in one long page.
+  var subNav=page.querySelector('.rap-subnav');
+  var subBtns=Array.prototype.slice.call(page.querySelectorAll('[data-rap-tab]'));
+  var rapSecs=Array.prototype.slice.call(page.querySelectorAll('.rap-sec'));
+  function setStickyTop(){
+    var bar=document.querySelector('.topbar');
+    if(bar) page.style.setProperty('--rap-sticky-top',bar.offsetHeight+'px');
   }
-  page.querySelectorAll('[data-rap-scroll]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var target=document.getElementById(btn.getAttribute('data-rap-scroll'));
-      if(!target) return;
-      setActiveSub(target.id);
+  function showRapSection(id,scroll){
+    var target=document.getElementById(id);
+    if(!target) return;
+    // Switching away stops any reading aloud in the section left behind
+    // (rapCurrent and resetRapBtn are declared with the listen code below).
+    if(typeof rapCurrent!=='undefined'&&rapCurrent&&!target.contains(rapCurrent)){
+      if(typeof stopSpeech==='function') stopSpeech();
+      else if('speechSynthesis' in window) window.speechSynthesis.cancel();
+      resetRapBtn();
+    }
+    subBtns.forEach(function(b){
+      var on=b.getAttribute('data-rap-tab')===id;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-selected',on?'true':'false');
+    });
+    rapSecs.forEach(function(s){ s.classList.toggle('active',s.id===id); });
+    if(scroll){
+      setStickyTop();
       var bar=document.querySelector('.topbar');
-      var offset=(bar?bar.offsetHeight:0)+14;
+      var offset=(bar?bar.offsetHeight:0)+(subNav?subNav.offsetHeight:0)+8;
       var y=target.getBoundingClientRect().top+window.pageYOffset-offset;
       var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
-    });
-  });
-  if('IntersectionObserver' in window){
-    var secObs=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting) setActiveSub(e.target.id); });
-    },{rootMargin:'-28% 0px -62% 0px'});
-    page.querySelectorAll('.rap-sec').forEach(function(s){ secObs.observe(s); });
+      window.scrollTo({top:Math.max(y,0),behavior:reduce?'auto':'smooth'});
+    }
   }
-  setActiveSub('rap-promise');
+  subBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){ showRapSection(btn.getAttribute('data-rap-tab'),true); });
+  });
+  // The hero's "Begin with the promise" button opens the first section.
+  page.querySelectorAll('[data-rap-scroll]').forEach(function(btn){
+    btn.addEventListener('click',function(){ showRapSection(btn.getAttribute('data-rap-scroll'),true); });
+  });
+  // Arrow keys move between the sub-tabs, as tabs are expected to behave.
+  if(subNav){
+    subNav.addEventListener('keydown',function(e){
+      var i=subBtns.indexOf(document.activeElement);
+      if(i===-1) return;
+      var next=null;
+      if(e.key==='ArrowRight') next=subBtns[(i+1)%subBtns.length];
+      else if(e.key==='ArrowLeft') next=subBtns[(i-1+subBtns.length)%subBtns.length];
+      else if(e.key==='Home') next=subBtns[0];
+      else if(e.key==='End') next=subBtns[subBtns.length-1];
+      if(next){ e.preventDefault(); next.focus(); showRapSection(next.getAttribute('data-rap-tab'),true); }
+    });
+  }
+  window.addEventListener('resize',setStickyTop);
+  setStickyTop();
+  showRapSection('rap-promise',false);
 
   // Interactive timeline — Church Age to eternity.
   var stages=[
