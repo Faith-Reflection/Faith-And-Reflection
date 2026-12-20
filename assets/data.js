@@ -24,9 +24,10 @@ window.FAITH_DATA = {
 
 /* Verse of the Day — one for every day of the year, in rotation order.
    The first 16 are also themed verses on the Scripture page, which
-   adds nine more of its own so every theme there holds five verses.
-   This list itself stays at 366 — please don't add the extra nine
-   here, or the daily rotation would shift. */
+   holds nine themes of five verses each (45 in all) written out in
+   index.html itself, so search engines can read them. This list
+   itself stays at 366 — please don't add the extra Scripture-page
+   verses here, or the daily rotation would shift. */
 dailyVerses: [
  {text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",ref:"John 3:16",theme:"love"},
  {text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",ref:"Joshua 1:9",theme:"strength"},

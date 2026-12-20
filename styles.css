@@ -1,3 +1,4 @@
+
 :root{
   --bg:#fcfaf6; --bg2:#f3eee3; --surface:#ffffff; --surface2:#f8f3e8;
   --ink:#1e1a13; --ink2:#5c5344; --ink3:#8a7f6d;
@@ -16,13 +17,14 @@ img{display:block;max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 /* The fixed side tabs (Ten Commandments on the left, Join the newsletter
    on the right) sit over the page edges, so the scrolling content keeps a
-   46px margin on each side — enough for the tabs plus a clear gap — until
-   the window is wide enough that the centred column already clears them,
-   when the margin eases back to the usual 20px. The header keeps its
-   tighter phone margins so the brand and the read-aloud switch stay on
-   one row; from tablet width up it follows the same margin as the text. */
-main .wrap,footer .wrap{padding-left:clamp(20px,calc(586px - 50%),46px);padding-right:clamp(20px,calc(586px - 50%),46px)}
-@media(min-width:641px){.topbar .wrap{padding-left:clamp(20px,calc(586px - 50%),46px);padding-right:clamp(20px,calc(586px - 50%),46px)}}
+   35px margin on each side — close to the tabs, with a small clear gap so
+   nothing overlaps them — until the window is wide enough that the
+   centred column already clears them, when the margin eases back to the
+   usual 20px. The header keeps its tighter phone margins so the brand
+   and the read-aloud switch stay on one row; from tablet width up it
+   follows the same margin as the text. */
+main .wrap,footer .wrap{padding-left:clamp(20px,calc(575px - 50%),35px);padding-right:clamp(20px,calc(575px - 50%),35px)}
+@media(min-width:641px){.topbar .wrap{padding-left:clamp(20px,calc(575px - 50%),35px);padding-right:clamp(20px,calc(575px - 50%),35px)}}
 /* NAV */
 .topbar{position:sticky;top:0;z-index:60;pointer-events:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:2px;padding-bottom:6px}
@@ -129,6 +131,14 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,44px);line-he
 .teach-extra .teach-prayer{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.55;font-style:italic;color:var(--ink);margin-top:14px}
 /* VERSES EXPLORER */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+/* Each theme is a real panel in the page, not something the script builds:
+   visitors see one quiet theme at a time, while search engines can read
+   all nine themes under their own headings. There is no combined
+   "all verses" list anywhere, hidden or otherwise. */
+.theme-panel{display:none;padding:0}
+.theme-panel.active{display:block}
+.theme-title{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3vw,32px);line-height:1.1;margin:2px 0 4px;font-weight:600}
+.theme-intro{font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;color:var(--ink2);margin:2px 0 16px}
 .verse-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:720px){.verse-list{grid-template-columns:1fr}}
 .verse-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -732,3 +742,5 @@ section.alt.rap{background:var(--bg)}
 .rap-closing .rap-listen:hover{border-color:#f4dd9f;color:#f4dd9f}
 .rap-closing .rap-listen.playing{background:var(--rap-gold-soft);border-color:var(--gold);color:var(--gold)}
 @media(max-width:860px){.rap-tl-track::before{background:linear-gradient(180deg,var(--gold),var(--line))}}
+
+@media(max-width:720px){.jesus-grid{grid-template-columns:1fr !important}}

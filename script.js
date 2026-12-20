@@ -16,7 +16,7 @@
     timeline:"God's one story from Genesis to Revelation: creation, the covenants, the prophets, Jesus, and the kingdom still to come.",
     rapture:'The pre-tribulation rapture in Scripture — caught up to meet the Lord before the Tribulation: ten arguments, answers to post-tribulation objections, a timeline, and the blessed hope.',
     jesus:'The teachings of Jesus in His own words — the Beatitudes, loving your neighbour, forgiveness, and the way of the kingdom.',
-    scripture:'Bible verses for what you are carrying — hope, peace, strength, love, and gratitude — to read, hear aloud, and carry with you.',
+    scripture:'Bible verses for what you are carrying — hope, peace, strength, love, faith, comfort, wisdom, forgiveness, and gratitude — to read, hear aloud, and carry with you.',
     questions:'Honest answers to common questions about Jesus, prayer, suffering, forgiveness and following God — grounded in Scripture, with passages to read for yourself.',
     about:'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the newsletter to stay in touch.'
   };
@@ -88,10 +88,15 @@
 })();
 
 
-// Scripture page explorer — 25 themed verses, five each for hope, peace,
-// strength, love and gratitude. The first 16 also open the Verse of the
-// Day rotation below; the last nine belong to the Scripture page only,
-// so adding to this list never shifts the daily rotation.
+// Scripture page explorer — 45 themed verses, five each for hope, peace,
+// strength, love, gratitude, faith, comfort, wisdom and forgiveness.
+// The first 16 also open the Verse of the Day rotation below; the rest
+// belong to the Scripture page only, so adding to this list never shifts
+// the daily rotation. There is no "all verses" view any more — with nine
+// themes it would be one very long list, so the page opens on Hope and
+// each theme keeps its own quiet five. The Scripture page shows these
+// verses from real HTML panels above (so search engines can read them);
+// this list feeds the Verse of the Day, and the two copies must match.
 var verses=[
  {text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",ref:"John 3:16",theme:"love"},
  {text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",ref:"Joshua 1:9",theme:"strength"},
@@ -117,12 +122,32 @@ var verses=[
  {text:"Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.",ref:"Philippians 4:6–7",theme:"peace"},
  {text:"God is our refuge and strength, an ever-present help in trouble.",ref:"Psalm 46:1",theme:"strength"},
  {text:"Greater love has no one than this: to lay down one's life for one's friends.",ref:"John 15:13",theme:"love"},
- {text:"And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through him.",ref:"Colossians 3:17",theme:"gratitude"}
+ {text:"And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through him.",ref:"Colossians 3:17",theme:"gratitude"},
+ {text:"Now faith is confidence in what we hope for and assurance about what we do not see.",ref:"Hebrews 11:1",theme:"faith"},
+ {text:"For we live by faith, not by sight.",ref:"2 Corinthians 5:7",theme:"faith"},
+ {text:"If you have faith as small as a mustard seed, you can say to this mountain, “Move from here to there,” and it will move. Nothing will be impossible for you.",ref:"Matthew 17:20",theme:"faith"},
+ {text:"Because you have seen me, you have believed; blessed are those who have not seen and yet have believed.",ref:"John 20:29",theme:"faith"},
+ {text:"For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God — not by works, so that no one can boast.",ref:"Ephesians 2:8–9",theme:"faith"},
+ {text:"The Lord is close to the brokenhearted and saves those who are crushed in spirit.",ref:"Psalm 34:18",theme:"comfort"},
+ {text:"Blessed are those who mourn, for they will be comforted.",ref:"Matthew 5:4",theme:"comfort"},
+ {text:"Cast all your anxiety on him because he cares for you.",ref:"1 Peter 5:7",theme:"comfort"},
+ {text:"Praise be to the God and Father of our Lord Jesus Christ, the Father of compassion and the God of all comfort, who comforts us in all our troubles, so that we can comfort those in any trouble with the comfort we ourselves receive from God.",ref:"2 Corinthians 1:3–4",theme:"comfort"},
+ {text:"He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away.",ref:"Revelation 21:4",theme:"comfort"},
+ {text:"If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.",ref:"James 1:5",theme:"wisdom"},
+ {text:"For the Lord gives wisdom; from his mouth come knowledge and understanding.",ref:"Proverbs 2:6",theme:"wisdom"},
+ {text:"I will instruct you and teach you in the way you should go; I will counsel you with my loving eye on you.",ref:"Psalm 32:8",theme:"wisdom"},
+ {text:"Teach us to number our days, that we may gain a heart of wisdom.",ref:"Psalm 90:12",theme:"wisdom"},
+ {text:"Commit to the Lord whatever you do, and he will establish your plans.",ref:"Proverbs 16:3",theme:"wisdom"},
+ {text:"If we confess our sins, he is faithful and just and will forgive us our sins and purify us from all unrighteousness.",ref:"1 John 1:9",theme:"forgiveness"},
+ {text:"Praise the Lord, my soul, and forget not all his benefits — who forgives all your sins and heals all your diseases.",ref:"Psalm 103:2–3",theme:"forgiveness"},
+ {text:"In him we have redemption through his blood, the forgiveness of sins, in accordance with the riches of God's grace.",ref:"Ephesians 1:7",theme:"forgiveness"},
+ {text:"Father, forgive them, for they do not know what they are doing.",ref:"Luke 23:34",theme:"forgiveness"},
+ {text:"Bear with each other and forgive one another if any of you has a grievance against someone. Forgive as the Lord forgave you.",ref:"Colossians 3:13",theme:"forgiveness"}
 ];
 // Verse of the Day — a full year: the first 16 verses above, then 350 more
 // that journey through the Bible from Genesis to Revelation. 366 in all, so
 // every day of the year (leap years included) has its own verse. Only those
-// first 16 join the rotation — the nine extra Scripture-page verses above
+// first 16 join the rotation — the extra Scripture-page verses above
 // stay on the Scripture page, so the daily order never shifts.
 var dailyVerses=verses.slice(0,16).concat([
  {text:"In the beginning God created the heavens and the earth.",ref:"Genesis 1:1"},
@@ -948,7 +973,7 @@ var devotions=[
     dailyVerses=data.dailyVerses;
     // The first 16 carry themes for the Scripture page explorer, so keep
     // that page reading those from the same file when they are present —
-    // and keep the nine extra built-in verses after them, so the page
+    // and keep the extra built-in verses after them, so the page
     // still holds five verses for every theme.
     var themed=data.dailyVerses.slice(0,16);
     if(themed.length===16&&themed.every(function(v){ return isText(v.theme); })) verses=themed.concat(verses.slice(16));
@@ -1103,21 +1128,28 @@ document.getElementById('copyVerseBtn').addEventListener('click',function(){
   copyTextToClipboard(txt,document.getElementById('copyMsg'),'Copied — carry it with you today.');
 });
 
-// Verse explorer
+// Verse explorer — nine themes, five verses each. The verses live in
+// the page as nine real panels (one heading, one short introduction,
+// and five cards apiece); the buttons only choose which panel shows.
+// That keeps the promise of no "all verses" view — visitors never get
+// one very long list — without hiding the other themes from search
+// engines, which read every panel under its own heading. Hope starts
+// out showing, matching the button that starts out chosen.
 function renderVerses(theme){
-  var list=document.getElementById('verseList'); list.innerHTML='';
-  verses.filter(function(v){ return theme==='all'||v.theme===theme; }).forEach(function(v){
-    var d=document.createElement('div'); d.className='verse-card';
-    var p=document.createElement('p'); p.textContent='“'+v.text+'”'; d.appendChild(p);
-    var s=document.createElement('span'); s.className='vref'; s.tabIndex=0; s.setAttribute('role','link'); s.textContent=v.ref+' • '+v.theme; s.setAttribute('data-tip',v.text); s.setAttribute('data-tipref',v.ref); d.appendChild(s);
-    list.appendChild(d);
-  });
+  var panels=document.querySelectorAll('[data-theme-panel]');
+  var found=false;
+  for(var i=0;i<panels.length;i++){
+    var on=panels[i].getAttribute('data-theme-panel')===theme;
+    panels[i].classList.toggle('active',on);
+    if(on) found=true;
+  }
+  // An unknown theme should never leave the reader with an empty page.
+  if(!found&&panels.length) panels[0].classList.add('active');
 }
-renderVerses('all');
 document.getElementById('themeFilters').addEventListener('click',function(e){
   if(e.target.tagName!=='BUTTON') return;
-  var btns=document.querySelectorAll('#themeFilters .chip'); for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
-  e.target.classList.add('active'); renderVerses(e.target.getAttribute('data-theme'));
+  var btns=document.querySelectorAll('#themeFilters .chip'); for(var i=0;i<btns.length;i++){ btns[i].classList.remove('active'); btns[i].setAttribute('aria-pressed','false'); }
+  e.target.classList.add('active'); e.target.setAttribute('aria-pressed','true'); renderVerses(e.target.getAttribute('data-theme'));
 });
 
 // Teachings tabs
@@ -1712,14 +1744,9 @@ window.addEventListener('resize',function(){ hideTip(); });
     }
     document.querySelectorAll('.verse-card,.scripture-box,.votd,.still-verse,.faith-faq .faq-item')
       .forEach(function(el,i){ tagVerse(el,i); });
-    // Filtering the Scripture page rebuilds its cards; tag the new ones too.
-    var verseList=document.getElementById('verseList');
-    if(verseList&&'MutationObserver' in window){
-      new MutationObserver(function(){
-        verseList.querySelectorAll('.verse-card')
-          .forEach(function(el,i){ tagVerse(el,i); });
-      }).observe(verseList,{childList:true});
-    }
+    // The Scripture themes are all in the page from the start, so the
+    // tagging above already covers them; a hidden panel's cards simply
+    // reveal the first time its theme is chosen.
   }
 
   // ---- Soft entrances when content changes under the reader's tap ----
@@ -1743,7 +1770,7 @@ window.addEventListener('resize',function(){ hideTip(); });
   var themeFilters=document.getElementById('themeFilters');
   if(themeFilters) themeFilters.addEventListener('click',function(e){
     if(!e.target||e.target.tagName!=='BUTTON') return;
-    var cards=document.querySelectorAll('#verseList .verse-card');
+    var cards=document.querySelectorAll('#verseList .theme-panel.active .verse-card');
     for(var i=0;i<cards.length;i++) gentleIn(cards[i],Math.min(i,9)*55);
   });
   document.querySelectorAll('[data-teach]').forEach(function(btn){

@@ -61,12 +61,12 @@
         "name": "Adam Rose"
       },
       "isAccessibleForFree": true,
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": "Home", "url": "https://faithandreflection.com/"},
-          {"@type": "ListItem", "position": 2, "name": "Christian Prayers", "url": "https://faithandreflection.com/prayers.html"}
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://faithandreflection.com/"},
+          {"@type": "ListItem", "position": 2, "name": "Christian Prayers", "item": "https://faithandreflection.com/prayers.html"}
         ]
       },
       "mainEntity": {
@@ -74,19 +74,19 @@
         "name": "Well-Known Christian Prayers",
         "numberOfItems": 13,
         "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "The Lord's Prayer", "url": "https://faithandreflection.com/prayers.html#lords-prayer"},
-        {"@type": "ListItem", "position": 2, "name": "Psalm 23 — The Lord Is My Shepherd", "url": "https://faithandreflection.com/prayers.html#psalm-23"},
-        {"@type": "ListItem", "position": 3, "name": "The Serenity Prayer", "url": "https://faithandreflection.com/prayers.html#serenity-prayer"},
-        {"@type": "ListItem", "position": 4, "name": "Prayer of St. Francis", "url": "https://faithandreflection.com/prayers.html#prayer-of-st-francis"},
-        {"@type": "ListItem", "position": 5, "name": "A Morning Prayer", "url": "https://faithandreflection.com/prayers.html#morning-prayer"},
-        {"@type": "ListItem", "position": 6, "name": "The Jesus Prayer", "url": "https://faithandreflection.com/prayers.html#jesus-prayer"},
-        {"@type": "ListItem", "position": 7, "name": "An Evening Prayer", "url": "https://faithandreflection.com/prayers.html#evening-prayer"},
-        {"@type": "ListItem", "position": 8, "name": "A Prayer of Thanksgiving", "url": "https://faithandreflection.com/prayers.html#prayer-of-thanksgiving"},
-        {"@type": "ListItem", "position": 9, "name": "Christ Be With Me", "url": "https://faithandreflection.com/prayers.html#christ-be-with-me"},
-        {"@type": "ListItem", "position": 10, "name": "A Prayer of Surrender", "url": "https://faithandreflection.com/prayers.html#prayer-of-surrender"},
-        {"@type": "ListItem", "position": 11, "name": "A Prayer for Healing", "url": "https://faithandreflection.com/prayers.html#prayer-for-healing"},
-        {"@type": "ListItem", "position": 12, "name": "A Prayer When Anxious", "url": "https://faithandreflection.com/prayers.html#prayer-when-anxious"},
-        {"@type": "ListItem", "position": 13, "name": "Grace Before Meals", "url": "https://faithandreflection.com/prayers.html#grace-before-meals"}
+        {"@type": "ListItem", "position": 1, "name": "The Lord's Prayer", "item": "https://faithandreflection.com/prayers.html#lords-prayer"},
+        {"@type": "ListItem", "position": 2, "name": "Psalm 23 — The Lord Is My Shepherd", "item": "https://faithandreflection.com/prayers.html#psalm-23"},
+        {"@type": "ListItem", "position": 3, "name": "The Serenity Prayer", "item": "https://faithandreflection.com/prayers.html#serenity-prayer"},
+        {"@type": "ListItem", "position": 4, "name": "Prayer of St. Francis", "item": "https://faithandreflection.com/prayers.html#prayer-of-st-francis"},
+        {"@type": "ListItem", "position": 5, "name": "A Morning Prayer", "item": "https://faithandreflection.com/prayers.html#morning-prayer"},
+        {"@type": "ListItem", "position": 6, "name": "The Jesus Prayer", "item": "https://faithandreflection.com/prayers.html#jesus-prayer"},
+        {"@type": "ListItem", "position": 7, "name": "An Evening Prayer", "item": "https://faithandreflection.com/prayers.html#evening-prayer"},
+        {"@type": "ListItem", "position": 8, "name": "A Prayer of Thanksgiving", "item": "https://faithandreflection.com/prayers.html#prayer-of-thanksgiving"},
+        {"@type": "ListItem", "position": 9, "name": "Christ Be With Me", "item": "https://faithandreflection.com/prayers.html#christ-be-with-me"},
+        {"@type": "ListItem", "position": 10, "name": "A Prayer of Surrender", "item": "https://faithandreflection.com/prayers.html#prayer-of-surrender"},
+        {"@type": "ListItem", "position": 11, "name": "A Prayer for Healing", "item": "https://faithandreflection.com/prayers.html#prayer-for-healing"},
+        {"@type": "ListItem", "position": 12, "name": "A Prayer When Anxious", "item": "https://faithandreflection.com/prayers.html#prayer-when-anxious"},
+        {"@type": "ListItem", "position": 13, "name": "Grace Before Meals", "item": "https://faithandreflection.com/prayers.html#grace-before-meals"}
         ]
       }
     }
@@ -116,13 +116,14 @@ img{display:block;max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 /* The fixed side tabs (Ten Commandments on the left, Join the newsletter
    on the right) sit over the page edges, so the scrolling content keeps a
-   46px margin on each side — enough for the tabs plus a clear gap — until
-   the window is wide enough that the centred column already clears them,
-   when the margin eases back to the usual 20px. The header keeps its
-   tighter phone margins so the brand and the read-aloud switch stay on
-   one row; from tablet width up it follows the same margin as the text. */
-main .wrap,footer .wrap{padding-left:clamp(20px,calc(586px - 50%),46px);padding-right:clamp(20px,calc(586px - 50%),46px)}
-@media(min-width:641px){.topbar .wrap{padding-left:clamp(20px,calc(586px - 50%),46px);padding-right:clamp(20px,calc(586px - 50%),46px)}}
+   35px margin on each side — close to the tabs, with a small clear gap so
+   nothing overlaps them — until the window is wide enough that the
+   centred column already clears them, when the margin eases back to the
+   usual 20px. The header keeps its tighter phone margins so the brand
+   and the read-aloud switch stay on one row; from tablet width up it
+   follows the same margin as the text. */
+main .wrap,footer .wrap{padding-left:clamp(20px,calc(575px - 50%),35px);padding-right:clamp(20px,calc(575px - 50%),35px)}
+@media(min-width:641px){.topbar .wrap{padding-left:clamp(20px,calc(575px - 50%),35px);padding-right:clamp(20px,calc(575px - 50%),35px)}}
 /* NAV */
 .topbar{position:sticky;top:0;z-index:60;pointer-events:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:2px;padding-bottom:6px}
