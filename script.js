@@ -1089,7 +1089,16 @@ showVotd(votdIdx);
   var anchor=new Date(2026,11,16);
   var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   var daysSince=Math.round((today-anchor)/86400000);
-  var i=((daysSince%episodes.length)+episodes.length)%episodes.length, ep=episodes[i];
+  var i=((daysSince%episodes.length)+episodes.length)%episodes.length;
+  // Christmas pin: every year, Christmas Day (Dec 25) plays episode 21,
+  // "Prince of Peace" (Isaiah 9:6), whatever the rotation would have given.
+  // The episode is looked up by title, and every other day is unchanged.
+  if(now.getMonth()===11&&now.getDate()===25){
+    for(var k=0;k<episodes.length;k++){
+      if(episodes[k].title==='Prince of Peace'){ i=k; break; }
+    }
+  }
+  var ep=episodes[i];
   var label=document.getElementById('podcastEpisodeLabel');
   if(label) label.textContent='Listen \u00b7 Today\u2019s episode \u00b7 Faith and Reflection podcast, episode '+(i+1)+' of '+episodes.length;
   var title=document.getElementById('podcastEpisodeTitle');
