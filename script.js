@@ -35,6 +35,10 @@
   // page forward straight to it (Quiet Prayer keeps its #quiet anchor).
   function forwardPrayers(){
     var h=(window.location.hash||'').replace('#','');
+    if(h==='longest-night'||h==='longest-night-draft'){
+      window.location.replace('longest-night.html');
+      return true;
+    }
     if(h!=='prayers'&&h!=='quiet') return false;
     window.location.replace('prayers.html'+(h==='quiet'?'#quiet':''));
     return true;

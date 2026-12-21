@@ -743,4 +743,19 @@ section.alt.rap{background:var(--bg)}
 .rap-closing .rap-listen.playing{background:var(--rap-gold-soft);border-color:var(--gold);color:var(--gold)}
 @media(max-width:860px){.rap-tl-track::before{background:linear-gradient(180deg,var(--gold),var(--line))}}
 
+/* LONGEST NIGHT — "The Light Has Not Left Us" lives on its own page
+   (longest-night.html,
+   the same split as Prayers). What stays on this page is only the quiet
+   invitation to it, in that page's evening blue. It is deliberately not
+   in the daily devotion rotation, and the Christmas pins are untouched. */
+.night-invite{background:#171b27;color:#f4ecd8;border:1px solid #2b3147;border-radius:var(--radius);padding:clamp(24px,4vw,34px);margin-top:28px}
+.night-invite .label{color:#e8c87a}
+.night-invite h3{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,4vw,36px);line-height:1.12;margin:8px 0 10px;font-weight:600;color:#fff8e8}
+.night-invite h3 em{font-style:italic;font-weight:500;color:#e8c87a}
+.night-invite p{color:#e6dcc4;font-size:16px;line-height:1.7;margin:0 0 18px;max-width:640px}
+.night-invite .btn{background:transparent;color:#f7eecb;border-color:#c4ab72}
+.night-invite .btn:hover,.night-invite .btn:focus-visible{background:var(--tan);color:#2a2113}
+.night-note{margin-top:16px}
+.night-note h3{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.15;margin:6px 0 8px;font-weight:600}
+.night-note p{color:var(--ink2);font-size:15.5px;line-height:1.65;margin:0 0 14px;max-width:600px}
 @media(max-width:720px){.jesus-grid{grid-template-columns:1fr !important}}
