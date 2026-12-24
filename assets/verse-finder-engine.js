@@ -1,6 +1,6 @@
 /* Verse Finder engine — searches the whole Bible: 31,103 verses
    (31,098 non-empty) in the World English Bible (WEB), public domain,
-   text unchanged from eBible.org, with Adam's 113 hand-taught feeling
+   text unchanged from eBible.org, with Adam's 143 hand-taught feeling
    verses boosted so they rank first. TF-IDF scoring with a
    genealogy/list penalty, plus light stemming (word forms:
    heartbroken/heartbreaking, anxious/anxiety, sad/sadness,
@@ -13,7 +13,7 @@
    overturn) + 16 hand-taught meaning bridges for modern phrases the
    Bible words differently (empty inside, nobody understands, falling
    apart) + a small hand-taught bonus. Embeddings are 100 numbers per
-   word for 4,817 words, trained locally on the WEB text plus the 113
+   word for 4,817 words, trained locally on the WEB text plus the 143
    hand-taught keyword lists; only word vectors ship
    (assets/verse-finder-embeddings.js, ~0.52 MB gzipped) and verse
    vectors are rebuilt on the visitor's device. If that file fails to
@@ -35,7 +35,7 @@ var WholeBibleFinder = (function () {
     .forEach(function (w) { STOP[w] = 1; });
   var CURATED_BOOST = 3, EXPANSION_WEIGHT = 0.25, LENGTH_NORM_EXP = 0.25;
   var FORM_WEIGHT = 0.35, EXACT_BONUS = 0.2;
-  var CURATED = [{"ref": "Philippians 4:6-7", "kw": "anxious nervous worried worrying anxiety fear peace peaceful calm prayer"}, {"ref": "Isaiah 41:10", "kw": "afraid scared fear alone lonely weak strength help courage"}, {"ref": "Psalm 46:1", "kw": "trouble storm overwhelmed stressed refuge strength help"}, {"ref": "John 3:16", "kw": "love loved God gave son believe life"}, {"ref": "Jeremiah 29:11", "kw": "hope hopeful future plans purpose direction lost confused unsure"}, {"ref": "Psalm 118:24", "kw": "grateful thankfulness thankful blessed today rejoice glad happy morning"}, {"ref": "Matthew 11:28", "kw": "tired sleepy worn weary burden rest exhausted heavy"}, {"ref": "Joshua 1:9", "kw": "courage brave strong afraid new beginning"}, {"ref": "Romans 15:13", "kw": "hope hopeful joy happy peace peaceful trust filled overflowing"}, {"ref": "Psalm 23:1", "kw": "shepherd cared for provided want safe"}, {"ref": "Lamentations 3:22-23", "kw": "mercy morning new faithful compassion fail"}, {"ref": "1 Thessalonians 5:18", "kw": "thanks grateful thankfulness blessed everything give thanks"}, {"ref": "Psalm 34:18", "kw": "sad down blue sorrow brokenhearted heartbroken heartbreak crushed grief tears lonely"}, {"ref": "Psalm 46:10", "kw": "quiet still waiting wait stillness calm rest tonight"}, {"ref": "James 1:19", "kw": "angry anger mad frustrated frustration irritated temper furious upset"}, {"ref": "1 John 1:9", "kw": "guilty guilt ashamed shame confess sin sins regret sorry"}, {"ref": "Psalm 103:2–3", "kw": "sick illness pain hurting hurt disease diseases heal healing doctor hospital fever ache"}, {"ref": "Philippians 4:19", "kw": "money bills bill rent broke debt finances financial afford needs"}, {"ref": "Joshua 24:15", "kw": "family kids children child son daughter household home parenting parent"}, {"ref": "Colossians 3:23", "kw": "work job boss coworker career labor working workplace"}, {"ref": "1 Corinthians 10:13", "kw": "temptation tempted urge craving habit addiction"}, {"ref": "Ephesians 4:32", "kw": "forgive forgiving forgiveness resentment bitter grudge offense"}, {"ref": "Luke 2:10–11", "kw": "christmas joyful celebration celebrate born savior manger bethlehem holiday festive"}, {"ref": "Revelation 21:4", "kw": "grief grieving death died loss lost loved mourning funeral heaven tears wiped"}, {"ref": "Psalm 42:11", "kw": "depressed depression hopeless despair downcast soul discouraged gloom"}, {"ref": "Isaiah 41:13", "kw": "panic panicking panicked trembling shaking hand held"}, {"ref": "John 20:29", "kw": "doubt doubting doubts unbelief questioning faith struggling believe seen"}, {"ref": "2 Corinthians 5:17", "kw": "recovery sober sobriety clean relapse alcohol drugs new creation"}, {"ref": "Ecclesiastes 4:9–10", "kw": "marriage married spouse husband wife relationship partner together"}, {"ref": "Psalm 27:14", "kw": "patience patient impatient waiting wait timing delay delays"}, {"ref": "Isaiah 43:18–19", "kw": "starting over fresh start new beginning restart again past"}, {"ref": "Psalm 121:8", "kw": "travel traveling trip journey protection safe safety coming going road"}, {"ref": "Psalm 4:8", "kw": "insomnia sleep sleeping night awake bed restless sleepless"}, {"ref": "Ephesians 2:10", "kw": "purpose calling called created workmanship meaning vocation"}, {"ref": "Matthew 6:34", "kw": "tomorrow future worry worries anxious ahead uncertainty"}, {"ref": "Numbers 6:24–26", "kw": "birthday blessing bless celebrate anniversary year years"}, {"ref": "Isaiah 40:31", "kw": "strength renew renewed soar eagles endurance stamina faint"}, {"ref": "James 1:5", "kw": "wisdom decision decisions decide choice choices guidance discernment"}, {"ref": "Matthew 6:26", "kw": "provision food hungry groceries feed fed birds eat"}, {"ref": "Matthew 5:44", "kw": "enemies enemy conflict persecute persecuted hate hated opponents"}, {"ref": "1 Corinthians 13:4", "kw": "jealous jealousy envy envious comparing comparison resentful"}, {"ref": "Micah 6:8", "kw": "pride proud humility humble arrogant ego justice mercy"}, {"ref": "Philippians 4:11–12", "kw": "contentment content enough satisfied satisfaction plenty need"}, {"ref": "Matthew 11:29–30", "kw": "sabbath rest resting yoke gentle humble soul refresh"}, {"ref": "Psalm 130:5", "kw": "unanswered prayer praying wait waiting answer answers silence"}, {"ref": "Matthew 18:20", "kw": "church community fellowship gathered gathering believers together worship"}, {"ref": "Psalm 73:26", "kw": "aging old older elderly years body failing health"}, {"ref": "1 Timothy 4:12", "kw": "youth young teenager teen example speech conduct purity"}, {"ref": "Jeremiah 1:5", "kw": "pregnancy pregnant baby unborn womb conceived birth child"}, {"ref": "Genesis 28:15", "kw": "moving move moved relocation relocate new home town leaving"}, {"ref": "Ecclesiastes 3:1", "kw": "retirement retired retire season seasons time change chapter"}, {"ref": "Isaiah 43:2", "kw": "storm storms flood floods fire waters river danger"}, {"ref": "Matthew 9:37–38", "kw": "harvest crops farm farming field fields workers laborers"}, {"ref": "Psalm 41:9", "kw": "betrayal betrayed betray friend trusted backstabbed deceived"}, {"ref": "Isaiah 54:17", "kw": "bullying bullied bully picked teased mocked harassed weapon formed"}, {"ref": "Isaiah 54:5", "kw": "divorce divorced separating separation spouse left abandoned marriage ended"}, {"ref": "Psalm 37:25", "kw": "job loss lost unemployed fired jobless unemployment laid fired workless income"}, {"ref": "Proverbs 22:7", "kw": "debt debts owing owe loan loans credit borrower lender collectors"}, {"ref": "Psalm 68:6", "kw": "lonely holidays christmas alone holiday family lonely thanksgiving"}, {"ref": "Psalm 92:14", "kw": "empty nest children grown kids moved quiet house aging parents"}, {"ref": "Galatians 6:2", "kw": "caregiving caregiver caring parent spouse burden burdens carry help"}, {"ref": "Lamentations 3:31–33", "kw": "chronic pain suffering affliction long illness enduring hardship compassion"}, {"ref": "Exodus 4:11", "kw": "disability disabled handicap limitation body different made"}, {"ref": "Psalm 113:9", "kw": "infertility infertile childless conceive baby waiting womb barren"}, {"ref": "Psalm 56:8", "kw": "miscarriage miscarriage miscarried baby loss grief grieving tears remembered"}, {"ref": "Jeremiah 31:17", "kw": "prodigal child son daughter wayward wandered return home children"}, {"ref": "Daniel 1:17", "kw": "exam test exams studying school knowledge understanding learn grades"}, {"ref": "Exodus 4:12", "kw": "public speaking speech speaking talk presentation words mouth teach"}, {"ref": "Psalm 140:12", "kw": "court legal lawsuit judge justice poor needy case lawyer"}, {"ref": "Hebrews 13:3", "kw": "prison prisoner prisoners jail incarcerated locked cell"}, {"ref": "Deuteronomy 20:4", "kw": "military deployment soldier soldiers war battle army deployed service"}, {"ref": "Psalm 91:11", "kw": "first responder responders police firefighter paramedic nurse danger guard angels"}, {"ref": "James 5:7", "kw": "farmer farming crops rain weather field patience harvest waiting soil"}, {"ref": "Deuteronomy 8:18", "kw": "business owner entrepreneur company shop store wealth work success"}, {"ref": "Psalm 146:9", "kw": "homeless homelessness shelter street housing foreigner widow orphan"}, {"ref": "Isaiah 58:10", "kw": "hunger hungry hungry food poor starving needy starving empty stomach"}, {"ref": "Proverbs 24:16", "kw": "failure failed failing fall fallen mistake mistakes rise again"}, {"ref": "Psalm 121:3–4", "kw": "night shift working nights awake watch guard sleep slumber"}, {"ref": "Psalm 91:5", "kw": "nightmares nightmare dreams dream terror night fear dark"}, {"ref": "Hebrews 12:15", "kw": "bitterness bitter resentment root unforgiveness grace falling short"}, {"ref": "Proverbs 18:21", "kw": "gossip slander rumors rumours tongue words speaking death life"}, {"ref": "Ephesians 4:25", "kw": "lying lies honesty honest truth falsehood deceit liar"}, {"ref": "1 Timothy 6:10", "kw": "greed greedy money wealth riches coveting wanting more"}, {"ref": "Psalm 27:10", "kw": "rejection rejected unwanted forsaken abandoned left out excluded"}, {"ref": "Galatians 6:9", "kw": "burnout burned exhausted weary doing good give up quitting ministry tired"}, {"ref": "Joel 2:25", "kw": "regret regrets wasted years second chance restore lost time mistakes"}, {"ref": "Micah 7:7", "kw": "waiting god watch hope salvation delayed answer trusting"}, {"ref": "Jeremiah 32:27", "kw": "miracle miracles impossible nothing hard power wonder"}, {"ref": "Proverbs 16:3", "kw": "new job promotion promoted career plans commit work success interview"}, {"ref": "Genesis 2:18", "kw": "single dating alone partner companion spouse someday relationship"}, {"ref": "Ephesians 1:5", "kw": "adoption adopted adopt child chosen family belonging"}, {"ref": "Psalm 139:13-14", "kw": "special needs child wonderfully made fearfully knit womb unique"}, {"ref": "Isaiah 46:4", "kw": "dementia alzheimers memory forgetting elderly parent carry old age"}, {"ref": "Jeremiah 30:17", "kw": "cancer tumor chemotherapy treatment heal wounds restore health diagnosis"}, {"ref": "Psalm 41:3", "kw": "surgery operation hospital recovery sickbed restore procedure surgeon"}, {"ref": "Titus 2:12", "kw": "quit smoking drinking cigarettes alcohol ungodliness say no habits"}, {"ref": "2 Timothy 1:7", "kw": "self control discipline disciplined fear timid power love sound mind"}, {"ref": "1 Peter 5:2", "kw": "ministry pastor shepherd flock preaching serving church leader"}, {"ref": "Psalm 55:12-14", "kw": "church hurt wounded congregation fellowship betrayed believers pain"}, {"ref": "2 Corinthians 5:18", "kw": "reconciliation reconcile reconciled restored relationship peace making amends"}, {"ref": "Proverbs 4:23", "kw": "boundaries toxic relationship guard heart unhealthy people limits"}, {"ref": "Psalm 72:14", "kw": "abuse abused domestic violence oppressed rescue safety harm victim"}, {"ref": "Matthew 5:10-12", "kw": "persecution persecuted mocked insulted faith suffering righteousness"}, {"ref": "Leviticus 19:34", "kw": "refugees refugee stranger foreigner displaced welcome immigrant war fleeing"}, {"ref": "Psalm 46:2-3", "kw": "earthquake earthquakes shaking ground disaster fear mountains sea"}, {"ref": "Jeremiah 17:7-8", "kw": "drought dry heat water tree planted trust hard times"}, {"ref": "John 11:25", "kw": "easter resurrection risen tomb life death believe sunday"}, {"ref": "Psalm 100:4", "kw": "thanksgiving grateful thanks gates courts praise bless holiday"}, {"ref": "Philippians 3:13-14", "kw": "new year fresh goals forgetting past press forward resolution ahead"}, {"ref": "Joel 2:12-13", "kw": "lent fasting repent repentance return weeping mourning heart"}, {"ref": "1 Peter 3:15", "kw": "witness atheist family unbelieving friend share faith answer hope gentle"}, {"ref": "James 1:27", "kw": "foster fostering orphans widows children care visit affliction"}, {"ref": "Exodus 20:12", "kw": "elderly parent parents honor father mother aging mom dad care"}];
+  var CURATED = [{"ref": "Philippians 4:6-7", "kw": "anxious nervous worried worrying anxiety fear peace peaceful calm prayer"}, {"ref": "Isaiah 41:10", "kw": "afraid scared fear alone lonely weak strength help courage"}, {"ref": "Psalm 46:1", "kw": "trouble storm overwhelmed stressed refuge strength help"}, {"ref": "John 3:16", "kw": "love loved God gave son believe life"}, {"ref": "Jeremiah 29:11", "kw": "hope hopeful future plans purpose direction lost confused unsure"}, {"ref": "Psalm 118:24", "kw": "grateful thankfulness thankful blessed today rejoice glad happy morning"}, {"ref": "Matthew 11:28", "kw": "tired sleepy worn weary burden rest exhausted heavy"}, {"ref": "Joshua 1:9", "kw": "courage brave strong afraid new beginning"}, {"ref": "Romans 15:13", "kw": "hope hopeful joy happy peace peaceful trust filled overflowing"}, {"ref": "Psalm 23:1", "kw": "shepherd cared for provided want safe"}, {"ref": "Lamentations 3:22-23", "kw": "mercy morning new faithful compassion fail"}, {"ref": "1 Thessalonians 5:18", "kw": "thanks grateful thankfulness blessed everything give thanks"}, {"ref": "Psalm 34:18", "kw": "sad down blue sorrow brokenhearted heartbroken heartbreak crushed grief tears lonely"}, {"ref": "Psalm 46:10", "kw": "quiet still waiting wait stillness calm rest tonight"}, {"ref": "James 1:19", "kw": "angry anger mad frustrated frustration irritated temper furious upset"}, {"ref": "1 John 1:9", "kw": "guilty guilt ashamed shame confess sin sins regret sorry"}, {"ref": "Psalm 103:2–3", "kw": "sick illness pain hurting hurt disease diseases heal healing doctor hospital fever ache"}, {"ref": "Philippians 4:19", "kw": "money bills bill rent broke debt finances financial afford needs"}, {"ref": "Joshua 24:15", "kw": "family kids children child son daughter household home parenting parent"}, {"ref": "Colossians 3:23", "kw": "work job boss coworker career labor working workplace"}, {"ref": "1 Corinthians 10:13", "kw": "temptation tempted urge craving habit addiction"}, {"ref": "Ephesians 4:32", "kw": "forgive forgiving forgiveness resentment bitter grudge offense"}, {"ref": "Luke 2:10–11", "kw": "christmas joyful celebration celebrate born savior manger bethlehem holiday festive"}, {"ref": "Revelation 21:4", "kw": "grief grieving death died loss lost loved mourning funeral heaven tears wiped"}, {"ref": "Psalm 42:11", "kw": "depressed depression hopeless despair downcast soul discouraged gloom"}, {"ref": "Isaiah 41:13", "kw": "panic panicking panicked trembling shaking hand held"}, {"ref": "John 20:29", "kw": "doubt doubting doubts unbelief questioning faith struggling believe seen"}, {"ref": "2 Corinthians 5:17", "kw": "recovery sober sobriety clean relapse alcohol drugs new creation"}, {"ref": "Ecclesiastes 4:9–10", "kw": "marriage married spouse husband wife relationship partner together"}, {"ref": "Psalm 27:14", "kw": "patience patient impatient waiting wait timing delay delays"}, {"ref": "Isaiah 43:18–19", "kw": "starting over fresh start new beginning restart again past"}, {"ref": "Psalm 121:8", "kw": "travel traveling trip journey protection safe safety coming going road"}, {"ref": "Psalm 4:8", "kw": "insomnia sleep sleeping night awake bed restless sleepless"}, {"ref": "Ephesians 2:10", "kw": "purpose calling called created workmanship meaning vocation"}, {"ref": "Matthew 6:34", "kw": "tomorrow future worry worries anxious ahead uncertainty"}, {"ref": "Numbers 6:24–26", "kw": "birthday blessing bless celebrate anniversary year years"}, {"ref": "Isaiah 40:31", "kw": "strength renew renewed soar eagles endurance stamina faint"}, {"ref": "James 1:5", "kw": "wisdom decision decisions decide choice choices guidance discernment"}, {"ref": "Matthew 6:26", "kw": "provision food hungry groceries feed fed birds eat"}, {"ref": "Matthew 5:44", "kw": "enemies enemy conflict persecute persecuted hate hated opponents"}, {"ref": "1 Corinthians 13:4", "kw": "jealous jealousy envy envious comparing comparison resentful"}, {"ref": "Micah 6:8", "kw": "pride proud humility humble arrogant ego justice mercy"}, {"ref": "Philippians 4:11–12", "kw": "contentment content enough satisfied satisfaction plenty need"}, {"ref": "Matthew 11:29–30", "kw": "sabbath rest resting yoke gentle humble soul refresh"}, {"ref": "Psalm 130:5", "kw": "unanswered prayer praying wait waiting answer answers silence"}, {"ref": "Matthew 18:20", "kw": "church community fellowship gathered gathering believers together worship"}, {"ref": "Psalm 73:26", "kw": "aging old older elderly years body failing health"}, {"ref": "1 Timothy 4:12", "kw": "youth young teenager teen example speech conduct purity"}, {"ref": "Jeremiah 1:5", "kw": "pregnancy pregnant baby unborn womb conceived birth child"}, {"ref": "Genesis 28:15", "kw": "moving move moved relocation relocate new home town leaving"}, {"ref": "Ecclesiastes 3:1", "kw": "retirement retired retire season seasons time change chapter"}, {"ref": "Isaiah 43:2", "kw": "storm storms flood floods fire waters river danger"}, {"ref": "Matthew 9:37–38", "kw": "harvest crops farm farming field fields workers laborers"}, {"ref": "Psalm 41:9", "kw": "betrayal betrayed betray friend trusted backstabbed deceived"}, {"ref": "Isaiah 54:17", "kw": "bullying bullied bully picked teased mocked harassed weapon formed"}, {"ref": "Isaiah 54:5", "kw": "divorce divorced separating separation spouse left abandoned marriage ended"}, {"ref": "Psalm 37:25", "kw": "job loss lost unemployed fired jobless unemployment laid fired workless income"}, {"ref": "Proverbs 22:7", "kw": "debt debts owing owe loan loans credit borrower lender collectors"}, {"ref": "Psalm 68:6", "kw": "lonely holidays christmas alone holiday family lonely thanksgiving"}, {"ref": "Psalm 92:14", "kw": "empty nest children grown kids moved house aging parents"}, {"ref": "Galatians 6:2", "kw": "caregiving caregiver caring parent spouse burden burdens carry help"}, {"ref": "Lamentations 3:31–33", "kw": "chronic pain suffering affliction long illness enduring hardship compassion"}, {"ref": "Exodus 4:11", "kw": "disability disabled handicap limitation body different made"}, {"ref": "Psalm 113:9", "kw": "infertility infertile childless conceive baby waiting womb barren"}, {"ref": "Psalm 56:8", "kw": "miscarriage miscarriage miscarried baby loss grief grieving tears remembered"}, {"ref": "Jeremiah 31:17", "kw": "prodigal child son daughter wayward wandered return home children"}, {"ref": "Daniel 1:17", "kw": "exam test exams studying school knowledge understanding learn grades"}, {"ref": "Exodus 4:12", "kw": "public speaking speech speaking talk presentation words mouth teach"}, {"ref": "Psalm 140:12", "kw": "court legal lawsuit judge justice poor needy case lawyer"}, {"ref": "Hebrews 13:3", "kw": "prison prisoner prisoners jail incarcerated locked cell"}, {"ref": "Deuteronomy 20:4", "kw": "military deployment soldier soldiers war battle army deployed service"}, {"ref": "Psalm 91:11", "kw": "first responder responders police firefighter paramedic nurse danger guard angels"}, {"ref": "James 5:7", "kw": "farmer farming crops rain weather field patience harvest waiting soil"}, {"ref": "Deuteronomy 8:18", "kw": "business owner entrepreneur company shop store wealth work success"}, {"ref": "Psalm 146:9", "kw": "homeless homelessness shelter street housing foreigner widow orphan"}, {"ref": "Isaiah 58:10", "kw": "hunger hungry hungry food poor starving needy starving empty stomach"}, {"ref": "Proverbs 24:16", "kw": "failure failed failing fall fallen mistake mistakes rise again"}, {"ref": "Psalm 121:3–4", "kw": "night shift working nights awake watch guard sleep slumber"}, {"ref": "Psalm 91:5", "kw": "nightmares nightmare dreams dream terror night fear dark"}, {"ref": "Hebrews 12:15", "kw": "bitterness bitter resentment root unforgiveness grace falling short"}, {"ref": "Proverbs 18:21", "kw": "gossip slander rumors rumours tongue words speaking death life"}, {"ref": "Ephesians 4:25", "kw": "lying lies honesty honest truth falsehood deceit liar"}, {"ref": "1 Timothy 6:10", "kw": "greed greedy money wealth riches coveting wanting more"}, {"ref": "Psalm 27:10", "kw": "rejection rejected unwanted forsaken abandoned left out excluded"}, {"ref": "Galatians 6:9", "kw": "burnout burned exhausted weary doing good give up quitting ministry tired"}, {"ref": "Joel 2:25", "kw": "regret regrets wasted years second chance restore lost time mistakes"}, {"ref": "Micah 7:7", "kw": "waiting god watch hope salvation delayed answer trusting"}, {"ref": "Jeremiah 32:27", "kw": "miracle miracles impossible nothing hard power wonder"}, {"ref": "Proverbs 16:3", "kw": "new job promotion promoted career plans commit work success interview"}, {"ref": "Genesis 2:18", "kw": "single dating alone partner companion spouse someday relationship"}, {"ref": "Ephesians 1:5", "kw": "adoption adopted adopt child chosen family belonging"}, {"ref": "Psalm 139:13-14", "kw": "special needs child wonderfully made fearfully knit womb unique"}, {"ref": "Isaiah 46:4", "kw": "dementia alzheimers memory forgetting elderly parent carry old age"}, {"ref": "Jeremiah 30:17", "kw": "cancer tumor chemotherapy treatment heal wounds restore health diagnosis"}, {"ref": "Psalm 41:3", "kw": "surgery operation hospital recovery sickbed restore procedure surgeon"}, {"ref": "Titus 2:12", "kw": "quit smoking drinking cigarettes alcohol ungodliness say no habits"}, {"ref": "2 Timothy 1:7", "kw": "self control discipline disciplined fear timid power love sound mind"}, {"ref": "1 Peter 5:2", "kw": "ministry pastor shepherd flock preaching serving church leader"}, {"ref": "Psalm 55:12-14", "kw": "church hurt wounded congregation fellowship betrayed believers pain"}, {"ref": "2 Corinthians 5:18", "kw": "reconciliation reconcile reconciled restored relationship peace making amends"}, {"ref": "Proverbs 4:23", "kw": "boundaries toxic relationship guard heart unhealthy people limits"}, {"ref": "Psalm 72:14", "kw": "abuse abused domestic violence oppressed rescue safety harm victim"}, {"ref": "Matthew 5:10-12", "kw": "persecution persecuted mocked insulted faith suffering righteousness"}, {"ref": "Leviticus 19:34", "kw": "refugees refugee stranger foreigner displaced welcome immigrant war fleeing"}, {"ref": "Psalm 46:2-3", "kw": "earthquake earthquakes shaking ground disaster fear mountains sea"}, {"ref": "Jeremiah 17:7-8", "kw": "drought dry heat water tree planted trust hard times"}, {"ref": "John 11:25", "kw": "easter resurrection risen tomb life death believe sunday"}, {"ref": "Psalm 100:4", "kw": "thanksgiving grateful thanks gates courts praise bless holiday"}, {"ref": "Philippians 3:13-14", "kw": "new year fresh goals forgetting past press forward resolution ahead"}, {"ref": "Joel 2:12-13", "kw": "lent fasting repent repentance return weeping mourning heart"}, {"ref": "1 Peter 3:15", "kw": "witness atheist family unbelieving friend share faith answer gentle"}, {"ref": "James 1:27", "kw": "foster fostering orphans widows children care visit affliction"}, {"ref": "Exodus 20:12", "kw": "elderly parent parents honor father mother aging mom dad care"}, {"ref": "Psalm 118:17", "kw": "suicidal suicide thoughts want die end life self harm live declare"}, {"ref": "Psalm 147:3", "kw": "trauma ptsd traumatic flashbacks wounds binds mending past memories"}, {"ref": "Isaiah 40:11", "kw": "postpartum blues newborn mother nursing overwhelmed gently lead young lambs"}, {"ref": "Isaiah 26:3", "kw": "intrusive thoughts racing mind overthinking ocd peace steadfast trust calm"}, {"ref": "Psalm 27:1", "kw": "social shy shyness people judged embarrassed crowds light salvation"}, {"ref": "Zephaniah 3:17", "kw": "worthless useless valueless self worth body image ugly rejoice singing loved enough"}, {"ref": "Psalm 68:5", "kw": "widow widower widowhood spouse died bereaved defender fatherless comfort"}, {"ref": "Genesis 21:17", "kw": "single parent parenting solo raising kids children mother father hagar wilderness"}, {"ref": "Genesis 2:24", "kw": "wedding engaged engagement bride groom leave cleave covenant vows flesh"}, {"ref": "Psalm 127:3", "kw": "newborn infant baby new parent parents blessing heritage reward gift"}, {"ref": "Deuteronomy 31:8", "kw": "graduation graduate graduating diploma college future goes before forsake dismayed"}, {"ref": "Ruth 1:16-17", "kw": "blended family stepparent stepmother stepfather stepchildren remarriage loyalty ruth stay"}, {"ref": "Psalm 133:1", "kw": "estranged sibling brother sister division separated unity dwell together relatives"}, {"ref": "Proverbs 18:24", "kw": "friendship friend friends need companionship loyal sticks closer brother"}, {"ref": "Matthew 10:29", "kw": "pet dog cat sparrow animal died death loss father"}, {"ref": "Psalm 63:1", "kw": "far absent distant dryness thirsty soul dry weary land seeking"}, {"ref": "Habakkuk 1:2", "kw": "god why violence cry how long unanswered injustice protest lament forsaken forgotten"}, {"ref": "1 John 5:13", "kw": "assurance saved salvation eternal life know believe confidence secure"}, {"ref": "Hosea 14:1", "kw": "returning god backslidden wandered away repent return fallen sin"}, {"ref": "Ephesians 6:11-12", "kw": "spiritual warfare devil evil attack armor stand darkness principalities battle"}, {"ref": "Romans 8:26", "kw": "pray prayer words speechless groaning spirit helps weakness intercedes how"}, {"ref": "Psalm 119:105", "kw": "bible reading scripture study word lamp light path verse daily"}, {"ref": "Romans 6:4", "kw": "baptism baptized buried resurrection newness life walk christ death"}, {"ref": "Matthew 24:6", "kw": "news headlines world wars rumors troubled watching end times"}, {"ref": "Daniel 2:21", "kw": "election politics political voting vote president government kings division"}, {"ref": "Acts 10:34-35", "kw": "discrimination discriminated racism racist prejudice favoritism nation accepted unfair treated"}, {"ref": "1 Timothy 6:9", "kw": "gambling gamble betting bet casino lottery rich snare ruin destruction"}, {"ref": "Matthew 5:28", "kw": "lust pornography porn sexual eyes look gaze adultery heart desire"}, {"ref": "Psalm 101:3", "kw": "phone media scrolling screen internet eyes distraction images watching habit"}, {"ref": "Psalm 127:2", "kw": "overwork workaholic overtime late early rest toil beloved sorrows vain"}];
   var NUMBER_WORDS = {};
   ("one two three four five six seven eight nine ten eleven twelve " +
    "thirteen fourteen fifteen sixteen seventeen eighteen nineteen " +
@@ -507,11 +507,16 @@ var WholeBibleFinder = (function () {
     curatedKw.forEach(function (kw) {
       kw.forEach(function (w) { curatedStems[w] = 1; });
     });
+    /* Keep the verses in canonical order too, so "Read around this
+       verse" can show the passage a result sits in (step 2). */
+    var posByRef = {};
+    verses.forEach(function (v, i) { posByRef[v[0]] = i; });
     return {docs: docs, postAll: postAll, postNatural: postNatural,
             postExact: postExact,
             idf: idf, curatedKw: curatedKw,
             surfaceBuckets: surfaceBuckets, stemBuckets: stemBuckets,
-            stemVocab: stemVocab, curatedStems: curatedStems};
+            stemVocab: stemVocab, curatedStems: curatedStems,
+            verses: verses, posByRef: posByRef};
   }
 
   function search(index, query, top) {
@@ -733,7 +738,259 @@ var WholeBibleFinder = (function () {
     out.sort(function (a, b) { return b.score - a.score; });
     return out.slice(0, top);
   }
+  /* Verse context (Operation Python step 2, Dec 24, 2026): the
+     verses around a result, so a found verse can be read in its
+     passage. Two verses either side by default; ranges highlight
+     every verse in the range; reading may cross a chapter line
+     inside the same book (the new chapter is labelled) but never
+     crosses into another book, and Genesis 1:1 / Revelation 22:21
+     simply have nothing on one side. */
+  function parseRef(ref) {
+    var m = /^(.+?) (\d+):(\d+)(?:[-–](\d+))?$/.exec(String(ref || ""));
+    if (!m) return null;
+    return {book: m[1] === "Psalm" ? "Psalms" : m[1],
+            chapter: parseInt(m[2], 10),
+            v1: parseInt(m[3], 10),
+            v2: m[4] ? parseInt(m[4], 10) : parseInt(m[3], 10)};
+  }
+  function context(index, ref, before, after) {
+    if (!index || !index.verses) return null;
+    before = before == null ? 2 : before;
+    after = after == null ? 2 : after;
+    var p = parseRef(ref);
+    if (!p) return null;
+    var i = index.posByRef[p.book + " " + p.chapter + ":" + p.v1];
+    var j = index.posByRef[p.book + " " + p.chapter + ":" + p.v2];
+    if (i == null || j == null) return null;
+    /* Psalms are separate songs, so stay inside the one psalm;
+       other books may read across a chapter line. */
+    function neighbourOK(edge, cand) {
+      var a = parseRef(index.verses[edge][0]);
+      var b = parseRef(index.verses[cand][0]);
+      return b.book === p.book &&
+             (p.book !== "Psalms" || b.chapter === a.chapter);
+    }
+    var lo = i, hi = j, n = 0;
+    while (lo > 0 && n < before && neighbourOK(lo, lo - 1)) {
+      lo--; n++;
+    }
+    n = 0;
+    while (hi < index.verses.length - 1 && n < after &&
+           neighbourOK(hi, hi + 1)) {
+      hi++; n++;
+    }
+    var items = [];
+    for (var k = lo; k <= hi; k++) {
+      var q = parseRef(index.verses[k][0]);
+      items.push({ref: displayRef(index.verses[k][0]),
+                  chapter: q.chapter, verse: q.v1,
+                  text: index.verses[k][1],
+                  found: k >= i && k <= j});
+    }
+    return {book: displayRef(p.book + " 1:1").replace(/ 1:1$/, ""),
+            chapter: p.chapter, items: items,
+            before: i - lo, after: hi - j};
+  }
+  function escHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;",
+              '"': "&quot;", "'": "&#39;"}[c];
+    });
+  }
+  /* Shared rendering for page + side panel. cls prefixes the
+     classes (ctx / vf-ctx) so each surface styles its own. */
+  function contextHTML(ctx, cls) {
+    if (!ctx) return "";
+    var out = '<div class="' + cls + '">' +
+      '<p class="' + cls + '-head">' + escHTML(ctx.book) + " " +
+      ctx.chapter + "</p><p>";
+    var chapter = ctx.items[0].chapter;
+    ctx.items.forEach(function (v, idx) {
+      if (v.chapter !== chapter) {
+        chapter = v.chapter;
+        out += '</p><p class="' + cls + '-ch">Chapter ' + chapter +
+               '</p><p>';
+      } else if (idx > 0) {
+        out += " ";
+      }
+      var body = "<sup>" + v.verse + "</sup> " + escHTML(v.text);
+      out += v.found
+        ? '<mark class="' + cls + '-found">' + body + "</mark>"
+        : body;
+    });
+    return out + "</p></div>";
+  }
+  /* Crisis care (Adam approved Dec 24, 2026): when a search carries
+     suicidal or self-harm intent, the page/panel shows gentle help
+     alongside the verse. Careful phrases only, so "kill time",
+     "die laughing", "dead tired" never trigger it. Numbers verified
+     Dec 24, 2026: SAMHSA/FCC (988 call or text, 24/7) and Crisis
+     Text Line (text HOME to 741741). */
+  var CRISIS_RE = /\b(?:suicid\w*|self[-\s]?harm\w*|self[-\s]?injur\w*|kill(?:ing)? myself|hurt(?:ing)? myself|harm(?:ing)? myself|end(?:ing)? my life|take my (?:own )?life|want(?:ing)? to die|want to end it(?: all)?|wish (?:i was|i were|i'm|i) dead|wish i (?:wasn't|weren't) alive|don'?t want to (?:live|be alive|exist)|do not want to live|no reason to live|better off dead|end(?:ing)? it all|cut(?:ting)? myself|overdose on purpose|hang myself)\b/i;
+  function crisisIntent(query) {
+    return CRISIS_RE.test(String(query || "").toLowerCase());
+  }
+  function crisisHelpHTML(cls) {
+    return '<div class="' + cls + '" role="note" ' +
+      'aria-label="Crisis help">' +
+      '<p><strong>You matter, and you do not have to carry this ' +
+      'alone.</strong> If you are having thoughts of suicide or ' +
+      'hurting yourself, please reach out right now — free, ' +
+      'confidential, 24/7 in the US:</p>' +
+      '<ul>' +
+      '<li><a href="tel:988">Call 988</a> or ' +
+      '<a href="sms:988">text 988</a> — 988 Suicide and Crisis ' +
+      'Lifeline</li>' +
+      '<li><a href="sms:741741?&amp;body=HOME">Text HOME to ' +
+      '741741</a> — Crisis Text Line</li>' +
+      '<li>If you may act on these thoughts or are in immediate ' +
+      'danger, <a href="tel:911">call 911</a>.</li>' +
+      '</ul>' +
+      '<p>Outside the US, please contact your local emergency ' +
+      'number or a trusted person near you.</p></div>';
+  }
+  /* Share + read aloud (Operation Python step 3, Dec 24, 2026).
+     Share uses the device's own share sheet when there is one
+     (Web Share API) and falls back to copying verse + reference +
+     link, so it works on desktop too. Read aloud prefers a
+     natural/neural voice like the rest of the site, slower and
+     calmer (rate 0.92, pitch 0.95), with a stop control. */
+  var SHARE_URL = "https://faithandreflection.com/verse-finder.html";
+  function shareText(ref, text) {
+    var clean = String(text || "").replace(/^[“"]+|[”"]+$/g, "").trim();
+    return "“" + clean + "” — " + ref + "\n\n" +
+      "Find a verse for how you feel at Faith and Reflection: " +
+      SHARE_URL;
+  }
+  function copyText(text) {
+    if (typeof navigator !== "undefined" && navigator.clipboard &&
+        navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text)
+        .then(function () { return "copied"; })
+        .catch(function () { return copyTextFallback(text); });
+    }
+    return Promise.resolve(copyTextFallback(text));
+  }
+  function copyTextFallback(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok ? "copied" : "failed";
+    } catch (e) { return "failed"; }
+  }
+  /* Resolves "shared" | "copied" | "cancelled" | "failed".
+     A cancelled share sheet is the visitor's choice, so it does
+     not fall through to copying behind their back. */
+  function shareVerse(ref, text) {
+    var payload = {title: "Verse Finder — " + ref,
+                   text: shareText(ref, text), url: SHARE_URL};
+    if (typeof navigator !== "undefined" && navigator.share &&
+        (!navigator.canShare || navigator.canShare(payload))) {
+      return navigator.share(payload)
+        .then(function () { return "shared"; })
+        .catch(function (e) {
+          if (e && e.name === "AbortError") return "cancelled";
+          return copyText(payload.text);
+        });
+    }
+    return copyText(payload.text);
+  }
+  function voiceScore(voice) {
+    var name = String(voice.name || "").toLowerCase();
+    var lang = String(voice.lang || "").toLowerCase().replace("_", "-");
+    if (lang.indexOf("en") !== 0) return -Infinity;
+    var score = 0;
+    if (/natural|neural|premium|enhanced/.test(name)) score += 100;
+    if (name.indexOf("google") !== -1)
+      score += lang === "en-us" ? 80 : 50;
+    if (name.indexOf("microsoft") !== -1 &&
+        /aria|jenny|guy/.test(name)) score += 70;
+    if (/samantha|alex/.test(name)) score += 60;
+    score += lang === "en-us" ? 40 : 20;
+    if (voice.localService) score += 2;
+    return score;
+  }
+  function pickVoice(voices) {
+    var best = null, bestScore = -Infinity;
+    (voices || []).forEach(function (voice) {
+      var score = voiceScore(voice);
+      if (score > bestScore) { bestScore = score; best = voice; }
+    });
+    return best;
+  }
+  function readAloudSupported() {
+    return typeof window !== "undefined" &&
+      "speechSynthesis" in window &&
+      typeof SpeechSynthesisUtterance !== "undefined";
+  }
+  var reading = null, readingTimer = null;
+  function isReading() { return !!reading; }
+  function stopReading() {
+    if (readingTimer) { clearInterval(readingTimer); readingTimer = null; }
+    var current = reading;
+    reading = null;
+    if (readAloudSupported()) {
+      try {
+        var ss = window.speechSynthesis;
+        if (ss.speaking || ss.pending || ss.paused) ss.cancel();
+      } catch (e) {}
+    }
+    if (current && current.onState) current.onState(false);
+  }
+  /* Speaks synchronously in the tap that asked for it (mobile
+     browsers only honour speak() inside the user gesture), with
+     the best voice already available; if the voice list is still
+     empty the device default speaks rather than silence.
+     onState(true/false) drives the Read aloud / Stop button. */
+  function readAloud(ref, text, onState) {
+    if (!readAloudSupported() || !text) return false;
+    stopReading();
+    var clean = String(text).replace(/^[“"]+|[”"]+$/g, "").trim();
+    var utter = new SpeechSynthesisUtterance(
+      (ref ? ref + ". " : "") + clean);
+    var voice = null;
+    try { voice = pickVoice(window.speechSynthesis.getVoices()); }
+    catch (e) {}
+    if (voice) {
+      utter.voice = voice;
+      try { utter.lang = voice.lang || "en-US"; } catch (e) {}
+    }
+    utter.rate = 0.92;
+    utter.pitch = 0.95;
+    reading = {utter: utter, onState: onState || null};
+    function done() {
+      if (reading && reading.utter === utter) stopReading();
+    }
+    utter.onend = done;
+    utter.onerror = done;
+    if (onState) onState(true);
+    try { window.speechSynthesis.resume(); } catch (e) {}
+    try { window.speechSynthesis.speak(utter); }
+    catch (e) { stopReading(); return false; }
+    /* iOS can stall mid-verse; a gentle resume keeps it going. */
+    readingTimer = setInterval(function () {
+      if (!reading) { clearInterval(readingTimer); readingTimer = null; return; }
+      try {
+        if (window.speechSynthesis.speaking)
+          window.speechSynthesis.resume();
+      } catch (e) {}
+    }, 4000);
+    return true;
+  }
   return {buildIndex: buildIndex, search: search, CURATED: CURATED,
+          context: context, contextHTML: contextHTML,
+          crisisIntent: crisisIntent, crisisHelpHTML: crisisHelpHTML,
+          shareText: shareText, shareVerse: shareVerse,
+          pickVoice: pickVoice, voiceScore: voiceScore,
+          readAloud: readAloud, stopReading: stopReading,
+          isReading: isReading, readAloudSupported: readAloudSupported,
           stemWord: stemWord, resolveQueryWords: resolveQueryWords,
           buildEmbeddings: buildEmbeddings, hybridSearch: hybridSearch};
 })();
@@ -801,7 +1058,19 @@ window.VerseFinderEngine={
   ensure:ensure,
   search:function(q,top){return ensure().then(function(idx){
     return WholeBibleFinder.hybridSearch(idx,emb,q,top||3);});},
-  verseCount:31098,totalVerses:31103,curatedCount:113,
+  crisisIntent:WholeBibleFinder.crisisIntent,
+  crisisHelpHTML:WholeBibleFinder.crisisHelpHTML,
+  /* Surrounding verses for a result; data is already loaded by the
+     search that produced it, so this adds no extra download. */
+  context:function(ref,before,after){return ensure().then(function(idx){
+    return WholeBibleFinder.context(idx,ref,before,after);});},
+  contextHTML:WholeBibleFinder.contextHTML,
+  shareVerse:WholeBibleFinder.shareVerse,
+  readAloud:WholeBibleFinder.readAloud,
+  stopReading:WholeBibleFinder.stopReading,
+  isReading:WholeBibleFinder.isReading,
+  readAloudSupported:WholeBibleFinder.readAloudSupported,
+  verseCount:31098,totalVerses:31103,curatedCount:143,
   ready:function(){return !!index;},
   embeddingsReady:function(){return embReady;}
 };

@@ -1,8 +1,8 @@
 /* Verse Finder side panel — a compact "find a verse for how you feel"
-   tab on the right edge, below Join the newsletter, so visitors can
+   tab on the right edge, below A Quiet Word Each Morning, so visitors can
    reach it from anywhere without scrolling. It searches the whole
    Bible — 31,103 verses (31,098 non-empty), World English Bible
-   (public domain) — with Adam's 113 hand-taught feeling verses
+   (public domain) — with Adam's 143 hand-taught feeling verses
    boosted first, via the shared assets/verse-finder-engine.js.
    The engine and Bible text load ONLY when the panel is first
    opened, so ordinary page loads are not slowed down. */
@@ -11,7 +11,7 @@
 if(document.getElementById('verseFinderTab'))return;
 var style=document.createElement('style');
 style.textContent=
-'.vf-tab{position:fixed;right:0;top:min(calc(50% + 154px),calc(100dvh - 72px));transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown,#5a4632);color:var(--onbrown,#f7ecd7);border:1px solid var(--tan-line,#e3d5bd);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
+'.vf-tab{position:fixed;right:0;top:min(calc(50% + 178px),calc(100dvh - 72px));transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown,#5a4632);color:var(--onbrown,#f7ecd7);border:1px solid var(--tan-line,#e3d5bd);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
 '.vf-tab:hover,.vf-tab:focus-visible{background:#7a5c14;color:#fff;outline:none}'+
 '.vf-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}'+
 '.vf-backdrop.open{opacity:1;pointer-events:auto}'+
@@ -35,7 +35,23 @@ style.textContent=
 '.vf-ref{margin-top:8px;font-weight:700;color:#7a5c14;font-size:14.5px}'+
 '.vf-more{margin-top:16px;font-size:13.5px}'+
 '.vf-more a{color:#7a5c14;font-weight:700}'+
-'@media (prefers-color-scheme: dark){.vf-ref,.vf-more a{color:#e8c87a}}'+
+'.vf-crisis{margin-top:16px;padding:14px 16px;border:1px solid #b8862b;border-left:4px solid #b8862b;border-radius:12px;background:#fdf6e3;color:#3b2d1e;font-size:14px;line-height:1.55}'+
+'.vf-crisis p{margin:0 0 8px;font-weight:400;color:#3b2d1e}'+
+'.vf-crisis ul{margin:0 0 8px;padding-left:18px}'+
+'.vf-crisis li{margin:4px 0}'+
+'.vf-crisis a{color:#7a5c14;font-weight:700}'+
+'.vf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}'+
+'.vf-action-status{font-size:13px;font-weight:600;color:var(--ink,#3b2d1e)}'+
+'.vf-ctx-btn{min-height:44px;border-radius:999px;border:1px solid var(--line,#e3d5bd);background:transparent;color:#7a5c14;font-family:inherit;font-size:13.5px;font-weight:700;padding:8px 16px;cursor:pointer}'+
+'.vf-ctx-btn:hover,.vf-ctx-btn:focus-visible{outline:2px solid var(--gold2,#b8862b);outline-offset:2px}'+
+'.vf-ctx-btn:disabled{opacity:.55;cursor:default}'+
+'.vf-ctx{margin-top:12px;padding:14px 16px;border:1px solid var(--line,#e3d5bd);border-radius:12px;background:var(--tan,#f0e4cf);color:var(--ink,#3b2d1e);font-size:15px;line-height:1.6}'+
+'.vf-ctx p{margin:0 0 8px;font-weight:400;color:var(--ink,#3b2d1e)}'+
+'.vf-panel .vf-ctx-head{font-weight:700;color:#7a5c14}'+
+'.vf-panel .vf-ctx-ch{font-weight:700;color:#7a5c14;margin-top:10px}'+
+'.vf-ctx sup{color:#7a5c14;font-size:11px;font-weight:700}'+
+'.vf-ctx-found{background:#f3dfae;color:#3b2d1e;border-radius:4px;padding:0 2px}'+
+'@media (prefers-color-scheme: dark){.vf-ref,.vf-more a{color:#e8c87a}.vf-crisis{background:#2a2113;color:#f2e8d5;border-color:#e8c87a}.vf-crisis p{color:#f2e8d5}.vf-crisis a{color:#e8c87a}.vf-ctx-btn{color:#e8c87a}.vf-panel .vf-ctx-head,.vf-panel .vf-ctx-ch,.vf-ctx sup{color:#e8c87a}.vf-ctx-found{background:#5a4517;color:#f7ecd7}}'+
 '@media(max-width:560px){.vf-tab{padding:12px 7px;font-size:12px}.vf-panel{padding-left:20px;padding-right:20px}}'+
 '@media (prefers-reduced-motion: reduce){.vf-panel,.vf-backdrop{transition:none}}';
 document.head.appendChild(style);
@@ -78,6 +94,7 @@ function openPanel(){
   ensureEngine();
 }
 function closePanel(){
+  if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
   if(!panel.classList.contains('open'))return;
   panel.classList.remove('open');backdrop.classList.remove('open');
   panel.setAttribute('aria-hidden','true');tab.setAttribute('aria-expanded','false');
@@ -110,21 +127,71 @@ function ensureEngine(){
   return engineLoading;
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var currentRef="",currentText="";
+/* Read around this verse: surrounding passage, filled on first open
+   from the Bible data the search already loaded. */
+result.addEventListener('click',function(e){
+  if(e.target.id==='verseFinderShare'&&currentRef){
+    var status=result.querySelector('#verseFinderActionStatus');
+    window.VerseFinderEngine.shareVerse(currentRef,currentText).then(function(how){
+      if(status)status.textContent=how==='shared'?'Shared.':how==='copied'?'Copied — ready to paste.':how==='cancelled'?'':'Copy did not work in this browser.';
+    });
+    return;
+  }
+  if(e.target.id==='verseFinderRead'&&currentRef){
+    var rbtn=e.target;
+    if(window.VerseFinderEngine.isReading()){window.VerseFinderEngine.stopReading();return;}
+    window.VerseFinderEngine.readAloud(currentRef,currentText,function(on){
+      rbtn.textContent=on?'Stop':'Read aloud';
+      rbtn.setAttribute('aria-pressed',on?'true':'false');
+    });
+    return;
+  }
+  if(e.target.id!=='verseFinderCtxToggle'||!currentRef)return;
+  var box=result.querySelector('#verseFinderCtxBox'),btn=e.target;
+  var opening=box.hidden;
+  box.hidden=!opening;
+  btn.setAttribute('aria-expanded',opening?'true':'false');
+  btn.textContent=opening?'Hide the surrounding verses'
+                         :'Read around this verse';
+  if(opening&&!box.innerHTML){
+    box.innerHTML='<p>Loading the passage…</p>';
+    window.VerseFinderEngine.context(currentRef).then(function(ctx){
+      box.innerHTML=ctx
+        ?window.VerseFinderEngine.contextHTML(ctx,'vf-ctx')
+        :'<p>Sorry — the surrounding verses could not be loaded.</p>';
+    }).catch(function(){
+      box.innerHTML='<p>Sorry — the surrounding verses could not be loaded.</p>';
+    });
+  }
+});
+function crisisHelp(q){
+  return (window.VerseFinderEngine&&window.VerseFinderEngine.crisisIntent(q))
+    ?window.VerseFinderEngine.crisisHelpHTML('vf-crisis'):'';
+}
 function find(){
   var q=input.value.trim();if(!q)return;
-  result.innerHTML='<p>Searching the whole Bible…</p>';
+  if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
+  result.innerHTML=crisisHelp(q)+'<p>Searching the whole Bible…</p>';
   ensureEngine().then(function(){
     return window.VerseFinderEngine.search(q,1);
   }).then(function(top){
     if(!top.length){
-      result.innerHTML='<p>No close match yet — try words like anxious, tired, grateful, hopeful, or quiet.</p>';
+      result.innerHTML=crisisHelp(q)+'<p>No close match yet — try words like anxious, tired, grateful, hopeful, or quiet.</p>';
       return;
     }
-    result.innerHTML='<p class="vf-verse">“'+esc(top[0].text)+'”</p>'+
+    currentRef=top[0].ref;currentText=top[0].text;
+    var canRead=window.VerseFinderEngine.readAloudSupported();
+    result.innerHTML=crisisHelp(q)+'<p class="vf-verse">“'+esc(top[0].text)+'”</p>'+
       '<p class="vf-ref">— '+esc(top[0].ref)+'</p>'+
+      '<p class="vf-actions"><button type="button" class="vf-ctx-btn" id="verseFinderShare">Share verse</button>'+
+      '<button type="button" class="vf-ctx-btn" id="verseFinderRead" aria-pressed="false"'+(canRead?'':' disabled')+'>'+(canRead?'Read aloud':'Read aloud unavailable')+'</button>'+
+      '<button type="button" class="vf-ctx-btn" id="verseFinderCtxToggle" aria-expanded="false" aria-controls="verseFinderCtxBox">Read around this verse</button>'+
+      '<span class="vf-action-status" id="verseFinderActionStatus" aria-live="polite"></span></p>'+
+      '<div id="verseFinderCtxBox" hidden></div>'+
       '<p style="margin-top:8px;font-size:12.5px">Searched 31,098 verses — the whole Bible (WEB).</p>';
   }).catch(function(){
-    result.innerHTML='<p>Sorry — the Verse Finder could not load just now. Please check your connection and try again.</p>';
+    result.innerHTML=crisisHelp(q)+'<p>Sorry — the Verse Finder could not load just now. Please check your connection and try again.</p>';
   });
 }
 panel.querySelector('#verseFinderForm').addEventListener('submit',function(e){e.preventDefault();find();});

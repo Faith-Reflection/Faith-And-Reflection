@@ -15,7 +15,7 @@ a{color:var(--gold)}
 button,[role="button"],select,summary{ min-height:44px; cursor:pointer }
 img{display:block;max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-/* The fixed side tabs (Ten Commandments on the left, Join the newsletter
+/* The fixed side tabs (Ten Commandments on the left, A Quiet Word Each Morning
    on the right) sit over the page edges, so the scrolling content keeps a
    35px margin on each side — close to the tabs, with a small clear gap so
    nothing overlaps them — until the window is wide enough that the
@@ -308,7 +308,7 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .faith-faq .faq-answer p:last-child{margin-bottom:0}
 .faith-faq .faq-prayer{font-family:"Cormorant Garamond",serif;font-size:19px !important;line-height:1.55 !important;font-style:italic;color:var(--ink) !important}
 .page{scroll-margin-top:96px}
-/* NEWSLETTER SIGNUP (Buttondown) — side panel */
+/* A QUIET WORD EACH MORNING SIGNUP (Buttondown) — side panel */
 .newsletter-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown);color:var(--onbrown);border:1px solid var(--tan-line);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22)}
 .newsletter-tab:hover,.newsletter-tab:focus-visible{background:var(--gold);color:#fff;outline:none}
 .newsletter-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -330,7 +330,7 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 @media(max-width:560px){.newsletter-tab{padding:12px 7px;font-size:12px}.newsletter-panel{padding-left:20px;padding-right:20px}}
 @media (prefers-reduced-motion: reduce){.newsletter-panel,.newsletter-backdrop{transition:none}}
 /* TEN COMMANDMENTS — side panel on the opposite (left) edge, mirroring
-   the newsletter panel on the right */
+   the email signup panel on the right */
 .commandments-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown);color:var(--onbrown);border:1px solid var(--tan-line);border-left:0;border-radius:0 12px 12px 0;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22)}
 .commandments-tab:hover,.commandments-tab:focus-visible{background:var(--gold);color:#fff;outline:none}
 .commandments-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -743,19 +743,4 @@ section.alt.rap{background:var(--bg)}
 .rap-closing .rap-listen.playing{background:var(--rap-gold-soft);border-color:var(--gold);color:var(--gold)}
 @media(max-width:860px){.rap-tl-track::before{background:linear-gradient(180deg,var(--gold),var(--line))}}
 
-/* LONGEST NIGHT — "The Light Has Not Left Us" lives on its own page
-   (longest-night.html,
-   the same split as Prayers). What stays on this page is only the quiet
-   invitation to it, in that page's evening blue. It is deliberately not
-   in the daily devotion rotation, and the Christmas pins are untouched. */
-.night-invite{background:#171b27;color:#f4ecd8;border:1px solid #2b3147;border-radius:var(--radius);padding:clamp(24px,4vw,34px);margin-top:28px}
-.night-invite .label{color:#e8c87a}
-.night-invite h3{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,4vw,36px);line-height:1.12;margin:8px 0 10px;font-weight:600;color:#fff8e8}
-.night-invite h3 em{font-style:italic;font-weight:500;color:#e8c87a}
-.night-invite p{color:#e6dcc4;font-size:16px;line-height:1.7;margin:0 0 18px;max-width:640px}
-.night-invite .btn{background:transparent;color:#f7eecb;border-color:#c4ab72}
-.night-invite .btn:hover,.night-invite .btn:focus-visible{background:var(--tan);color:#2a2113}
-.night-note{margin-top:16px}
-.night-note h3{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.15;margin:6px 0 8px;font-weight:600}
-.night-note p{color:var(--ink2);font-size:15.5px;line-height:1.65;margin:0 0 14px;max-width:600px}
 @media(max-width:720px){.jesus-grid{grid-template-columns:1fr !important}}

@@ -18,7 +18,7 @@
     jesus:'The teachings of Jesus in His own words — the Beatitudes, loving your neighbour, forgiveness, and the way of the kingdom.',
     scripture:'Bible verses for what you are carrying — hope, peace, strength, love, faith, comfort, wisdom, forgiveness, and gratitude — to read, hear aloud, and carry with you.',
     questions:'Honest answers to common questions about Jesus, prayer, suffering, forgiveness and following God — grounded in Scripture, with passages to read for yourself.',
-    about:'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the newsletter to stay in touch.'
+    about:'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to receive A Quiet Word Each Morning by email.'
   };
   function setMeta(selector,attr,value){
     var el=document.querySelector(selector);
@@ -1546,7 +1546,7 @@ window.addEventListener('resize',function(){ hideTip(); });
 })();
 
 
-// Newsletter side panel — the small tab on the right edge slides the
+// A Quiet Word Each Morning side panel — the small tab on the right edge slides the
 // signup form in from the side; the backdrop, the close button, or the
 // Escape key slides it back out.
 (function(){
@@ -1613,7 +1613,7 @@ window.addEventListener('resize',function(){ hideTip(); });
 })();
 
 
-// About sub-tabs — About Me and Contact. Contact holds the newsletter
+// About sub-tabs — About Me and Contact. Contact holds the email signup
 // signup and the contact@faithandreflection.com address.
 // #contact opens About straight on Contact.
 (function(){
@@ -1627,8 +1627,8 @@ window.addEventListener('resize',function(){ hideTip(); });
       t.setAttribute('aria-selected',on?'true':'false');
     });
     panels.forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-about-panel')===name); });
-    var title=name==='contact'?'Contact & Newsletter — Faith and Reflection':'About This Christian Devotion — Faith and Reflection';
-    var desc=name==='contact'?'Stay in touch with Faith and Reflection — join the newsletter to hear about new devotions and updates.':'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to join the newsletter to stay in touch.';
+    var title=name==='contact'?'Contact & A Quiet Word Each Morning — Faith and Reflection':'About This Christian Devotion — Faith and Reflection';
+    var desc=name==='contact'?'Stay in touch with Faith and Reflection — receive A Quiet Word Each Morning, a devotion and verse by email.':'A little about Faith and Reflection and the heart behind this Christian devotion site, and how to receive A Quiet Word Each Morning by email.';
     if(name==='contact'||(window.location.hash||'')==='#about'||(window.location.hash||'')==='#contact'){
       document.title=title;
       ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var el=document.querySelector(sel);if(el)el.setAttribute('content',desc);});

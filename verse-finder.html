@@ -31,6 +31,19 @@ button.secondary{background:transparent;color:var(--brown)}button:disabled{opaci
 .verse{font-size:clamp(21px,4vw,27px);line-height:1.5}.ref{color:var(--gold);font-size:20px}
 .bar{height:8px;background:var(--tan);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
 .top li{margin:14px 0}.pts{color:var(--brown);font-size:14px}
+.crisis{margin:18px 0;padding:16px 20px;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:12px;background:#fdf6e3;color:#3b2d1e}
+.crisis p{margin:0 0 8px}.crisis ul{margin:0 0 8px;padding-left:20px}.crisis li{margin:4px 0}
+.crisis a{color:#7a5c14;font-weight:700}
+@media(prefers-color-scheme:dark){.crisis{background:#2a2113;color:#f2e8d5}.crisis a{color:#e8c87a}}
+.ctx{margin:14px 0;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--tan);color:var(--ink);font-size:17px;line-height:1.65}
+.ctx p{margin:0 0 8px}.ctx-head{font-weight:700;color:var(--brown)}
+.ctx-ch{font-weight:700;color:var(--brown);margin-top:12px}
+.ctx sup{color:var(--gold);font-size:12px;font-weight:700}
+.ctx-found{background:#f3dfae;color:#3b2d1e;border-radius:4px;padding:0 2px}
+@media(prefers-color-scheme:dark){.ctx-found{background:#5a4517;color:#f7ecd7}.ctx sup{color:#e8c87a}}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.actions button{min-height:44px}
+.action-status{color:var(--brown);font-size:14px}
 nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
 </style></head><body>
 <header><a href="/">Faith and Reflection</a><p>Rest in God’s love</p></header>
@@ -82,19 +95,61 @@ function ensureEngine(){
  engineLoading.catch(function(){engineLoading=null;});
  return engineLoading;
 }
+function crisisHelp(q){return (window.VerseFinderEngine&&window.VerseFinderEngine.crisisIntent(q))?window.VerseFinderEngine.crisisHelpHTML('crisis'):''}
+function readBtnHTML(){
+ var ok=window.VerseFinderEngine&&window.VerseFinderEngine.readAloudSupported();
+ return '<button id="readVerse" class="secondary" type="button" aria-pressed="false"'+(ok?'':' disabled')+'>'+(ok?'Read aloud':'Read aloud unavailable')+'</button>';
+}
 function find(){
  var q=input.value.trim();if(!q)return;
- result.innerHTML='<p>Searching the whole Bible…</p>';
+ if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
+ result.innerHTML=crisisHelp(q)+'<p>Searching the whole Bible…</p>';
  ensureEngine().then(function(){return window.VerseFinderEngine.search(q,3);}).then(function(top){
-  if(!top.length){current=null;saveBtn.disabled=true;result.innerHTML='<p>No close match yet — try words like anxious, tired, grateful, hopeful, or quiet.</p>';return}
+  if(!top.length){current=null;saveBtn.disabled=true;result.innerHTML=crisisHelp(q)+'<p>No close match yet — try words like anxious, tired, grateful, hopeful, or quiet.</p>';return}
   current=top[0];currentFeeling=q;saveBtn.disabled=false;document.getElementById('saved').textContent='';
-  result.innerHTML='<p class="verse">“'+esc(top[0].text)+'”</p><p class="ref">'+esc(top[0].ref)+' <span class="pts">('+top[0].score.toFixed(1)+' points)</span></p>'+
+  result.innerHTML=crisisHelp(q)+'<p class="verse">“'+esc(top[0].text)+'”</p><p class="ref">'+esc(top[0].ref)+' <span class="pts">('+top[0].score.toFixed(1)+' points)</span></p>'+
+  '<p class="actions"><button id="shareVerse" class="secondary" type="button">Share verse</button>'+readBtnHTML()+
+  '<button id="ctxToggle" class="secondary" type="button" aria-expanded="false" aria-controls="ctxBox">Read around this verse</button>'+ 
+  '<span class="action-status" id="actionStatus" aria-live="polite"></span></p><div id="ctxBox" hidden></div>'+
   '<h3>Top three</h3><ol class="top">'+top.map(function(r){return '<li>'+esc(r.ref)+' <span class="pts">'+r.score.toFixed(1)+' points</span><div class="bar"><i style="width:'+Math.max(2,Math.round(r.score/top[0].score*100))+'%"></i></div></li>'}).join('')+'</ol>'+
-  '<p class="pts">Searched 31,098 verses — the whole Bible (World English Bible), with 113 hand-taught feeling verses.</p>';
+  '<p class="pts">Searched 31,098 verses — the whole Bible (World English Bible), with 143 hand-taught feeling verses.</p>';
  }).catch(function(){
-  result.innerHTML='<p>Sorry — the Verse Finder could not load just now. Please check your connection and try again.</p>';
+  result.innerHTML=crisisHelp(q)+'<p>Sorry — the Verse Finder could not load just now. Please check your connection and try again.</p>';
  });
 }
+/* Read around this verse: surrounding passage, filled on first open
+   from the Bible data the search already loaded (no extra download). */
+result.addEventListener('click',function(e){
+ if(e.target.id==='shareVerse'&&current){
+  var status=document.getElementById('actionStatus');
+  window.VerseFinderEngine.shareVerse(current.ref,current.text).then(function(how){
+   if(status)status.textContent=how==='shared'?'Shared.':how==='copied'?'Copied — ready to paste.':how==='cancelled'?'':'Copy did not work in this browser.';
+  });
+  return;
+ }
+ if(e.target.id==='readVerse'&&current){
+  var btn=e.target;
+  if(window.VerseFinderEngine.isReading()){window.VerseFinderEngine.stopReading();return;}
+  window.VerseFinderEngine.readAloud(current.ref,current.text,function(on){
+   btn.textContent=on?'Stop':'Read aloud';
+   btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+  return;
+ }
+ if(e.target.id!=='ctxToggle'||!current)return;
+ var box=document.getElementById('ctxBox'),btn=e.target;
+ var opening=box.hidden;
+ box.hidden=!opening;
+ btn.setAttribute('aria-expanded',opening?'true':'false');
+ btn.textContent=opening?'Hide the surrounding verses':'Read around this verse';
+ if(opening&&!box.innerHTML){
+  box.innerHTML='<p>Loading the passage…</p>';
+  window.VerseFinderEngine.context(current.ref).then(function(ctx){
+   box.innerHTML=ctx?window.VerseFinderEngine.contextHTML(ctx,'ctx')
+    :'<p>Sorry — the surrounding verses could not be loaded.</p>';
+  }).catch(function(){box.innerHTML='<p>Sorry — the surrounding verses could not be loaded.</p>';});
+ }
+});
 document.getElementById('find').addEventListener('click',find);
 input.addEventListener('keydown',function(e){if(e.key==='Enter')find()});
 input.addEventListener('focus',function(){ensureEngine();},{once:true});
