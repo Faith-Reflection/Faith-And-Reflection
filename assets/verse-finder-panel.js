@@ -12,7 +12,7 @@ if(document.getElementById('verseFinderTab'))return;
 var style=document.createElement('style');
 style.textContent=
 '.vf-tab{position:fixed;right:0;top:min(calc(50% + 154px),calc(100dvh - 72px));transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown,#5a4632);color:var(--onbrown,#f7ecd7);border:1px solid var(--tan-line,#e3d5bd);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
-'.vf-tab:hover,.vf-tab:focus-visible{background:var(--gold,#b8862b);color:#fff;outline:none}'+
+'.vf-tab:hover,.vf-tab:focus-visible{background:#7a5c14;color:#fff;outline:none}'+
 '.vf-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}'+
 '.vf-backdrop.open{opacity:1;pointer-events:auto}'+
 '.vf-panel{position:fixed;top:0;right:0;z-index:85;width:min(340px,88vw);height:100%;height:100dvh;overflow-y:auto;background:var(--surface,#fffdf8);color:var(--ink,#3b2d1e);border-left:1px solid var(--line,#e3d5bd);box-shadow:-18px 0 44px rgba(60,45,10,.2);padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s;font-family:inherit}'+
@@ -20,20 +20,22 @@ style.textContent=
 '.vf-close{position:absolute;top:14px;right:14px;width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid var(--line,#e3d5bd);background:var(--surface2,#f7ecd7);color:var(--ink,#3b2d1e);font-size:20px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}'+
 '.vf-close:hover,.vf-close:focus-visible{border-color:var(--gold2,#b8862b);outline:none}'+
 '.vf-panel h2{font-size:26px;line-height:1.15;margin:16px 0 6px}'+
-'.vf-panel p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2,#5a4632)}'+
+'.vf-panel p{margin:0;font-size:14px;line-height:1.55;font-weight:600;color:var(--ink,#1e1a13)}'+
 '.vf-form{display:flex;flex-direction:column;gap:10px;margin-top:18px}'+
-'.vf-form label{font-size:12.5px;font-weight:700;color:var(--ink2,#5a4632)}'+
+'.vf-form label{font-size:12.5px;font-weight:700;color:var(--ink,#1e1a13)}'+
 '.vf-form input{width:100%;min-height:44px;border:1px solid var(--line,#e3d5bd);border-radius:999px;padding:10px 14px;font-family:inherit;font-size:16px;background:var(--surface,#fffdf8);color:var(--ink,#3b2d1e);box-sizing:border-box}'+
+'.vf-form input::placeholder{color:var(--ink2,#5c5344);opacity:1}'+
 '.vf-form input:focus{outline:2px solid var(--gold2,#b8862b);outline-offset:2px}'+
-'.vf-find{width:100%;min-height:44px;border-radius:999px;border:1px solid var(--gold,#b8862b);background:var(--gold,#b8862b);color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}'+
+'.vf-find{width:100%;min-height:44px;border-radius:999px;border:1px solid #7a5c14;background:#7a5c14;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}'+
 '.vf-find:hover,.vf-find:focus-visible{outline:2px solid var(--gold2,#b8862b);outline-offset:2px}'+
 '.vf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}'+
-'.vf-chip{border-radius:999px;border:1px solid var(--line,#e3d5bd);background:var(--tan,#f0e4cf);color:var(--brown,#5a4632);padding:7px 13px;font-family:inherit;font-size:13.5px;cursor:pointer}'+
+'.vf-chip{border-radius:999px;border:1px solid var(--line,#e3d5bd);background:var(--tan,#f0e4cf);color:var(--tan-ink,#2a2113);padding:7px 13px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}'+
 '.vf-result{margin-top:18px}'+
 '.vf-verse{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.5;color:var(--ink,#3b2d1e)}'+
-'.vf-ref{margin-top:8px;font-weight:700;color:var(--gold,#b8862b);font-size:14.5px}'+
+'.vf-ref{margin-top:8px;font-weight:700;color:#7a5c14;font-size:14.5px}'+
 '.vf-more{margin-top:16px;font-size:13.5px}'+
-'.vf-more a{color:var(--gold,#b8862b);font-weight:700}'+
+'.vf-more a{color:#7a5c14;font-weight:700}'+
+'@media (prefers-color-scheme: dark){.vf-ref,.vf-more a{color:#e8c87a}}'+
 '@media(max-width:560px){.vf-tab{padding:12px 7px;font-size:12px}.vf-panel{padding-left:20px;padding-right:20px}}'+
 '@media (prefers-reduced-motion: reduce){.vf-panel,.vf-backdrop{transition:none}}';
 document.head.appendChild(style);

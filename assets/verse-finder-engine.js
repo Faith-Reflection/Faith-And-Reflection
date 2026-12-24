@@ -2,7 +2,11 @@
    (31,098 non-empty) in the World English Bible (WEB), public domain,
    text unchanged from eBible.org, with Adam's 113 hand-taught feeling
    verses boosted so they rank first. TF-IDF scoring with a
-   genealogy/list penalty, same as the tested private prototype.
+   genealogy/list penalty, plus light stemming (word forms:
+   heartbroken/heartbreaking, anxious/anxiety, sad/sadness,
+   forgive/forgiveness, heal/healing, pray/prayer, lonely/
+   loneliness, fear/fearful) and typo tolerance for longer
+   words (anxous, hartbroken, lonley, forgivness).
    The Bible text (assets/bible-web.txt, ~4.4 MB, ~1.3 MB gzipped by
    GitHub Pages) is fetched ONLY when ensure() is called — when the
    side panel is opened or the Verse Finder page is used — so other
@@ -15,9 +19,11 @@ var WholeBibleFinder = (function () {
   var STOP = {};
   ("i am the a an and or of to in on for with is are was be will shall " +
    "my me you your he his him they them it that this who all not no so " +
-   "very feel feeling as at by from have has do does").split(" ")
+   "very feel feeling as at by from have has do does " +
+   "can cant don t ll re ve m d s isn didn couldn shouldn wouldn o").split(" ")
     .forEach(function (w) { STOP[w] = 1; });
   var CURATED_BOOST = 3, EXPANSION_WEIGHT = 0.25, LENGTH_NORM_EXP = 0.25;
+  var FORM_WEIGHT = 0.35, EXACT_BONUS = 0.2;
   var CURATED = [{"ref": "Philippians 4:6-7", "kw": "anxious nervous worried worrying anxiety fear peace peaceful calm prayer"}, {"ref": "Isaiah 41:10", "kw": "afraid scared fear alone lonely weak strength help courage"}, {"ref": "Psalm 46:1", "kw": "trouble storm overwhelmed stressed refuge strength help"}, {"ref": "John 3:16", "kw": "love loved God gave son believe life"}, {"ref": "Jeremiah 29:11", "kw": "hope hopeful future plans purpose direction lost confused unsure"}, {"ref": "Psalm 118:24", "kw": "grateful thankfulness thankful blessed today rejoice glad happy morning"}, {"ref": "Matthew 11:28", "kw": "tired sleepy worn weary burden rest exhausted heavy"}, {"ref": "Joshua 1:9", "kw": "courage brave strong afraid new beginning"}, {"ref": "Romans 15:13", "kw": "hope hopeful joy happy peace peaceful trust filled overflowing"}, {"ref": "Psalm 23:1", "kw": "shepherd cared for provided want safe"}, {"ref": "Lamentations 3:22-23", "kw": "mercy morning new faithful compassion fail"}, {"ref": "1 Thessalonians 5:18", "kw": "thanks grateful thankfulness blessed everything give thanks"}, {"ref": "Psalm 34:18", "kw": "sad down blue sorrow brokenhearted heartbroken heartbreak crushed grief tears lonely"}, {"ref": "Psalm 46:10", "kw": "quiet still waiting wait stillness calm rest tonight"}, {"ref": "James 1:19", "kw": "angry anger mad frustrated frustration irritated temper furious upset"}, {"ref": "1 John 1:9", "kw": "guilty guilt ashamed shame confess sin sins regret sorry"}, {"ref": "Psalm 103:2–3", "kw": "sick illness pain hurting hurt disease diseases heal healing doctor hospital fever ache"}, {"ref": "Philippians 4:19", "kw": "money bills bill rent broke debt finances financial afford needs"}, {"ref": "Joshua 24:15", "kw": "family kids children child son daughter household home parenting parent"}, {"ref": "Colossians 3:23", "kw": "work job boss coworker career labor working workplace"}, {"ref": "1 Corinthians 10:13", "kw": "temptation tempted urge craving habit addiction"}, {"ref": "Ephesians 4:32", "kw": "forgive forgiving forgiveness resentment bitter grudge offense"}, {"ref": "Luke 2:10–11", "kw": "christmas joyful celebration celebrate born savior manger bethlehem holiday festive"}, {"ref": "Revelation 21:4", "kw": "grief grieving death died loss lost loved mourning funeral heaven tears wiped"}, {"ref": "Psalm 42:11", "kw": "depressed depression hopeless despair downcast soul discouraged gloom"}, {"ref": "Isaiah 41:13", "kw": "panic panicking panicked trembling shaking hand held"}, {"ref": "John 20:29", "kw": "doubt doubting doubts unbelief questioning faith struggling believe seen"}, {"ref": "2 Corinthians 5:17", "kw": "recovery sober sobriety clean relapse alcohol drugs new creation"}, {"ref": "Ecclesiastes 4:9–10", "kw": "marriage married spouse husband wife relationship partner together"}, {"ref": "Psalm 27:14", "kw": "patience patient impatient waiting wait timing delay delays"}, {"ref": "Isaiah 43:18–19", "kw": "starting over fresh start new beginning restart again past"}, {"ref": "Psalm 121:8", "kw": "travel traveling trip journey protection safe safety coming going road"}, {"ref": "Psalm 4:8", "kw": "insomnia sleep sleeping night awake bed restless sleepless"}, {"ref": "Ephesians 2:10", "kw": "purpose calling called created workmanship meaning vocation"}, {"ref": "Matthew 6:34", "kw": "tomorrow future worry worries anxious ahead uncertainty"}, {"ref": "Numbers 6:24–26", "kw": "birthday blessing bless celebrate anniversary year years"}, {"ref": "Isaiah 40:31", "kw": "strength renew renewed soar eagles endurance stamina faint"}, {"ref": "James 1:5", "kw": "wisdom decision decisions decide choice choices guidance discernment"}, {"ref": "Matthew 6:26", "kw": "provision food hungry groceries feed fed birds eat"}, {"ref": "Matthew 5:44", "kw": "enemies enemy conflict persecute persecuted hate hated opponents"}, {"ref": "1 Corinthians 13:4", "kw": "jealous jealousy envy envious comparing comparison resentful"}, {"ref": "Micah 6:8", "kw": "pride proud humility humble arrogant ego justice mercy"}, {"ref": "Philippians 4:11–12", "kw": "contentment content enough satisfied satisfaction plenty need"}, {"ref": "Matthew 11:29–30", "kw": "sabbath rest resting yoke gentle humble soul refresh"}, {"ref": "Psalm 130:5", "kw": "unanswered prayer praying wait waiting answer answers silence"}, {"ref": "Matthew 18:20", "kw": "church community fellowship gathered gathering believers together worship"}, {"ref": "Psalm 73:26", "kw": "aging old older elderly years body failing health"}, {"ref": "1 Timothy 4:12", "kw": "youth young teenager teen example speech conduct purity"}, {"ref": "Jeremiah 1:5", "kw": "pregnancy pregnant baby unborn womb conceived birth child"}, {"ref": "Genesis 28:15", "kw": "moving move moved relocation relocate new home town leaving"}, {"ref": "Ecclesiastes 3:1", "kw": "retirement retired retire season seasons time change chapter"}, {"ref": "Isaiah 43:2", "kw": "storm storms flood floods fire waters river danger"}, {"ref": "Matthew 9:37–38", "kw": "harvest crops farm farming field fields workers laborers"}, {"ref": "Psalm 41:9", "kw": "betrayal betrayed betray friend trusted backstabbed deceived"}, {"ref": "Isaiah 54:17", "kw": "bullying bullied bully picked teased mocked harassed weapon formed"}, {"ref": "Isaiah 54:5", "kw": "divorce divorced separating separation spouse left abandoned marriage ended"}, {"ref": "Psalm 37:25", "kw": "job loss lost unemployed fired jobless unemployment laid fired workless income"}, {"ref": "Proverbs 22:7", "kw": "debt debts owing owe loan loans credit borrower lender collectors"}, {"ref": "Psalm 68:6", "kw": "lonely holidays christmas alone holiday family lonely thanksgiving"}, {"ref": "Psalm 92:14", "kw": "empty nest children grown kids moved quiet house aging parents"}, {"ref": "Galatians 6:2", "kw": "caregiving caregiver caring parent spouse burden burdens carry help"}, {"ref": "Lamentations 3:31–33", "kw": "chronic pain suffering affliction long illness enduring hardship compassion"}, {"ref": "Exodus 4:11", "kw": "disability disabled handicap limitation body different made"}, {"ref": "Psalm 113:9", "kw": "infertility infertile childless conceive baby waiting womb barren"}, {"ref": "Psalm 56:8", "kw": "miscarriage miscarriage miscarried baby loss grief grieving tears remembered"}, {"ref": "Jeremiah 31:17", "kw": "prodigal child son daughter wayward wandered return home children"}, {"ref": "Daniel 1:17", "kw": "exam test exams studying school knowledge understanding learn grades"}, {"ref": "Exodus 4:12", "kw": "public speaking speech speaking talk presentation words mouth teach"}, {"ref": "Psalm 140:12", "kw": "court legal lawsuit judge justice poor needy case lawyer"}, {"ref": "Hebrews 13:3", "kw": "prison prisoner prisoners jail incarcerated locked cell"}, {"ref": "Deuteronomy 20:4", "kw": "military deployment soldier soldiers war battle army deployed service"}, {"ref": "Psalm 91:11", "kw": "first responder responders police firefighter paramedic nurse danger guard angels"}, {"ref": "James 5:7", "kw": "farmer farming crops rain weather field patience harvest waiting soil"}, {"ref": "Deuteronomy 8:18", "kw": "business owner entrepreneur company shop store wealth work success"}, {"ref": "Psalm 146:9", "kw": "homeless homelessness shelter street housing foreigner widow orphan"}, {"ref": "Isaiah 58:10", "kw": "hunger hungry hungry food poor starving needy starving empty stomach"}, {"ref": "Proverbs 24:16", "kw": "failure failed failing fall fallen mistake mistakes rise again"}, {"ref": "Psalm 121:3–4", "kw": "night shift working nights awake watch guard sleep slumber"}, {"ref": "Psalm 91:5", "kw": "nightmares nightmare dreams dream terror night fear dark"}, {"ref": "Hebrews 12:15", "kw": "bitterness bitter resentment root unforgiveness grace falling short"}, {"ref": "Proverbs 18:21", "kw": "gossip slander rumors rumours tongue words speaking death life"}, {"ref": "Ephesians 4:25", "kw": "lying lies honesty honest truth falsehood deceit liar"}, {"ref": "1 Timothy 6:10", "kw": "greed greedy money wealth riches coveting wanting more"}, {"ref": "Psalm 27:10", "kw": "rejection rejected unwanted forsaken abandoned left out excluded"}, {"ref": "Galatians 6:9", "kw": "burnout burned exhausted weary doing good give up quitting ministry tired"}, {"ref": "Joel 2:25", "kw": "regret regrets wasted years second chance restore lost time mistakes"}, {"ref": "Micah 7:7", "kw": "waiting god watch hope salvation delayed answer trusting"}, {"ref": "Jeremiah 32:27", "kw": "miracle miracles impossible nothing hard power wonder"}, {"ref": "Proverbs 16:3", "kw": "new job promotion promoted career plans commit work success interview"}, {"ref": "Genesis 2:18", "kw": "single dating alone partner companion spouse someday relationship"}, {"ref": "Ephesians 1:5", "kw": "adoption adopted adopt child chosen family belonging"}, {"ref": "Psalm 139:13-14", "kw": "special needs child wonderfully made fearfully knit womb unique"}, {"ref": "Isaiah 46:4", "kw": "dementia alzheimers memory forgetting elderly parent carry old age"}, {"ref": "Jeremiah 30:17", "kw": "cancer tumor chemotherapy treatment heal wounds restore health diagnosis"}, {"ref": "Psalm 41:3", "kw": "surgery operation hospital recovery sickbed restore procedure surgeon"}, {"ref": "Titus 2:12", "kw": "quit smoking drinking cigarettes alcohol ungodliness say no habits"}, {"ref": "2 Timothy 1:7", "kw": "self control discipline disciplined fear timid power love sound mind"}, {"ref": "1 Peter 5:2", "kw": "ministry pastor shepherd flock preaching serving church leader"}, {"ref": "Psalm 55:12-14", "kw": "church hurt wounded congregation fellowship betrayed believers pain"}, {"ref": "2 Corinthians 5:18", "kw": "reconciliation reconcile reconciled restored relationship peace making amends"}, {"ref": "Proverbs 4:23", "kw": "boundaries toxic relationship guard heart unhealthy people limits"}, {"ref": "Psalm 72:14", "kw": "abuse abused domestic violence oppressed rescue safety harm victim"}, {"ref": "Matthew 5:10-12", "kw": "persecution persecuted mocked insulted faith suffering righteousness"}, {"ref": "Leviticus 19:34", "kw": "refugees refugee stranger foreigner displaced welcome immigrant war fleeing"}, {"ref": "Psalm 46:2-3", "kw": "earthquake earthquakes shaking ground disaster fear mountains sea"}, {"ref": "Jeremiah 17:7-8", "kw": "drought dry heat water tree planted trust hard times"}, {"ref": "John 11:25", "kw": "easter resurrection risen tomb life death believe sunday"}, {"ref": "Psalm 100:4", "kw": "thanksgiving grateful thanks gates courts praise bless holiday"}, {"ref": "Philippians 3:13-14", "kw": "new year fresh goals forgetting past press forward resolution ahead"}, {"ref": "Joel 2:12-13", "kw": "lent fasting repent repentance return weeping mourning heart"}, {"ref": "1 Peter 3:15", "kw": "witness atheist family unbelieving friend share faith answer hope gentle"}, {"ref": "James 1:27", "kw": "foster fostering orphans widows children care visit affliction"}, {"ref": "Exodus 20:12", "kw": "elderly parent parents honor father mother aging mom dad care"}];
   var NUMBER_WORDS = {};
   ("one two three four five six seven eight nine ten eleven twelve " +
@@ -32,9 +38,296 @@ var WholeBibleFinder = (function () {
     "all the days of", "were numbered", "was numbered"];
   var CAPS_EXEMPT = {God:1, Lord:1, Jesus:1, Christ:1, Spirit:1, I:1};
 
-  function words(text) {
+
+  /* Word forms + typos (Dec 24, 2026): light stemming so
+     heartbreak/heartbroken/heartbreaking, anxious/anxiously/anxiety,
+     sad/sadness, forgive/forgiveness/forgiving, heal/healing/healed,
+     pray/prayer/praying, lonely/loneliness, fear/fearful meet at one
+     stem in verse text, curated keywords and the query alike.
+     Opposites stay distinct: hope != hopeless, fear != fearless,
+     rest != restless, sleep != sleepless, fire != fired, date !=
+     dating, burn != burnout. Irregular forms are hand-taught below
+     (word:stem pairs); keep in sync with whole_bible_finder.py and
+     verse_finder.py. */
+  var STEM_EXCEPTIONS = {};
+  ("ability:able abuser:abuse abusive:abuse acceptable:accept active:act activity:active admission:admit " +
+   "adulthood:adult adversity:adverse aged:age aging:age agreed:agree alcoholic:alcohol " +
+   "alcoholism:alcohol alive:live always:always angelic:angel angry:anger anxiety:anxious " +
+   "apartment:apartment apostolic:apostle appalled:appall appalling:appall argument:argue arose:rise " +
+   "ashamed:shame atheism:atheist attention:attention attractive:attract authorship:author awaken:awake " +
+   "awoke:awake babyhood:baby baker:bake baptism:baptize barnabas:barnabas beaten:beat became:become " +
+   "been:be began:begin begun:begin being:be belief:believe believer:believe bent:bend best:good " +
+   "betrayal:betray better:good biblical:bible bigger:big biggest:big bit:bite bitten:bite bleed:bleed " +
+   "blew:blow bore:bear boredom:bore borne:bear borrower:borrow bought:buy boyhood:boy breaker:break " +
+   "breed:breed brethren:brother brighten:bright brighter:bright brightest:bright broke:break " +
+   "broken:break brokenhearted:heartbreak brotherhood:brother brought:bring built:build " +
+   "business:business buzzed:buzz buzzing:buzz called:call calling:call came:come captivity:captive " +
+   "caregiver:caregive carriage:carry caught:catch championship:champion chemo:chemotherapy " +
+   "childhood:child childish:child children:child choice:choose chose:choose chosen:choose " +
+   "christianity:christian christmas:christmas citizenship:citizen cleaner:clean cleanest:clean " +
+   "clearer:clear clearest:clear closer:close closest:close collective:collect collector:collect " +
+   "cometh:come commission:commission companionship:companion compassion:compassion " +
+   "compassionate:compassion conceded:concede conceding:concede conclusion:conclude condition:condition " +
+   "confusion:confuse constitution:constitution constructive:construct conversion:convert " +
+   "courageous:courage covetous:covet creative:create creator:create creed:creed criticism:criticize " +
+   "curiosity:curious dad:father daily:day dangerous:danger darken:dark darker:dark darkest:dark " +
+   "dating:dating dead:death decision:decide decreed:decree deepen:deep deeper:deep deepest:deep " +
+   "defective:defect department:department depth:deep desperate:despair destruction:destroy " +
+   "destructive:destroy detective:detect diagnosis:diagnose died:death dies:death dieth:death " +
+   "difference:different disability:disable disastrous:disaster discipleship:disciple distilled:distill " +
+   "distilling:distill distinctive:distinct divinity:divine division:divide doeth:do done:do doth:do " +
+   "drank:drink drawn:draw drew:draw drove:drive drunk:drink dwelled:dwell dwelling:dwell dying:death " +
+   "earthen:earth eastern:east eaten:eat echoes:echo effective:effect endurance:endure enrolled:enroll " +
+   "enrolling:enroll enthralled:enthrall enthralling:enthrall envious:envy environment:environment " +
+   "erosion:erode especially:especially eternal:eternity evangelism:evangelize examination:exam " +
+   "exceed:exceed exclusion:exclude expectation:expect explosion:explode fabulous:fable failure:fail " +
+   "fallen:fall falsehood:false family:family famous:fame farmer:farm faster:fast fastest:fast " +
+   "fatherhood:father fed:feed feet:foot fell:fall felt:feel filled:fill filling:fill fired:dismiss " +
+   "firing:dismiss fizzed:fizz fizzing:fizz fled:flee flew:fly follower:follow foolish:fool " +
+   "foreigner:foreign forgave:forgive forgivable:forgive forgiven:forgive forgiver:forgive forgot:forget " +
+   "forgotten:forget fought:fight found:find foundation:foundation freed:free freedom:free " +
+   "friendship:friend frolicked:frolic frolicking:frolic frozen:freeze fulfilled:fulfill " +
+   "fulfilling:fulfill fully:full function:function gave:give geese:goose generation:generation " +
+   "generosity:generous gently:gentle girlhood:girl given:give giver:give giveth:give glorious:glory " +
+   "goes:go goeth:go golden:gold gone:go gracious:grace gratitude:grate greater:great greatest:great " +
+   "greed:greed greedy:greed grew:grow grieve:grief grievous:grief grown:grow growth:grow " +
+   "guaranteed:guarantee guidance:guide guilty:guilt habitual:habit harden:hard harder:hard hardest:hard " +
+   "hasten:haste hath:have hatred:hate healer:heal health:heal healthy:heal heard:hear " +
+   "heartbroken:heartbreak held:hold helper:help heroes:hero hid:hide hidden:hide higher:high " +
+   "highest:high hinging:hinge honesty:honest honour:honor hospitalized:hospital hot:heat " +
+   "housing:housing humanity:human humbly:humble humility:humble hungry:hunger immigration:immigrant " +
+   "impatience:impatient inclusion:include indeed:indeed infertility:infertile installed:install " +
+   "installing:install instilled:instill instilling:instill instinctive:instinct institution:institution " +
+   "instructive:instruct instrument:instrument intention:intend interceded:intercede " +
+   "interceding:intercede internship:intern interpretation:interpret introduction:introduce " +
+   "invasion:invade inventor:invent invitation:invite jazzed:jazz jazzing:jazz jealousy:jealous " +
+   "judas:judas judgment:judge keeper:keep kept:keep killed:kill killing:kill kingship:king knew:know " +
+   "knives:knife knowledge:know known:know laborer:labor laid:lay leader:lead leadership:lead " +
+   "leaves:leaf led:lead lender:lend length:long lengthen:length lesser:less lied:lie lighten:light " +
+   "lighter:light lightest:light limitation:limit listener:listen lives:life liveth:live lonely:lonely " +
+   "longer:long longest:long loosen:loose looser:loose loosest:loose lordship:lord loss:lose lost:lose " +
+   "lovable:love lover:love loveth:love lower:low lowest:low lying:lie made:make maker:make maketh:make " +
+   "manhood:man manifestation:manifest marriage:marry martyrdom:martyr marvelous:marvel meant:mean " +
+   "membership:member memory:remember men:man mentorship:mentor met:meet mice:mouse mimicked:mimic " +
+   "mimicking:mimic miraculous:miracle miscarriage:miscarry mission:mission mom:mother morality:moral " +
+   "motherhood:mother mountainous:mountain mourner:mourn movement:move mown:mow narrower:narrow " +
+   "narrowest:narrow nation:nation nationhood:nation necessity:necessary neighborhood:neighbor " +
+   "northern:north occasion:occasion older:old oldest:old omission:omit oppressor:oppress " +
+   "orphanage:orphan orphanhood:orphan outrageous:outrage owner:own ownership:own paid:pay " +
+   "panicked:panic panicking:panic parenthood:parent partnership:partner passage:pass passion:passion " +
+   "pastoral:pastor patience:patient people:person perhaps:perhaps permission:permit " +
+   "persecutor:persecute personhood:person persuasion:persuade picnicked:picnic picnicking:picnic " +
+   "pilgrimage:pilgrim poorer:poor poorest:poor position:position possibility:possible possibly:possible " +
+   "potatoes:potato poverty:poor prayer:pray preacher:preach pregnancy:pregnant preparation:prepare " +
+   "presentation:presentation pride:proud priest:priest priesthood:priest prisoner:prison " +
+   "probably:probable proceed:proceed production:produce productive:produce prophetic:prophet " +
+   "prosperity:prosper protective:protect proven:prove provider:provide provision:provide pulled:pull " +
+   "pulling:pull purity:pure quicker:quick quickest:quick rainier:rain rainiest:rain ran:run " +
+   "readable:read reality:real recalled:recall recalling:recall receded:recede receding:recede " +
+   "reconciliation:reconcile recovery:recover reduction:reduce reflective:reflect religious:religion " +
+   "renewal:renew repentance:repent repentant:repent representation:represent rescuer:rescue " +
+   "resolution:resolve responder:respond responsibility:responsible restoration:restore " +
+   "restrictive:restrict revolution:revolution richer:rich richest:rich ridden:ride risen:rise rode:ride " +
+   "rolled:roll rolling:roll rose:rise sadder:sad saddest:sad sadly:sad safety:safe said:say saith:say " +
+   "salvation:save sang:sing sat:sit satisfaction:satisfy saviour:savior saw:see scholarship:scholar " +
+   "seaside:sea seceded:secede seceding:secede security:secure seduction:seduce seeker:seek seen:see " +
+   "selective:select selfish:self sent:send serenity:serene shaken:shake shaker:shake sharpen:sharp " +
+   "sharper:sharp sharpest:sharp shook:shake shorn:shear shorten:short shorter:short shortest:short " +
+   "shown:show silas:silas simply:simple singer:sing sisterhood:sister sleeper:sleep slept:sleep " +
+   "slower:slow slowest:slow smaller:small smallest:small smelled:smell smelling:smell smitten:smite " +
+   "sobriety:sober soften:soft softer:soft softest:soft sold:sell solution:solve sometimes:sometimes " +
+   "sought:seek southern:south sown:sow speaker:speak speech:speak speed:speed speedy:speed " +
+   "spelled:spell spelling:spell spent:spend spiritual:spirit spoke:speak spoken:speak " +
+   "sponsorship:sponsor stability:stable stampeded:stampede starvation:starve statehood:state " +
+   "statement:statement station:station steed:steed stewardship:steward stole:steal stolen:steal " +
+   "stood:stand storage:store stormier:storm stormiest:storm strength:strong strengthen:strong " +
+   "stricken:strike strolled:stroll strolling:stroll stronger:strong strongest:strong submission:submit " +
+   "succeed:succeed sufferer:suffer sung:sing superseded:supersede superseding:supersede supplied:supply " +
+   "surgeon:surgery surgical:surgery swelled:swell swelling:swell swore:swear sworn:swear taker:take " +
+   "taketh:take taller:tall tallest:tall taught:teach teacher:teach teenage:teen teenager:teen " +
+   "teeth:tooth temptation:tempt terribly:terrible testament:testament thanksgiving:thanksgiving " +
+   "thicker:thick thickest:thick thieves:thief thinner:thin thinnest:thin thomas:thomas thought:think " +
+   "threw:throw thrown:throw tied:tie tighten:tight tighter:tight tightest:tight timidity:timid " +
+   "told:tell tolled:toll tolling:toll tomatoes:tomato took:take tore:tear tormentor:torment torn:tear " +
+   "toxicity:toxic tradition:tradition trafficked:traffic trafficking:traffic transmission:transmit " +
+   "truly:true tying:tie unbelief:unbelieve unbeliever:unbelieve uncertainty:uncertain " +
+   "understandable:understand understood:understand unforgiven:unforgive ungodliness:ungodly " +
+   "untied:untie unties:untie usage:use used:use using:use victorious:victory vied:vie violence:violent " +
+   "vision:vision visitation:visit visitor:visit vying:vie wanderer:wander warmth:warm weaken:weak " +
+   "weaker:weak weakest:weak wealthier:wealth wealthiest:wealth weeper:weep went:go wept:weep " +
+   "western:west widen:wide wider:wide widest:wide widowhood:widow width:wide wisdom:wise " +
+   "witness:witness wives:wife woke:wake wolves:wolf womanhood:woman women:woman wooden:wood woolen:wool " +
+   "wore:wear worker:work worn:wear worse:bad worshiper:worship worshipper:worship worst:bad woven:weave " +
+   "written:write wrote:write younger:young youngest:young youth:young").split(" ").forEach(function (pair) {
+    var i = pair.indexOf(":");
+    STEM_EXCEPTIONS[pair.slice(0, i)] = pair.slice(i + 1);
+  });
+  function eRestore(base, undoubled) {
+    if (undoubled) return base;
+    if (base.endsWith("v")) return base + "e";
+    if (base.endsWith("s") && !base.endsWith("ss")) return base + "e";
+    if (base.endsWith("z") && !base.endsWith("zz")) return base + "e";
+    if (base.endsWith("c")) return base + "e";
+    if (base.length >= 4 && /[^aeiou]l$/.test(base)) return base + "e";
+    if (base.endsWith("u")) return base + "e";
+    if (base.length === 2 && "aeiou".indexOf(base[0]) >= 0) return base + "e";
+    var n = base.length;
+    if (n >= 3 && "aeiouwxy".indexOf(base[n - 1]) < 0 &&
+        "aeiou".indexOf(base[n - 2]) >= 0 &&
+        "aeiou".indexOf(base[n - 3]) < 0 &&
+        (base.match(/[aeiou]+/g) || []).length === 1) return base + "e";
+    return base;
+  }
+  function stemWord(word) {
+    if (STEM_EXCEPTIONS[word]) return STEM_EXCEPTIONS[word];
+    if (word.length <= 3) return word;
+    var base, undoubled;
+    if (word.endsWith("ness") && word.length > 6) {
+      base = word.slice(0, -4);
+      if (base.endsWith("i")) base = base.slice(0, -1) + "y";
+      return stemWord(base);
+    }
+    if (word.endsWith("ful") && word.length > 5) {
+      base = word.slice(0, -3);
+      if (base.endsWith("i")) base = base.slice(0, -1) + "y";
+      return stemWord(base);
+    }
+    if (word.endsWith("ly") && word.length > 5) {
+      base = word.slice(0, -2);
+      if (base.endsWith("i")) base = base.slice(0, -1) + "y";
+      if (base.length >= 3) return stemWord(base);
+    }
+    if (word.endsWith("ment") && word.length >= 9)
+      return stemWord(word.slice(0, -4));
+    if (word.endsWith("ssion")) return stemWord(word.slice(0, -3));
+    if (word.endsWith("tion")) {
+      base = word.slice(0, -3);
+      if (base.endsWith("at") || base.endsWith("ut")) base += "e";
+      return stemWord(base);
+    }
+    if (word.endsWith("sion")) return stemWord(word.slice(0, -3));
+    if (word.endsWith("ing") && word.length > 5) {
+      base = word.slice(0, -3); undoubled = false;
+      if (base.length >= 2 && base[base.length - 1] === base[base.length - 2] &&
+          "bdglmnprtzv".indexOf(base[base.length - 1]) >= 0) {
+        base = base.slice(0, -1); undoubled = true;
+      }
+      return stemWord(eRestore(base, undoubled));
+    }
+    if (word.endsWith("ied") && word.length > 4)
+      return stemWord(word.slice(0, -3) + "y");
+    if (word.endsWith("ed") && word.length > 4) {
+      base = word.slice(0, -2); undoubled = false;
+      if (base.length >= 2 && base[base.length - 1] === base[base.length - 2] &&
+          "bdglmnprtzv".indexOf(base[base.length - 1]) >= 0) {
+        base = base.slice(0, -1); undoubled = true;
+      }
+      return stemWord(eRestore(base, undoubled));
+    }
+    if (word.endsWith("iest") && word.length > 5)
+      return stemWord(word.slice(0, -4) + "y");
+    if (word.endsWith("ier") && word.length > 4)
+      return stemWord(word.slice(0, -3) + "y");
+    if (word.endsWith("ies") && word.length > 4)
+      return stemWord(word.slice(0, -3) + "y");
+    if (/(ss|ch|sh|x|z)es$/.test(word)) return stemWord(word.slice(0, -2));
+    if (word.endsWith("s") && !word.endsWith("ss") &&
+        !word.endsWith("us") && !word.endsWith("is"))
+      return stemWord(word.slice(0, -1));
+    return word;
+  }
+  function editDistance(a, b, limit) {
+    if (Math.abs(a.length - b.length) > limit) return limit + 1;
+    var prev2 = null, prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev.push(j);
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i], rowMin = i;
+      for (j = 1; j <= b.length; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+          cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+        if (cur[j] < rowMin) rowMin = cur[j];
+      }
+      if (rowMin > limit) return limit + 1;
+      prev2 = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+  /* Map typed words to {stem: weight}, forgiving typos: a known word
+     counts full weight; an unknown word of 4+ letters is matched
+     against known forms/stems with the same first letter (one typo
+     up to 6 letters, two for longer: anxous, hartbroken, lonley,
+     forgivness) at slightly lower weight. Hand-taught stems win
+     ties; a two-typo ordinary match needs 9+ letters, so nonsense
+     (xyzzy) and unrelated words (computer) stay unmatched. */
+  function resolveQueryWords(querySurface, surfaceBuckets, stemBuckets,
+                             stemVocab, curatedStems) {
+    var direct = {};
+    querySurface.forEach(function (word) {
+      var stem = stemWord(word);
+      if (surfaceBuckets[word[0]] &&
+          surfaceBuckets[word[0]].indexOf(word) >= 0) {
+        direct[stem] = Math.max(direct[stem] || 0, 1);
+        return;
+      }
+      var candidates = {};
+      if (word.length >= 4) {
+        var limit = word.length <= 6 ? 1 : 2;
+        (surfaceBuckets[word[0]] || []).forEach(function (known) {
+          if (Math.abs(known.length - word.length) > limit) return;
+          var dist = editDistance(word, known, limit);
+          if (dist <= limit) {
+            var cand = stemWord(known);
+            if (!(cand in candidates) || dist < candidates[cand])
+              candidates[cand] = dist;
+          }
+        });
+        if (!stemVocab[stem]) {
+          (stemBuckets[stem[0]] || []).forEach(function (known) {
+            if (Math.abs(known.length - stem.length) > limit) return;
+            var dist = editDistance(stem, known, limit);
+            if (dist <= limit &&
+                (!(known in candidates) || dist < candidates[known]))
+              candidates[known] = dist;
+          });
+        }
+      }
+      var keys = Object.keys(candidates);
+      if (keys.length) {
+        var bestDist = Math.min.apply(null,
+          keys.map(function (k) { return candidates[k]; }));
+        var best = keys.filter(function (k) {
+          return candidates[k] === bestDist; });
+        var curated = best.filter(function (k) { return curatedStems[k]; });
+        if (curated.length) best = curated;
+        if (bestDist === 2 && !curated.length && word.length < 9) best = [];
+        if (stemVocab[stem]) {
+          /* Typed form already stems to a known word
+             (loneliness->lonely); only a hand-taught correction
+             may override it (hopful->hopeful). */
+          best = best.filter(function (c) {
+            return curatedStems[c] || c === stem; });
+        }
+        if (best.length) {
+          var weight = (bestDist === 1 ? 0.9 : 0.7) / Math.sqrt(best.length);
+          best.forEach(function (cand) {
+            direct[cand] = Math.max(direct[cand] || 0, weight);
+          });
+          return;
+        }
+      }
+      if (stemVocab[stem]) direct[stem] = Math.max(direct[stem] || 0, 1);
+    });
+    return direct;
+  }
+
+  function surfaceWords(text) {
     return (String(text).toLowerCase().match(/[a-z]+/g) || [])
       .filter(function (w) { return !STOP[w]; });
+  }
+  function words(text) {
+    return surfaceWords(text).map(stemWord);
   }
   function countOccurrences(haystack, needle) {
     return haystack.split(needle).length - 1;
@@ -137,48 +430,88 @@ var WholeBibleFinder = (function () {
       }
     });
     var postAll = new Map(), postNatural = new Map(), df = new Map();
+    var postExact = new Map();
+    var surfaceBuckets = {}, stemBuckets = {}, stemVocab = {},
+        curatedStems = {};
+    function addBucket(buckets, w) {
+      var bucket = buckets[w[0]] || (buckets[w[0]] = []);
+      if (bucket.indexOf(w) < 0) bucket.push(w);
+    }
     function addPost(map, w, i, c) {
       var list = map.get(w);
       if (!list) { list = []; map.set(w, list); }
       list.push([i, c]);
     }
     docs.forEach(function (doc, i) {
-      var natural = words(doc.text);
+      var naturalSurface = surfaceWords(doc.text);
+      var natural = naturalSurface.map(stemWord);
+      var kwSurface = surfaceWords(doc.kw);
+      naturalSurface.forEach(function (w) { addBucket(surfaceBuckets, w); });
+      kwSurface.forEach(function (w) { addBucket(surfaceBuckets, w); });
       doc.nwords = Math.max(natural.length, 1);
       if (doc.curated) { doc.penalty = 1; doc.reasons = []; }
       else {
-        var p = listPenalty(doc.text, natural);
+        var p = listPenalty(doc.text, naturalSurface);
         doc.penalty = p[0]; doc.reasons = p[1];
       }
-      var boosted = natural.slice(), kw = words(doc.kw);
-      for (var b = 0; b < CURATED_BOOST; b++)
-        boosted = boosted.concat(kw);
-      var counts = new Map();
-      boosted.forEach(function (w) {
-        counts.set(w, (counts.get(w) || 0) + 1); });
+      /* Curated keywords: one entry per stem (debt/debts,
+         grief/grieving must not double-count), full boost. Verse
+         text: exact form full weight, other forms FORM_WEIGHT, so
+         "lamp" still finds Psalm 119:105 before lamp stands. */
+      var kwStems = [];
+      kwSurface.forEach(function (w) {
+        var stem = stemWord(w);
+        if (kwStems.indexOf(stem) < 0) kwStems.push(stem);
+      });
+      var ncounts = new Map();
+      naturalSurface.forEach(function (surface, j) {
+        var stem = natural[j];
+        ncounts.set(stem, (ncounts.get(stem) || 0) +
+          (surface === stem ? 1 : FORM_WEIGHT));
+      });
+      var counts = new Map(ncounts);
+      kwStems.forEach(function (stem) {
+        counts.set(stem, (counts.get(stem) || 0) + CURATED_BOOST);
+      });
       counts.forEach(function (c, w) {
         addPost(postAll, w, i, c);
         df.set(w, (df.get(w) || 0) + 1);
       });
-      var ncounts = new Map();
-      natural.forEach(function (w) {
-        ncounts.set(w, (ncounts.get(w) || 0) + 1); });
       ncounts.forEach(function (c, w) { addPost(postNatural, w, i, c); });
+      var ecounts = new Map();
+      naturalSurface.forEach(function (w) {
+        ecounts.set(w, (ecounts.get(w) || 0) + 1); });
+      ecounts.forEach(function (c, w) { addPost(postExact, w, i, c); });
     });
     var idf = new Map(), n = docs.length;
     df.forEach(function (d, w) {
       idf.set(w, Math.log((n + 1) / (d + 1)) + 1); });
+    df.forEach(function (d, w) {
+      stemVocab[w] = 1; addBucket(stemBuckets, w);
+    });
+    var curatedKw = CURATED.map(function (e) {
+      return words(e.kw).filter(function (w, j, arr) {
+        return arr.indexOf(w) === j; });
+    });
+    curatedKw.forEach(function (kw) {
+      kw.forEach(function (w) { curatedStems[w] = 1; });
+    });
     return {docs: docs, postAll: postAll, postNatural: postNatural,
-            idf: idf,
-            curatedKw: CURATED.map(function (e) { return words(e.kw); })};
+            postExact: postExact,
+            idf: idf, curatedKw: curatedKw,
+            surfaceBuckets: surfaceBuckets, stemBuckets: stemBuckets,
+            stemVocab: stemVocab, curatedStems: curatedStems};
   }
 
   function search(index, query, top) {
     top = top || 5;
-    var queryWords = words(query);
-    if (!queryWords.length) return [];
-    var direct = {}, expansion = {}, qset = {};
-    queryWords.forEach(function (w) { direct[w] = 1; qset[w] = 1; });
+    var querySurface = surfaceWords(query);
+    if (!querySurface.length) return [];
+    var direct = resolveQueryWords(querySurface, index.surfaceBuckets,
+      index.stemBuckets, index.stemVocab, index.curatedStems);
+    if (!Object.keys(direct).length) return [];
+    var expansion = {}, qset = {};
+    Object.keys(direct).forEach(function (w) { qset[w] = 1; });
     index.curatedKw.forEach(function (kw) {
       if (kw.some(function (w) { return qset[w]; }))
         kw.forEach(function (w) {
@@ -196,6 +529,20 @@ var WholeBibleFinder = (function () {
     }
     accumulate(index.postAll, direct);
     accumulate(index.postNatural, expansion);
+    var seenSurface = {};
+    querySurface.forEach(function (word) {
+      if (seenSurface[word]) return;
+      seenSurface[word] = 1;
+      if (index.surfaceBuckets[word[0]] &&
+          index.surfaceBuckets[word[0]].indexOf(word) >= 0 &&
+          !index.curatedStems[stemWord(word)]) {
+        var idf = index.idf.get(stemWord(word)) || 0;
+        (index.postExact.get(word) || []).forEach(function (pair) {
+          scores.set(pair[0], (scores.get(pair[0]) || 0) +
+                     Math.sqrt(pair[1]) * idf * EXACT_BONUS);
+        });
+      }
+    });
     var ranked = [];
     scores.forEach(function (score, i) {
       var doc = index.docs[i];
@@ -211,7 +558,8 @@ var WholeBibleFinder = (function () {
               reasons: doc.reasons};
     });
   }
-  return {buildIndex: buildIndex, search: search, CURATED: CURATED};
+  return {buildIndex: buildIndex, search: search, CURATED: CURATED,
+          stemWord: stemWord, resolveQueryWords: resolveQueryWords};
 })();
 if (typeof module !== "undefined" && module.exports)
   module.exports = WholeBibleFinder;
