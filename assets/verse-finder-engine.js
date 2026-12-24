@@ -7,6 +7,17 @@
    forgive/forgiveness, heal/healing, pray/prayer, lonely/
    loneliness, fear/fearful) and typo tolerance for longer
    words (anxous, hartbroken, lonley, forgivness).
+   Hybrid meaning search (live Dec 24, 2026): TF-IDF weight 0.65 +
+   embedding cosine 0.25 (scaled down for very short queries so one
+   literal word like "lamp" is a lookup semantics may nudge but never
+   overturn) + 16 hand-taught meaning bridges for modern phrases the
+   Bible words differently (empty inside, nobody understands, falling
+   apart) + a small hand-taught bonus. Embeddings are 100 numbers per
+   word for 4,817 words, trained locally on the WEB text plus the 113
+   hand-taught keyword lists; only word vectors ship
+   (assets/verse-finder-embeddings.js, ~0.52 MB gzipped) and verse
+   vectors are rebuilt on the visitor's device. If that file fails to
+   load, search falls back gracefully to TF-IDF alone.
    The Bible text (assets/bible-web.txt, ~4.4 MB, ~1.3 MB gzipped by
    GitHub Pages) is fetched ONLY when ensure() is called — when the
    side panel is opened or the Verse Finder page is used — so other
@@ -558,26 +569,208 @@ var WholeBibleFinder = (function () {
               reasons: doc.reasons};
     });
   }
+
+  /* --- hybrid embeddings (meaning map) --- */
+  var DIM = 100, TF_W = 0.65, SEM_W = 0.25, CUR_BONUS = 0.03;
+  var BRIDGES = [0.90, 0.75, 0.60];
+  function b64bytes(str) {
+    var bin;
+    if (typeof atob === "function") bin = atob(str);
+    else bin = Buffer.from(str, "base64").toString("binary");
+    var a = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    return a;
+  }
+  function f16(u) {  /* IEEE 754 half -> JS number */
+    var sign = (u >> 15) & 1, exp = (u >> 10) & 31, frac = u & 1023;
+    if (exp === 0) return (sign ? -1 : 1) * Math.pow(2, -14) * (frac / 1024);
+    if (exp === 31) return frac ? NaN : (sign ? -Infinity : Infinity);
+    return (sign ? -1 : 1) * Math.pow(2, exp - 15) * (1 + frac / 1024);
+  }
+  function b64f16(str) {
+    var b = b64bytes(str), out = new Float32Array(b.length / 2);
+    for (var i = 0; i < out.length; i++)
+      out[i] = f16(b[i * 2] | (b[i * 2 + 1] << 8));
+    return out;
+  }
+  /* Rebuild verse coordinates from word coordinates (idf-weighted
+     average, hand-taught keywords x3 -- same formula as training).
+     onChunk(done,total) optional; synchronous when omitted (tests). */
+  function buildEmbeddings(index, data, onChunk, doneCb) {
+    var vocab = data.vocab.split(" ");
+    var vocabIdx = {};
+    vocab.forEach(function (w, i) { vocabIdx[w] = i; });
+    var idf = b64f16(data.idf), wordS = b64f16(data.wordS);
+    var q = b64bytes(data.wordQ);
+    var wordQ = new Int8Array(q.length);
+    for (var i = 0; i < q.length; i++) wordQ[i] = q[i] << 24 >> 24;
+    var wordVec = new Float32Array(vocab.length * DIM);
+    for (var wi = 0; wi < vocab.length; wi++) {
+      var wn = 0;
+      for (var k = 0; k < DIM; k++) {
+        var wv = wordQ[wi * DIM + k] * wordS[wi] / 127;
+        wordVec[wi * DIM + k] = wv; wn += wv * wv;
+      }
+      wn = Math.sqrt(wn) || 1;
+      for (k = 0; k < DIM; k++) wordVec[wi * DIM + k] /= wn;
+    }
+    var concepts = (data.concepts || []).map(function (c) {
+      return [new RegExp(c[0]), c[1]];
+    });
+    var refToI = {};
+    index.docs.forEach(function (d, di) { refToI[displayRef(d.ref)] = di; });
+    var emb = {vocabIdx: vocabIdx, idf: idf, wordQ: wordQ, wordS: wordS,
+               verseVec: new Float32Array(index.docs.length * DIM),
+               concepts: concepts, refToI: refToI};
+    function buildDoc(di) {
+      var doc = index.docs[di];
+      var toks = surfaceWords(doc.text).map(stemWord);
+      if (doc.kw) {
+        var kw = surfaceWords(doc.kw).map(stemWord);
+        toks = toks.concat(kw, kw, kw);
+      }
+      var counts = {};
+      toks.forEach(function (w) { counts[w] = (counts[w] || 0) + 1; });
+      var tot = 0, base = di * DIM;
+      Object.keys(counts).forEach(function (w) {
+        if (!(w in vocabIdx)) return;
+        var vi = vocabIdx[w];
+        var wt = (index.idf.get(w) || 2.0) * Math.sqrt(counts[w]);
+        tot += wt;
+        for (var k2 = 0; k2 < DIM; k2++)
+          emb.verseVec[base + k2] += wordVec[vi * DIM + k2] * wt;
+      });
+      var norm = 0;
+      for (var k3 = 0; k3 < DIM; k3++) {
+        emb.verseVec[base + k3] /= (tot || 1);
+        norm += emb.verseVec[base + k3] * emb.verseVec[base + k3];
+      }
+      norm = Math.sqrt(norm) || 1;
+      for (var k4 = 0; k4 < DIM; k4++) emb.verseVec[base + k4] /= norm;
+    }
+    if (!onChunk) {
+      for (var di2 = 0; di2 < index.docs.length; di2++) buildDoc(di2);
+      return emb;
+    }
+    var next = 0;
+    (function step() {
+      var end = Math.min(next + 3000, index.docs.length);
+      for (; next < end; next++) buildDoc(next);
+      onChunk(next, index.docs.length);
+      if (next < index.docs.length) setTimeout(step, 0);
+      else doneCb(emb);
+    })();
+    return null;
+  }
+  function conceptHits(emb, query) {
+    var hits = {}, q = query.toLowerCase();
+    emb.concepts.forEach(function (c) {
+      if (c[0].test(q)) c[1].forEach(function (ref, r) {
+        hits[ref] = Math.max(hits[ref] || 0, BRIDGES[Math.min(r, 2)]);
+      });
+    });
+    return hits;
+  }
+  function hybridSearch(index, emb, query, top) {
+    top = top || 5;
+    if (!emb) return search(index, query, top);  /* TF-IDF fallback */
+    var tf = search(index, query, 60);
+    var tfByRef = {}, maxTf = 0;
+    tf.forEach(function (r) {
+      tfByRef[r.ref] = r.score;
+      if (r.score > maxTf) maxTf = r.score;
+    });
+    var direct = resolveQueryWords(surfaceWords(query),
+      index.surfaceBuckets, index.stemBuckets, index.stemVocab,
+      index.curatedStems);
+    var qvec = new Float64Array(DIM), used = 0;
+    Object.keys(direct).forEach(function (w) {
+      if (!(w in emb.vocabIdx)) return;
+      var i = emb.vocabIdx[w], wt = direct[w] * emb.idf[i];
+      for (var k = 0; k < DIM; k++)
+        qvec[k] += emb.wordQ[i * DIM + k] * emb.wordS[i] / 127 * wt;
+      used++;
+    });
+    var norm = 0;
+    for (var k = 0; k < DIM; k++) norm += qvec[k] * qvec[k];
+    norm = Math.sqrt(norm);
+    var concepts = conceptHits(emb, query);
+    if (!tf.length && !norm && !Object.keys(concepts).length) return [];
+    if (norm) for (k = 0; k < DIM; k++) qvec[k] /= norm;
+    var docs = index.docs, sims = new Float64Array(docs.length);
+    for (var i = 0; i < docs.length; i++) {
+      var ssum = 0, base = i * DIM;
+      for (k = 0; k < DIM; k++) ssum += emb.verseVec[base + k] * qvec[k];
+      sims[i] = ssum;
+    }
+    var cand = {};
+    tf.forEach(function (r) { cand[emb.refToI[r.ref]] = 1; });
+    var order = docs.map(function (_, i2) { return i2; })
+      .sort(function (a, b) {
+        return sims[b] * Math.sqrt(docs[b].penalty) -
+               sims[a] * Math.sqrt(docs[a].penalty);
+      });
+    order.slice(0, 60).forEach(function (i3) { cand[i3] = 1; });
+    Object.keys(concepts).forEach(function (ref) {
+      if (ref in emb.refToI) cand[emb.refToI[ref]] = 1;
+    });
+    /* one literal word ("lamp") is a lookup, not a feeling:
+       semantics may only nudge it, never overturn TF-IDF */
+    var semW = SEM_W * Math.min(1, surfaceWords(query).length / 4);
+    var out = Object.keys(cand).map(function (key) {
+      var di = +key, doc = docs[di], ref = displayRef(doc.ref);
+      var tfNorm = maxTf ? (tfByRef[ref] || 0) / maxTf : 0;
+      var semNorm = Math.max(0, Math.min(1, (sims[di] - 0.3) / 0.7));
+      var score = TF_W * tfNorm + semW * semNorm +
+                  (concepts[ref] || 0) + (doc.curated ? CUR_BONUS : 0);
+      /* x10 so the page's "points" display stays in a familiar range;
+         ranking is unchanged */
+      return {ref: ref, text: doc.text, score: score * 10,
+              curated: doc.curated, penalty: doc.penalty,
+              reasons: doc.reasons, bridge: concepts[ref] || 0,
+              sem: sims[di]};
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out.slice(0, top);
+  }
   return {buildIndex: buildIndex, search: search, CURATED: CURATED,
-          stemWord: stemWord, resolveQueryWords: resolveQueryWords};
+          stemWord: stemWord, resolveQueryWords: resolveQueryWords,
+          buildEmbeddings: buildEmbeddings, hybridSearch: hybridSearch};
 })();
 if (typeof module !== "undefined" && module.exports)
   module.exports = WholeBibleFinder;
 
-/* Lazy loader + public API */
+/* Lazy loader + public API. Bible text AND embeddings data load ONLY
+   when ensure() is called (panel opened / Verse Finder page used).
+   Embeddings failure is not fatal: search falls back to TF-IDF. */
 (function(){
 "use strict";
-var index=null,loading=null;
+var index=null,emb=null,loading=null,embReady=false;
 function parse(text){
   return text.split("\n").filter(Boolean).map(function(line){
     var tab=line.indexOf("\t");
     return [line.slice(0,tab),line.slice(tab+1)];
   });
 }
+function loadScript(src){
+  return new Promise(function(resolve,reject){
+    var sc=document.createElement('script');
+    sc.src=src;sc.onload=resolve;sc.onerror=reject;
+    document.head.appendChild(sc);
+  });
+}
+function loadEmbeddingsData(){
+  if(window.VerseFinderEmbeddingsData)
+    return Promise.resolve(window.VerseFinderEmbeddingsData);
+  return loadScript("assets/verse-finder-embeddings.js")
+    .catch(function(){return loadScript("/assets/verse-finder-embeddings.js");})
+    .then(function(){return window.VerseFinderEmbeddingsData||null;})
+    .catch(function(){return null;});  /* graceful TF-IDF fallback */
+}
 function ensure(){
   if(index)return Promise.resolve(index);
   if(loading)return loading;
-  loading=fetch("assets/bible-web.txt").then(function(r){
+  var bibleP=fetch("assets/bible-web.txt").then(function(r){
     if(!r.ok)throw new Error("bible load "+r.status);
     return r.text();
   }).catch(function(){
@@ -585,11 +778,19 @@ function ensure(){
       if(!r.ok)throw new Error("bible load "+r.status);
       return r.text();
     });
-  }).then(function(text){
+  });
+  var embP=loadEmbeddingsData();
+  loading=Promise.all([bibleP,embP]).then(function(parts){
     return new Promise(function(resolve){
       setTimeout(function(){ /* let the panel/page paint first */
-        index=WholeBibleFinder.buildIndex(parse(text));
-        resolve(index);
+        index=WholeBibleFinder.buildIndex(parse(parts[0]));
+        var data=parts[1];
+        if(!data){resolve(index);return;}
+        try{
+          WholeBibleFinder.buildEmbeddings(index,data,
+            function(){},
+            function(built){emb=built;embReady=true;resolve(index);});
+        }catch(e){emb=null;resolve(index);}  /* TF-IDF fallback */
       },30);
     });
   });
@@ -599,8 +800,9 @@ function ensure(){
 window.VerseFinderEngine={
   ensure:ensure,
   search:function(q,top){return ensure().then(function(idx){
-    return WholeBibleFinder.search(idx,q,top||3);});},
+    return WholeBibleFinder.hybridSearch(idx,emb,q,top||3);});},
   verseCount:31098,totalVerses:31103,curatedCount:113,
-  ready:function(){return !!index;}
+  ready:function(){return !!index;},
+  embeddingsReady:function(){return embReady;}
 };
 })();
