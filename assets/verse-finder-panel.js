@@ -2,7 +2,7 @@
    tab on the right edge, below Join the newsletter, so visitors can
    reach it from anywhere without scrolling. It searches the whole
    Bible — 31,103 verses (31,098 non-empty), World English Bible
-   (public domain) — with Adam's 83 hand-taught feeling verses
+   (public domain) — with Adam's 113 hand-taught feeling verses
    boosted first, via the shared assets/verse-finder-engine.js.
    The engine and Bible text load ONLY when the panel is first
    opened, so ordinary page loads are not slowed down. */
