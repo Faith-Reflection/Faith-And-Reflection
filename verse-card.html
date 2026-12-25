@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Daily Verse Card — Today's Bible Verse as a Picture to Share | Faith and Reflection</title>
+<meta name="description" content="Make a quiet verse card at Faith and Reflection: today's Verse of the Day drawn as a cream-and-gold picture, wide for Facebook or square for posts, ready to download or share. A new verse every morning, 366 in rotation."/>
+<meta name="author" content="Adam Rose"/><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
+<link rel="canonical" href="https://faithandreflection.com/verse-card.html"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Faith and Reflection"/><meta property="og:locale" content="en_US"/>
+<meta property="og:title" content="Daily Verse Card — Today's Bible Verse as a Picture to Share"/>
+<meta property="og:description" content="Today's Verse of the Day as a quiet cream-and-gold card — wide or square, download or share. A new verse every morning."/>
+<meta property="og:url" content="https://faithandreflection.com/verse-card.html"/>
+<meta property="og:image" content="https://faithandreflection.com/assets/hero.webp"/><meta property="og:image:alt" content="Golden sunrise over rolling green hills with a stone path leading toward the light"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Daily Verse Card — Today's Bible Verse as a Picture to Share"/>
+<meta name="twitter:description" content="Today's Verse of the Day drawn as a shareable card — wide for Facebook, square for posts."/>
+<meta name="twitter:image" content="https://faithandreflection.com/assets/hero.webp"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://faithandreflection.com/verse-card.html","url":"https://faithandreflection.com/verse-card.html","name":"Daily Verse Card — Today's Bible Verse as a Picture to Share","description":"Today's Verse of the Day from Faith and Reflection's 366-verse rotation, drawn on the visitor's own device as a branded cream-and-gold card in wide 1200x630 or square 1080x1080 size, ready to download or share. Any date's card can be made.","isPartOf":{"@type":"WebSite","name":"Faith and Reflection","url":"https://faithandreflection.com/"},"author":{"@type":"Person","name":"Adam Rose"},"inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://faithandreflection.com/"},{"@type":"ListItem","position":2,"name":"Daily Verse Card","item":"https://faithandreflection.com/verse-card.html"}]}]}</script>
+<style>
+:root{--cream:#fcfaf6;--ink:#3b2d1e;--brown:#5a4632;--gold:#b8862b;--tan:#f0e4cf;--card:#fffdf8;--line:#e3d5bd}
+@media(prefers-color-scheme:dark){:root{--cream:#17130c;--ink:#f2e8d5;--brown:#d8c3a0;--card:#211a10;--tan:#332817;--line:#4a3a24}}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+header,footer{text-align:center;padding:28px 20px}header a,footer a{color:var(--brown)}
+main{max-width:820px;margin:0 auto;padding:10px 35px 50px}@media(max-width:600px){main{padding:10px 20px 40px}}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;text-align:center;margin:.2em 0}
+.lede{text-align:center;color:var(--brown);font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin:24px 0;box-shadow:0 4px 24px rgba(90,70,50,.08)}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--gold);padding:10px 22px;background:var(--gold);color:#fff;min-height:52px;font-size:17px}
+button.secondary{background:transparent;color:var(--brown)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:18px;font-weight:700;color:var(--brown);margin:0 0 8px}
+input[type=date]{width:100%;min-height:60px;font-size:19px;padding:12px 16px;margin-bottom:14px;border:1px solid var(--line);border-radius:12px;background:var(--tan);color:var(--ink);font-family:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 140px}
+.verse{font-size:21px;font-style:italic;text-align:center;margin:.4em 0}
+.ref{text-align:center;font-weight:700;color:var(--brown);margin:0}
+.when{text-align:center;color:var(--brown);margin:0 0 6px}
+nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
+[hidden]{display:none!important}
+</style></head><body>
+<header><a href="/">Faith and Reflection</a><p>Rest in God’s love</p></header>
+<main>
+<h1>Daily Verse Card</h1>
+<p class="lede">Today’s Verse of the Day, drawn as a quiet cream-and-gold card you can download or share — wide for Facebook, square for posts. A new verse takes its place every morning, 366 in rotation. The card is made on your own device; nothing is uploaded.</p>
+<section class="card" aria-label="Today's verse card">
+<p class="when" id="when">Today’s verse</p>
+<p class="verse" id="verseText">“Here I am! I stand at the door and knock. If anyone hears my voice and opens the door, I will come in and eat with that person, and they with me.”</p>
+<p class="ref" id="verseRef">— Revelation 3:20</p>
+<div id="cardBox" hidden></div>
+<p style="margin-top:20px"><button id="make" type="button" aria-expanded="false" style="width:100%;min-height:60px;font-size:20px">Make today’s card</button></p>
+<noscript><p>Making the card picture needs JavaScript. The verse above is Christmas Day’s; you can read <a href="/#today">today’s devotion and verse</a> on the home page, or find a verse for how you feel with <a href="/verse-finder.html">Verse Finder</a>.</p><style>#make,#dateControls{display:none}</style></noscript>
+</section>
+<section class="card" id="dateControls" aria-label="Card for another day">
+<h2>A card for another day</h2>
+<p>Pick any date — a birthday, an anniversary, tomorrow — and make that day’s card instead.</p>
+<label for="date">Date</label>
+<input id="date" type="date">
+<div class="row">
+<button class="secondary" id="prev" type="button">← Day before</button>
+<button class="secondary" id="today" type="button">Back to today</button>
+<button class="secondary" id="next" type="button">Day after →</button>
+</div>
+</section>
+<section class="card">
+<h2>How it works</h2>
+<p>Faith and Reflection keeps 366 verses in rotation, one for every day of the year — January 1 is John 3:16, Christmas Day is Revelation 3:20, and a leap year’s December 31 is the last, Revelation 22:21. This page takes the verse for the day you choose and draws it with a small cross, in the site’s cream, brown, and gold, with <strong>Faith and Reflection</strong> and <strong>faithandreflection.com</strong> on every card, so wherever it travels it points back here.</p>
+<p>Want a verse for how you feel instead? <a href="/verse-finder.html">Verse Finder</a> searches the whole Bible and can make a card of any verse it finds. Learning a verse by heart? Try <a href="/verse-trainer.html">Memorize a Verse</a>.</p>
+</section>
+<nav aria-label="More pages"><a href="/">Home</a><a href="/verse-finder.html">Verse Finder</a><a href="/trivia.html">Bible Trivia</a><a href="/reading-plan.html">Reading Plan</a><a href="/verse-trainer.html">Memorize a Verse</a><a href="/prayer-journal.html">Prayer Journal</a><a href="/prayers.html">Prayers</a></nav>
+</main>
+<footer><p>“May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.” — Romans 15:13</p><p><a href="/">Faith and Reflection</a> · faithandreflection.com</p></footer>
+<script src="assets/data.js"></script>
+<script src="assets/verse-finder-image.js"></script>
+<script>
+(function(){
+"use strict";
+var verses=(window.FAITH_DATA&&window.FAITH_DATA.dailyVerses)||[];
+function $(id){return document.getElementById(id)}
+function pad(n){return (n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;
+ var d=new Date(+m[1],+m[2]-1,+m[3]);
+ return (d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:null}
+function verseFor(d){var start=new Date(d.getFullYear(),0,0);
+ var doy=Math.floor((d-start)/86400000);
+ return verses.length?verses[(doy-1)%verses.length]:null}
+var q=new URLSearchParams(location.search);
+var current=parse(q.get("date"))||new Date();
+current=new Date(current.getFullYear(),current.getMonth(),current.getDate());
+var box=$("cardBox"),make=$("make"),shownRef=null;
+function label(d){var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+ var diff=Math.round((d-t)/86400000);
+ var nice=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+ return diff===0?"Today’s verse · "+nice:diff===1?"Tomorrow’s verse · "+nice:
+  diff===-1?"Yesterday’s verse · "+nice:"Verse for "+nice}
+function show(open){
+ var v=verseFor(current);if(!v)return;
+ $("when").textContent=label(current);
+ $("verseText").textContent="“"+v.text+"”";
+ $("verseRef").textContent="— "+v.ref;
+ $("date").value=iso(current);
+ document.title="Daily Verse Card — "+v.ref+" | Faith and Reflection";
+ if(open||!box.hidden){
+   if(shownRef!==v.ref){box.hidden=true;shownRef=v.ref;
+     window.VerseFinderImage.toggle(box,make,{ref:v.ref,text:v.text});}
+ }else{make.textContent="Make this card"}
+}
+make.addEventListener("click",function(){
+ var v=verseFor(current);if(!v)return;shownRef=v.ref;
+ window.VerseFinderImage.toggle(box,make,{ref:v.ref,text:v.text});
+});
+$("date").addEventListener("change",function(){
+ var d=parse($("date").value);if(d){current=d;show(true)}});
+$("prev").addEventListener("click",function(){
+ current=new Date(current.getFullYear(),current.getMonth(),current.getDate()-1);show(true)});
+$("next").addEventListener("click",function(){
+ current=new Date(current.getFullYear(),current.getMonth(),current.getDate()+1);show(true)});
+$("today").addEventListener("click",function(){
+ var t=new Date();current=new Date(t.getFullYear(),t.getMonth(),t.getDate());show(true)});
+show(false);
+window.__verseCardCount=verses.length;
+window.__verseCardRef=verseFor(current)&&verseFor(current).ref;
+})();
+</script>
+<script src="assets/prayer-finder-panel.js" defer></script>
+</body></html>
