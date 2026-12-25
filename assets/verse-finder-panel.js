@@ -11,7 +11,7 @@
 if(document.getElementById('verseFinderTab'))return;
 var style=document.createElement('style');
 style.textContent=
-'.vf-tab{position:fixed;right:0;top:min(calc(50% + 190px),calc(100dvh - 72px));transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown,#5a4632);color:var(--onbrown,#f7ecd7);border:1px solid var(--tan-line,#e3d5bd);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
+'.vf-tab{position:fixed;right:0;top:min(calc(50% + 190px),calc(100dvh - 72px));transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown,#5a4632);color:var(--onbrown,#f7ecd7);border:1px solid var(--tan-line,#e3d5bd);border-right:0;border-radius:12px 0 0 12px;padding:16px 10px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
 '.vf-tab:hover,.vf-tab:focus-visible{background:#7a5c14;color:#fff;outline:none}'+
 '.vf-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}'+
 '.vf-backdrop.open{opacity:1;pointer-events:auto}'+
@@ -101,6 +101,11 @@ document.body.appendChild(tab);document.body.appendChild(backdrop);document.body
    long signup label can never run into Verse Finder — even on a
    phone with larger text. The pair is clamped inside the screen. */
 function placeTabs(){
+  /* Once prayer-finder-panel.js has loaded it coordinates all
+     three right-edge tabs (Quiet Word, Verse Finder, Prayer
+     Finder) with measured heights; until then — or if it fails
+     to load — the two-tab placement below still applies. */
+  if(window.__placeSideTabs){window.__placeSideTabs();return;}
   var news=document.querySelector('.newsletter-tab');
   if(!news)return;
   var vh=window.innerHeight,gap=18,margin=12;

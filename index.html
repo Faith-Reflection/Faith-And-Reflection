@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<meta name="description" content="Daily Christian devotion and Bible verse, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love."/>
+<meta name="description" content="Daily Christian devotion and Bible verse, Devotion Finder for how you feel, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love."/>
 <meta name="author" content="Adam Rose"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfaf6"/>
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Faith and Reflection"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:title" content="Faith and Reflection — Daily Christian Devotion &amp; Bible Verses"/>
-<meta property="og:description" content="Daily Christian devotion and Bible verse, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love."/>
+<meta property="og:description" content="Daily Christian devotion and Bible verse, Devotion Finder for how you feel, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love."/>
 <meta property="og:url" content="https://faithandreflection.com/"/>
 <meta property="og:image" content="https://faithandreflection.com/assets/hero.webp"/>
 <meta property="og:image:secure_url" content="https://faithandreflection.com/assets/hero.webp"/>
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="Golden sunrise over rolling green hills with a stone path leading toward the light"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Faith and Reflection — Daily Christian Devotion &amp; Bible Verses"/>
-<meta name="twitter:description" content="Daily Christian devotion and Bible verse, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love."/>
+<meta name="twitter:description" content="Daily Christian devotion and Bible verse, Devotion Finder for how you feel, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love."/>
 <meta name="twitter:image" content="https://faithandreflection.com/assets/hero.webp"/>
 <meta name="twitter:image:alt" content="Golden sunrise over rolling green hills with a stone path leading toward the light"/>
 <link rel="preload" as="image" href="assets/hero.webp" imagesrcset="assets/hero-960.webp 960w, assets/hero.webp 1920w" imagesizes="100vw" fetchpriority="high"/>
@@ -48,7 +48,7 @@
       "url": "https://faithandreflection.com/",
       "name": "Faith and Reflection",
       "alternateName": "Faith & Reflection",
-      "description": "Daily Christian devotion and Bible verse, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love.",
+      "description": "Daily Christian devotion and Bible verse, Devotion Finder for how you feel, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love.",
       "inLanguage": "en-US",
       "author": {
         "@id": "https://faithandreflection.com/#adam-rose"
@@ -107,7 +107,7 @@
       "@id": "https://faithandreflection.com/",
       "url": "https://faithandreflection.com/",
       "name": "Faith and Reflection — Daily Christian Devotion & Bible Verses",
-      "description": "Daily Christian devotion and Bible verse, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love.",
+      "description": "Daily Christian devotion and Bible verse, Devotion Finder for how you feel, teachings of Jesus, prayers, prophecies and Scripture for hope, peace and strength — a quiet place to rest in God's love.",
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://faithandreflection.com/#website"
@@ -673,13 +673,37 @@
   </aside>
 </div></section>
 
+<!-- HOME: DEVOTION FINDER (quiet card under today's devotion; Dec 24, 2026) -->
+<section class="home-block" aria-labelledby="homeDevotionFinderTitle"><div class="wrap" style="max-width:840px">
+  <div class="card soft devotion-finder df-home" id="homeDevotionFinder">
+    <div class="label">Devotion Finder</div>
+    <h2 id="homeDevotionFinderTitle">Find a devotion for how you feel</h2>
+    <p class="df-lede">Sixty quiet devotions live here. Tell it how you feel — heartbroken, anxious, grateful, tired — and it will find one for today.</p>
+    <form class="df-form" id="homeDevotionFinderForm">
+      <label for="homeDevotionFinderInput">How are you feeling?</label>
+      <div class="df-row">
+        <input id="homeDevotionFinderInput" type="text" placeholder="quiet and hopeful tonight&hellip;" autocomplete="off">
+        <button class="btn gold df-submit" type="submit">Find a devotion</button>
+      </div>
+    </form>
+    <div class="df-chips" aria-label="Example feelings">
+      <button type="button" data-df-chip="heartbroken">heartbroken</button>
+      <button type="button" data-df-chip="anxious">anxious</button>
+      <button type="button" data-df-chip="grateful">grateful</button>
+      <button type="button" data-df-chip="lonely">lonely</button>
+    </div>
+    <div class="df-out" id="homeDevotionFinderResult" aria-live="polite"></div>
+    <noscript><p class="df-none">Devotion Finder needs JavaScript to search — <a href="#today" data-nav="today">read today's devotion</a> instead; a new one takes its place each morning.</p><style>#homeDevotionFinder .df-form,#homeDevotionFinder .df-chips{display:none}</style></noscript>
+  </div>
+</div></section>
+
 <!-- HOME: FIND YOUR WAY -->
 <section class="alt home-block"><div class="wrap">
   <div class="label">Find your way</div>
   <h2>Where would you like to go?</h2>
   <p class="lede">Every page here is a different way of spending time with God. Start wherever your heart is drawn.</p>
   <div class="guide-list">
-    <a class="guide-item" href="#today" data-nav="today"><span class="guide-text"><span class="guide-title">Today</span><span class="guide-desc">The daily devotion — a passage, a reflection, and a prayer for this morning.</span></span><span class="guide-arrow" aria-hidden="true">→</span></a>
+    <a class="guide-item" href="#today" data-nav="today"><span class="guide-text"><span class="guide-title">Today</span><span class="guide-desc">The daily devotion — a passage, a reflection, and a prayer for this morning — plus Devotion Finder, to find a devotion for how you feel.</span></span><span class="guide-arrow" aria-hidden="true">→</span></a>
     <a class="guide-item" href="#prophecies" data-nav="prophecies"><span class="guide-text"><span class="guide-title">Prophecies</span><span class="guide-desc">Promises spoken centuries before Jesus, each paired with where it came true — plus end time prophecies and short videos.</span></span><span class="guide-arrow" aria-hidden="true">→</span></a>
     <a class="guide-item" href="#timeline" data-nav="timeline"><span class="guide-text"><span class="guide-title">Timeline</span><span class="guide-desc">God's one story from Genesis to Revelation, stop by stop.</span></span><span class="guide-arrow" aria-hidden="true">→</span></a>
     <a class="guide-item" href="#rapture" data-nav="rapture"><span class="guide-text"><span class="guide-title">Rapture</span><span class="guide-desc">Our blessed hope — caught up to meet the Lord before the Tribulation, and so we will be with Him forever.</span></span><span class="guide-arrow" aria-hidden="true">→</span></a>
@@ -699,6 +723,29 @@
 <!-- TODAY PAGE: DAILY DEVOTION -->
 <div class="page" id="today" data-page="today">
 <section><div class="wrap" style="max-width:880px">
+    <!-- DEVOTION FINDER (Dec 24, 2026; batched with Prayer Finder) -->
+    <section class="devotion-finder" id="devotionFinder" aria-labelledby="devotionFinderTitle">
+      <div class="label">Devotion Finder</div>
+      <h2 id="devotionFinderTitle">How are you feeling?</h2>
+      <p class="df-lede">Tell Devotion Finder how you feel, and it will find a devotion for you from the 60 devotions here — anxious, heartbroken, grateful, tired, lonely, waiting.</p>
+      <form class="df-form" id="devotionFinderForm">
+        <label for="devotionFinderInput">How are you feeling?</label>
+        <div class="df-row">
+          <input id="devotionFinderInput" type="text" placeholder="heartbroken, anxious, grateful&hellip;" autocomplete="off">
+          <button class="btn gold df-submit" type="submit">Find a devotion</button>
+        </div>
+      </form>
+      <div class="df-chips" aria-label="Example feelings">
+        <button type="button" data-df-chip="heartbroken">heartbroken</button>
+        <button type="button" data-df-chip="anxious and can't sleep">anxious, can't sleep</button>
+        <button type="button" data-df-chip="grateful">grateful</button>
+        <button type="button" data-df-chip="tired and overwhelmed">tired</button>
+        <button type="button" data-df-chip="lonely">lonely</button>
+        <button type="button" data-df-chip="waiting">waiting</button>
+      </div>
+      <div class="df-out" id="devotionFinderResult" aria-live="polite"></div>
+      <noscript><p class="df-none">Devotion Finder needs JavaScript to search, but today's devotion below is written out in full — a new one from the 60 takes its place each morning.</p><style>.df-form,.df-chips{display:none}</style></noscript>
+    </section>
     <article class="card devotion-body" aria-labelledby="devotionTitle">
       <div class="label">Daily Devotion</div>
       <h2 id="devotionTitle" style="font-size:34px">The Shepherd Who Stays Close</h2>
@@ -2157,6 +2204,8 @@
 <script src="assets/data.js"></script>
 <script src="script.js"></script>
 <script src="assets/verse-finder-panel.js" defer></script>
+<script src="assets/prayer-finder-panel.js" defer></script>
+<script src="assets/devotion-finder.js" defer></script>
 <script>
 /* Homepage "How are you feeling today?" prompt: with JavaScript, open
    the Verse Finder side panel already searching; without it, the form
