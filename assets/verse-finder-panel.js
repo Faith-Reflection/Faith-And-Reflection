@@ -2,7 +2,7 @@
    tab on the right edge, below A Quiet Word Each Morning, so visitors can
    reach it from anywhere without scrolling. It searches the whole
    Bible — 31,103 verses (31,098 non-empty), World English Bible
-   (public domain) — with Adam's 173 hand-taught feeling verses
+   (public domain) — with Adam's 203 hand-taught feeling verses
    boosted first, via the shared assets/verse-finder-engine.js.
    The engine and Bible text load ONLY when the panel is first
    opened, so ordinary page loads are not slowed down. */
@@ -11,7 +11,7 @@
 if(document.getElementById('verseFinderTab'))return;
 var style=document.createElement('style');
 style.textContent=
-'.vf-tab{position:fixed;right:0;top:min(calc(50% + 178px),calc(100dvh - 72px));transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown,#5a4632);color:var(--onbrown,#f7ecd7);border:1px solid var(--tan-line,#e3d5bd);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
+'.vf-tab{position:fixed;right:0;top:min(calc(50% + 190px),calc(100dvh - 72px));transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown,#5a4632);color:var(--onbrown,#f7ecd7);border:1px solid var(--tan-line,#e3d5bd);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
 '.vf-tab:hover,.vf-tab:focus-visible{background:#7a5c14;color:#fff;outline:none}'+
 '.vf-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}'+
 '.vf-backdrop.open{opacity:1;pointer-events:auto}'+
@@ -60,6 +60,7 @@ style.textContent=
 '.vf-fav-view:hover,.vf-fav-view:focus-visible,.vf-fav-remove:hover,.vf-fav-remove:focus-visible{outline:2px solid var(--gold2,#b8862b);outline-offset:2px}'+
 '@media (prefers-color-scheme: dark){.vf-ref,.vf-more a,.vf-fav-remove{color:#e8c87a}.vf-crisis{background:#2a2113;color:#f2e8d5;border-color:#e8c87a}.vf-crisis p{color:#f2e8d5}.vf-crisis a{color:#e8c87a}.vf-ctx-btn{color:#e8c87a}.vf-panel .vf-ctx-head,.vf-panel .vf-ctx-ch,.vf-ctx sup{color:#e8c87a}.vf-ctx-found{background:#5a4517;color:#f7ecd7}}'+
 '@media(max-width:560px){.vf-tab{padding:12px 7px;font-size:12px}.vf-panel{padding-left:20px;padding-right:20px}}'+
+'@media(max-height:520px){.vf-tab{padding:10px 6px;font-size:11px}}'+
 '@media (prefers-reduced-motion: reduce){.vf-panel,.vf-backdrop{transition:none}}';
 document.head.appendChild(style);
 
@@ -94,6 +95,29 @@ panel.innerHTML=
 '<div id="verseFinderFavorites"></div></section>'+
 '<p class="vf-more"><a href="verse-finder.html">Open the full Verse Finder →</a></p>'+'<p style="margin-top:10px;font-size:11.5px">Scripture: World English Bible (WEB), public domain.</p>';
 document.body.appendChild(tab);document.body.appendChild(backdrop);document.body.appendChild(panel);
+/* Keep the two right-edge tabs clear of each other on every screen:
+   A Quiet Word Each Morning sits a little above centre, and Verse
+   Finder is placed a measured 18px below its bottom edge, so the
+   long signup label can never run into Verse Finder — even on a
+   phone with larger text. The pair is clamped inside the screen. */
+function placeTabs(){
+  var news=document.querySelector('.newsletter-tab');
+  if(!news)return;
+  var vh=window.innerHeight,gap=18,margin=12;
+  var nh=news.getBoundingClientRect().height;
+  var th=tab.getBoundingClientRect().height;
+  var raise=window.innerWidth<=560?44:36;
+  var groupTop=vh/2-raise-nh/2;
+  var maxTop=vh-margin-(nh+gap+th);
+  if(groupTop>maxTop)groupTop=maxTop;
+  if(groupTop<margin)groupTop=margin;
+  news.style.top=(groupTop+nh/2)+'px';
+  tab.style.top=(groupTop+nh+gap+th/2)+'px';
+}
+placeTabs();
+window.addEventListener('resize',placeTabs);
+window.addEventListener('orientationchange',placeTabs);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeTabs);
 
 var closeBtn=panel.querySelector('#verseFinderClose');
 var input=panel.querySelector('#verseFinderFeeling');
