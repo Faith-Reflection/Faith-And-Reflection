@@ -44,6 +44,12 @@ button.secondary{background:transparent;color:var(--brown)}button:disabled{opaci
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .actions button{min-height:44px}
 .action-status{color:var(--brown);font-size:14px}
+.favorites{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.favorites h2{font-size:24px;margin:0 0 6px}.favorites-note,.fav-meta{color:var(--brown);font-size:14px}
+.fav-list{list-style:none;padding:0;margin:14px 0}.fav-item{display:flex;gap:8px;align-items:stretch;margin:10px 0}
+.fav-view{flex:1;text-align:left;background:var(--tan);color:var(--ink);border-color:var(--line);border-radius:12px;padding:12px 16px;min-height:44px}
+.fav-view strong{color:var(--brown)}.fav-remove{background:transparent;color:var(--brown);border-color:var(--line);min-height:44px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
 </style></head><body>
 <header><a href="/">Faith and Reflection</a><p>Rest in God’s love</p></header>
@@ -58,8 +64,12 @@ nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
 <button class="chip" type="button">quiet and hopeful tonight</button><button class="chip" type="button">heartbroken</button><button class="chip" type="button">stressed</button><button class="chip" type="button">grateful this morning</button><button class="chip" type="button">angry</button><button class="chip" type="button">worried about money</button><button class="chip" type="button">anxious and can't sleep</button><button class="chip" type="button">tired and heavy</button>
 </div>
 <div id="result" aria-live="polite"></div>
-<p><button id="save" class="secondary" type="button" disabled>Save favorite</button> <span id="saved"></span></p>
+<section class="favorites" aria-labelledby="favoritesTitle">
+<h2 id="favoritesTitle" tabindex="-1">Your favorites</h2>
+<p class="favorites-note">Favorites are private: they are saved only in this browser on this device. There is no account and nothing is sent to Faith and Reflection.</p>
+<p class="action-status" id="favoritesStatus" aria-live="polite"></p>
 <div id="favorites"></div>
+</section>
 </section>
 <section class="card">
 <h2>Verses for common feelings</h2>
@@ -74,14 +84,26 @@ nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
 <nav aria-label="Pages"><a href="/">Home</a><a href="/#today">Today’s Devotion</a><a href="/#scripture">Scripture</a><a href="/prayers.html">Prayers</a><a href="/#about">About</a></nav>
 </main>
 <footer><p>Faith &amp; Reflection<br/>By Adam Rose</p><p>“May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.” — Romans 15:13</p><p>Scripture in Verse Finder: World English Bible (WEB), public domain, text unchanged (eBible.org).</p><p>© 2026 Adam Rose. All rights reserved.</p></footer>
+<script src="assets/verse-finder-favorites.js"></script>
 <script>
 (function(){
 "use strict";
-var input=document.getElementById('feeling'),result=document.getElementById('result'),saveBtn=document.getElementById('save'),current=null,currentFeeling="";
+var input=document.getElementById('feeling'),result=document.getElementById('result'),current=null,currentFeeling="";
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function favorites(){return window.VerseFinderFavorites?window.VerseFinderFavorites.load():[]}
 function renderFavorites(){
- var favs=[];try{favs=JSON.parse(localStorage.getItem('verseFinderFavorites')||'[]')}catch(e){}
- document.getElementById('favorites').innerHTML=favs.length?'<h3>Your favorites</h3><ul>'+favs.map(function(f){return '<li>“'+esc(f.text)+'” — '+esc(f.ref)+'</li>'}).join('')+'</ul>':'';
+ var favs=favorites().slice().reverse();
+ document.getElementById('favorites').innerHTML=favs.length?'<ul class="fav-list">'+favs.map(function(f){
+  var meta=[f.feeling?'For “'+esc(f.feeling)+'”':'',f.date?'Saved '+esc(f.date):''].filter(Boolean).join(' · ');
+  return '<li class="fav-item"><button class="fav-view" type="button" data-fav-ref="'+esc(f.ref)+'" aria-label="View favorite '+esc(f.ref)+'"><strong>'+esc(f.ref)+'</strong><br>“'+esc(f.text)+'”'+(meta?'<br><span class="fav-meta">'+meta+'</span>':'')+'</button>'+
+  '<button class="fav-remove" type="button" data-remove-ref="'+esc(f.ref)+'" aria-label="Remove '+esc(f.ref)+' from favorites">Remove</button></li>';
+ }).join('')+'</ul>':'<p class="favorites-note">No favorites yet. Find a verse, then choose “Save favorite.”</p>';
+ var saveBtn=document.getElementById('saveVerse');
+ if(saveBtn&&current){
+  var saved=window.VerseFinderFavorites&&window.VerseFinderFavorites.isSaved(current.ref);
+  saveBtn.disabled=!!saved;saveBtn.textContent=saved?'Saved favorite ✓':'Save favorite';
+  saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+ }
 }
 var engineLoading=null;
 function ensureEngine(){
@@ -96,23 +118,48 @@ function ensureEngine(){
  return engineLoading;
 }
 function crisisHelp(q){return (window.VerseFinderEngine&&window.VerseFinderEngine.crisisIntent(q))?window.VerseFinderEngine.crisisHelpHTML('crisis'):''}
+var imageLoading=null;
+function ensureImage(){
+ if(window.VerseFinderImage)return Promise.resolve(window.VerseFinderImage);
+ if(imageLoading)return imageLoading;
+ imageLoading=new Promise(function(resolve,reject){
+  var sc=document.createElement('script');sc.src='assets/verse-finder-image.js';
+  sc.onload=function(){resolve(window.VerseFinderImage);};
+  sc.onerror=reject;document.head.appendChild(sc);
+ });
+ imageLoading.catch(function(){imageLoading=null;});
+ return imageLoading;
+}
 function readBtnHTML(){
- var ok=window.VerseFinderEngine&&window.VerseFinderEngine.readAloudSupported();
+ var ok=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
  return '<button id="readVerse" class="secondary" type="button" aria-pressed="false"'+(ok?'':' disabled')+'>'+(ok?'Read aloud':'Read aloud unavailable')+'</button>';
+}
+function actionsHTML(){
+ var saved=current&&window.VerseFinderFavorites&&window.VerseFinderFavorites.isSaved(current.ref);
+ return '<p class="actions"><button id="saveVerse" class="secondary" type="button" aria-pressed="'+(saved?'true':'false')+'"'+(saved?' disabled':'')+'>'+(saved?'Saved favorite ✓':'Save favorite')+'</button>'+
+ '<button id="shareVerse" class="secondary" type="button">Share verse</button>'+readBtnHTML()+
+ '<button id="makeImage" class="secondary" type="button" aria-expanded="false" aria-controls="imageBox">Make image</button>'+
+ '<button id="ctxToggle" class="secondary" type="button" aria-expanded="false" aria-controls="ctxBox">Read around this verse</button>'+
+ '<span class="action-status" id="actionStatus" aria-live="polite"></span></p><div id="imageBox" class="vf-img-box" hidden></div><div id="ctxBox" hidden></div>';
+}
+function showFavorite(fav){
+ if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
+ current={ref:fav.ref,text:fav.text};currentFeeling=fav.feeling||'';
+ result.innerHTML='<p class="pts">Saved favorite'+(fav.feeling?' for “'+esc(fav.feeling)+'”':'')+'</p>'+
+ '<p class="verse">“'+esc(fav.text)+'”</p><p class="ref">'+esc(fav.ref)+'</p>'+actionsHTML();
+ result.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function find(){
  var q=input.value.trim();if(!q)return;
  if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
  result.innerHTML=crisisHelp(q)+'<p>Searching the whole Bible…</p>';
  ensureEngine().then(function(){return window.VerseFinderEngine.search(q,3);}).then(function(top){
-  if(!top.length){current=null;saveBtn.disabled=true;result.innerHTML=crisisHelp(q)+'<p>No close match yet — try words like anxious, tired, grateful, hopeful, or quiet.</p>';return}
-  current=top[0];currentFeeling=q;saveBtn.disabled=false;document.getElementById('saved').textContent='';
+  if(!top.length){current=null;result.innerHTML=crisisHelp(q)+'<p>No close match yet — try words like anxious, tired, grateful, hopeful, or quiet.</p>';return}
+  current=top[0];currentFeeling=q;
   result.innerHTML=crisisHelp(q)+'<p class="verse">“'+esc(top[0].text)+'”</p><p class="ref">'+esc(top[0].ref)+' <span class="pts">('+top[0].score.toFixed(1)+' points)</span></p>'+
-  '<p class="actions"><button id="shareVerse" class="secondary" type="button">Share verse</button>'+readBtnHTML()+
-  '<button id="ctxToggle" class="secondary" type="button" aria-expanded="false" aria-controls="ctxBox">Read around this verse</button>'+ 
-  '<span class="action-status" id="actionStatus" aria-live="polite"></span></p><div id="ctxBox" hidden></div>'+
+  actionsHTML()+
   '<h3>Top three</h3><ol class="top">'+top.map(function(r){return '<li>'+esc(r.ref)+' <span class="pts">'+r.score.toFixed(1)+' points</span><div class="bar"><i style="width:'+Math.max(2,Math.round(r.score/top[0].score*100))+'%"></i></div></li>'}).join('')+'</ol>'+
-  '<p class="pts">Searched 31,098 verses — the whole Bible (World English Bible), with 143 hand-taught feeling verses.</p>';
+  '<p class="pts">Searched 31,098 verses — the whole Bible (World English Bible), with 173 hand-taught feeling verses.</p>';
  }).catch(function(){
   result.innerHTML=crisisHelp(q)+'<p>Sorry — the Verse Finder could not load just now. Please check your connection and try again.</p>';
  });
@@ -120,20 +167,40 @@ function find(){
 /* Read around this verse: surrounding passage, filled on first open
    from the Bible data the search already loaded (no extra download). */
 result.addEventListener('click',function(e){
+ if(e.target.id==='saveVerse'&&current){
+  var status=document.getElementById('actionStatus');
+  if(!window.VerseFinderFavorites){if(status)status.textContent='Favorites could not load in this browser.';return}
+  var outcome=window.VerseFinderFavorites.add({ref:current.ref,text:current.text,feeling:currentFeeling,date:new Date().toISOString().slice(0,10)});
+  renderFavorites();
+  var nextStatus=document.getElementById('actionStatus');
+  var message=outcome.ok?'Saved in this browser.':outcome.reason==='duplicate'?'Already saved.':outcome.reason==='full'?'Your favorites are full (100). Remove one to save another.':'This browser would not save it.';
+  if(nextStatus)nextStatus.textContent=message;
+  document.getElementById('favoritesStatus').textContent=message;
+  return;
+ }
  if(e.target.id==='shareVerse'&&current){
   var status=document.getElementById('actionStatus');
-  window.VerseFinderEngine.shareVerse(current.ref,current.text).then(function(how){
+  ensureEngine().then(function(){return window.VerseFinderEngine.shareVerse(current.ref,current.text);}).then(function(how){
    if(status)status.textContent=how==='shared'?'Shared.':how==='copied'?'Copied — ready to paste.':how==='cancelled'?'':'Copy did not work in this browser.';
-  });
+  }).catch(function(){if(status)status.textContent='Sharing could not load just now.';});
   return;
  }
  if(e.target.id==='readVerse'&&current){
   var btn=e.target;
-  if(window.VerseFinderEngine.isReading()){window.VerseFinderEngine.stopReading();return;}
-  window.VerseFinderEngine.readAloud(current.ref,current.text,function(on){
-   btn.textContent=on?'Stop':'Read aloud';
-   btn.setAttribute('aria-pressed',on?'true':'false');
+  if(window.VerseFinderEngine&&window.VerseFinderEngine.isReading()){window.VerseFinderEngine.stopReading();return;}
+  ensureEngine().then(function(){
+   window.VerseFinderEngine.readAloud(current.ref,current.text,function(on){
+    btn.textContent=on?'Stop':'Read aloud';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+   });
   });
+  return;
+ }
+ if(e.target.id==='makeImage'&&current){
+  var imgBtn=e.target,imgBox=document.getElementById('imageBox');
+  var status=document.getElementById('actionStatus');
+  ensureImage().then(function(mod){return mod.toggle(imgBox,imgBtn,current);})
+   .catch(function(){if(status)status.textContent='The image maker could not load just now.';});
   return;
  }
  if(e.target.id!=='ctxToggle'||!current)return;
@@ -144,7 +211,7 @@ result.addEventListener('click',function(e){
  btn.textContent=opening?'Hide the surrounding verses':'Read around this verse';
  if(opening&&!box.innerHTML){
   box.innerHTML='<p>Loading the passage…</p>';
-  window.VerseFinderEngine.context(current.ref).then(function(ctx){
+  ensureEngine().then(function(){return window.VerseFinderEngine.context(current.ref);}).then(function(ctx){
    box.innerHTML=ctx?window.VerseFinderEngine.contextHTML(ctx,'ctx')
     :'<p>Sorry — the surrounding verses could not be loaded.</p>';
   }).catch(function(){box.innerHTML='<p>Sorry — the surrounding verses could not be loaded.</p>';});
@@ -154,12 +221,31 @@ document.getElementById('find').addEventListener('click',find);
 input.addEventListener('keydown',function(e){if(e.key==='Enter')find()});
 input.addEventListener('focus',function(){ensureEngine();},{once:true});
 document.querySelectorAll('.chip').forEach(function(ch){ch.addEventListener('click',function(){input.value=ch.textContent;find()})});
-saveBtn.addEventListener('click',function(){if(!current)return;var favs=[];try{favs=JSON.parse(localStorage.getItem('verseFinderFavorites')||'[]')}catch(e){}
- if(favs.some(function(f){return f.ref===current.ref})){document.getElementById('saved').textContent='Already saved.';return}
- favs.push({ref:current.ref,text:current.text,feeling:currentFeeling,date:new Date().toISOString().slice(0,10)});
- try{localStorage.setItem('verseFinderFavorites',JSON.stringify(favs))}catch(e){}
- document.getElementById('saved').textContent='Saved.';renderFavorites()});
+document.getElementById('favorites').addEventListener('click',function(e){
+ var view=e.target.closest('[data-fav-ref]'),remove=e.target.closest('[data-remove-ref]');
+ if(view){
+  var fav=favorites().filter(function(f){return f.ref===view.getAttribute('data-fav-ref')})[0];
+  if(fav)showFavorite(fav);
+  return;
+ }
+ if(remove&&window.VerseFinderFavorites){
+  var ref=remove.getAttribute('data-remove-ref');
+  var outcome=window.VerseFinderFavorites.remove(ref);
+  renderFavorites();
+  document.getElementById('favoritesStatus').textContent=outcome.ok?'Removed '+ref+' from favorites.':'That favorite could not be removed in this browser.';
+  var next=document.querySelector('#favorites [data-remove-ref]')||document.getElementById('favoritesTitle');
+  if(next)next.focus();
+ }
+});
+window.addEventListener('storage',function(e){
+ if(e.key==='verseFinderFavorites')renderFavorites();
+});
 renderFavorites();
+/* Arriving from the homepage prompt (verse-finder.html?q=...): fill and search. */
+try{
+ var initialQ=new URLSearchParams(window.location.search).get('q');
+ if(initialQ&&initialQ.trim()){input.value=initialQ.trim();find();}
+}catch(e){}
 /* This page IS the finder, so warm the index when the browser is idle;
    other pages load nothing until the side panel is opened. */
 if('requestIdleCallback' in window){requestIdleCallback(function(){ensureEngine();},{timeout:3000});}

@@ -581,6 +581,29 @@
   </div>
 </div></section>
 
+<!-- HOME: HOW ARE YOU FEELING TODAY? (Verse Finder prompt; Christmas at Midnight stays front and center above) -->
+<section class="home-block" aria-labelledby="homeFeelingTitle"><div class="wrap" style="max-width:840px">
+  <div class="card soft home-feeling">
+    <div class="label">Verse Finder</div>
+    <h2 id="homeFeelingTitle">How are you feeling today?</h2>
+    <p>Tell it in your own words — anxious, heartbroken, grateful, quiet and hopeful — and find a verse for today, searching the whole Bible.</p>
+    <form class="home-feeling-form" id="homeFeelingForm" action="verse-finder.html" method="get">
+      <label for="homeFeelingInput">How are you feeling today?</label>
+      <div class="home-feeling-row">
+        <input id="homeFeelingInput" name="q" type="text" placeholder="quiet and hopeful tonight…" autocomplete="off">
+        <button class="btn gold" type="submit">Find a verse</button>
+      </div>
+    </form>
+    <div class="home-feeling-chips" aria-label="Example feelings">
+      <a href="verse-finder.html?q=heartbroken" data-feeling="heartbroken">heartbroken</a>
+      <a href="verse-finder.html?q=quiet+and+hopeful" data-feeling="quiet and hopeful">quiet and hopeful</a>
+      <a href="verse-finder.html?q=stressed" data-feeling="stressed">stressed</a>
+      <a href="verse-finder.html?q=grateful" data-feeling="grateful">grateful</a>
+    </div>
+    <noscript><p class="home-feeling-note">Choose an example above, or <a href="verse-finder.html">open the Verse Finder</a> to browse verses for common feelings.</p></noscript>
+  </div>
+</div></section>
+
 <!-- HOME: VERSE OF THE DAY -->
 <section><div class="wrap" style="max-width:840px">
     <div>
@@ -2134,6 +2157,27 @@
 <script src="assets/data.js"></script>
 <script src="script.js"></script>
 <script src="assets/verse-finder-panel.js" defer></script>
+<script>
+/* Homepage "How are you feeling today?" prompt: with JavaScript, open
+   the Verse Finder side panel already searching; without it, the form
+   and example links go to verse-finder.html?q=... as plain links. */
+document.addEventListener('DOMContentLoaded',function(){
+  var form=document.getElementById('homeFeelingForm');
+  if(!form||!window.VerseFinderPanel)return;
+  form.addEventListener('submit',function(e){
+    var q=document.getElementById('homeFeelingInput').value.trim();
+    if(!q)return; /* empty: let the plain form go to the full page */
+    e.preventDefault();
+    window.VerseFinderPanel.openWithQuery(q,document.getElementById('homeFeelingInput'));
+  });
+  document.querySelectorAll('.home-feeling-chips a[data-feeling]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      window.VerseFinderPanel.openWithQuery(a.getAttribute('data-feeling'),a);
+    });
+  });
+});
+</script>
 <!-- Data file: Verse of the Day list + daily devotions (assets/data.js).
      When present, the page reads those lists from it (see the check just
      before renderDevotion below). When absent — e.g. this single file on
