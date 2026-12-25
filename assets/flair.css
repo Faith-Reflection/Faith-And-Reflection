@@ -1,0 +1,266 @@
+/* SITE FLAIR, LEVEL 3 (Dec 25, 2026, batched — not live until Adam
+   says push). The homepage "first light" language carried across the
+   rest of the site: a path-of-light scroll thread, a breathing dawn
+   wash behind the page, a ghost watermark naming each page, sections
+   and cards fading up as they arrive, cards lit from inside by a
+   cursor spotlight with a gold edge drawing across the top, a living
+   gold headline, parchment glow on Scripture, gold shine on buttons,
+   and stars/aurora/motes over the seasonal heroes. Scoped to
+   .flair-scope (added by flair.js to every page except the homepage
+   section, which has its own flair in styles.css). Transform /
+   opacity / background only — no new images, fonts, or layout.
+   Loops pause off screen via .flair-live, pointer effects are
+   fine-pointer only, and reduced motion / print / no-JavaScript get
+   the still page: nothing here can hold content back, because the
+   hidden reveal state is only ever added by the script after the
+   reduced-motion check. */
+
+body.flair-on{
+  --flair-gold:#9a7b2e; --flair-gold2:#c5a253; --flair-gold3:#ffe9b8;
+  --flair-violet:#8b7bb8; --flair-olive:#4a5d3a;
+  overflow-x:clip;
+}
+@media (prefers-color-scheme:dark){
+  body.flair-on{--flair-gold:#d4af5a; --flair-gold2:#e8c87a; --flair-olive:#a8bf8f}
+}
+.flair-scope{position:relative;z-index:1;overflow-x:clip}
+
+/* --- Path of light: gold thread + travelling spark, fills on scroll --- */
+.flair-path-site{position:fixed;top:0;left:0;height:3px;width:100%;z-index:80;
+  pointer-events:none;transform-origin:0 50%;
+  transform:scaleX(var(--flair-progress,0));
+  background:linear-gradient(90deg,transparent,var(--flair-gold2) 18%,#ffe9b8 82%,#fff6da);
+  box-shadow:0 0 12px 1px rgba(232,200,122,.65)}
+.flair-path-site::after{content:"✦";position:absolute;right:-7px;top:50%;
+  transform:translateY(-50%);font-size:13px;line-height:1;color:#ffe9b8;
+  text-shadow:0 0 9px rgba(255,210,110,.95)}
+.flair-path-site.is-hidden{opacity:0}
+
+/* --- Dawn wash: two soft pools of first light breathing behind the
+   page, gold at the top, a whisper of violet at the foot. --- */
+.flair-ambient{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(880px 520px at 12% -6%,rgba(232,196,118,.20),transparent 70%),
+    radial-gradient(760px 480px at 92% 4%,rgba(197,162,83,.13),transparent 70%),
+    radial-gradient(900px 560px at 50% 112%,rgba(139,123,184,.12),transparent 72%)}
+.flair-ambient.flair-live{animation:flairAmbient 14s ease-in-out infinite alternate}
+@keyframes flairAmbient{from{opacity:.62;transform:translateY(0)}
+  to{opacity:1;transform:translateY(-14px)}}
+
+/* --- Ghost watermark naming the page, gradient-filled, drifting --- */
+.flair-scope::before{content:attr(data-flair-word);position:absolute;top:.1em;right:-.04em;
+  z-index:-1;pointer-events:none;white-space:nowrap;
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+  font-size:clamp(84px,15vw,190px);line-height:1;letter-spacing:.01em;
+  background:linear-gradient(180deg,rgba(197,162,83,.20),rgba(197,162,83,0) 82%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.flair-scope.flair-live::before{animation:flairGhostDriftSite 16s ease-in-out infinite alternate}
+@keyframes flairGhostDriftSite{from{transform:translateX(14px)}to{transform:translateX(-14px)}}
+
+/* --- Reveal: sections and cards fade up once as they arrive.
+   The hidden state exists only where flair.js added it. --- */
+.flair-scope .flair-reveal{opacity:0;transform:translateY(16px);
+  transition:opacity .85s ease var(--flair-delay,0ms),
+    transform .85s cubic-bezier(.22,.61,.36,1) var(--flair-delay,0ms)}
+.flair-scope .flair-reveal.is-in{opacity:1;transform:none}
+
+/* --- Headline: living gold on the italic half, gold rule drawing
+   itself beneath the title as the page arrives. --- */
+.flair-scope h1{position:relative}
+.flair-scope h1::after{content:"";position:absolute;left:0;bottom:-.14em;height:2px;width:min(220px,60%);
+  pointer-events:none;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--flair-gold2),#ffe9b8,transparent);
+  transition:transform 1.2s cubic-bezier(.22,.61,.36,1) .25s}
+.flair-scope h1.is-in::after,.flair-scope:not(.flair-js) h1::after{transform:scaleX(1)}
+.flair-scope h1 em{font-style:italic;
+  background:linear-gradient(100deg,var(--flair-gold) 20%,#e8c87a 42%,#fff0c4 50%,#e8c87a 58%,var(--flair-gold) 80%);
+  background-size:220% 100%;background-position:100% 50%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(232,176,66,.35))}
+.flair-scope.flair-live h1 em{animation:flairGoldFlowSite 8s ease-in-out infinite alternate}
+@keyframes flairGoldFlowSite{from{background-position:100% 50%}to{background-position:0% 50%}}
+/* Section labels get the same drawing gold rule as the homepage groups. */
+.flair-scope .label{position:relative}
+.flair-scope .label::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:44px;
+  pointer-events:none;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--flair-gold2),transparent);
+  transition:transform 1s cubic-bezier(.22,.61,.36,1) .15s}
+.flair-scope.flair-live .label::after{transform:scaleX(1)}
+
+/* --- Cards lit from inside: lift, tilt (JS, fine pointers), cursor
+   spotlight, gold edge drawing across the top. --- */
+.flair-scope .card,.flair-scope article.prayer-article,
+.flair-scope .verse-card,.flair-scope .tl-card,.flair-scope .scripture-box,
+.flair-scope .faq-item,.flair-scope .rap-arg,.flair-scope .still-promise{
+  position:relative;
+  transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease,border-color .45s ease}
+.flair-scope .card::before,.flair-scope article.prayer-article::before,
+.flair-scope .verse-card::before,.flair-scope .tl-card::before,
+.flair-scope .scripture-box::before{
+  content:"";position:absolute;top:0;left:14px;right:14px;height:2px;z-index:2;
+  pointer-events:none;border-radius:2px;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--flair-gold2),#ffe9b8,transparent);
+  transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+@media (hover:hover) and (pointer:fine){
+  .flair-scope .card:hover,.flair-scope article.prayer-article:hover,
+  .flair-scope .verse-card:hover,.flair-scope .tl-card:hover,
+  .flair-scope .scripture-box:hover,.flair-scope .faq-item:hover,
+  .flair-scope .rap-arg:hover,.flair-scope .still-promise:hover{
+    transform:translateY(-4px) perspective(900px)
+      rotateX(var(--flair-tilt-x,0deg)) rotateY(var(--flair-tilt-y,0deg));
+    border-color:rgba(197,162,83,.65);
+    box-shadow:0 20px 44px rgba(60,45,10,.16);
+    background-image:radial-gradient(420px 300px at var(--mx,50%) var(--my,50%),
+      rgba(197,162,83,.16),transparent 72%)}
+  .flair-scope .card:hover::before,.flair-scope article.prayer-article:hover::before,
+  .flair-scope .verse-card:hover::before,.flair-scope .tl-card:hover::before,
+  .flair-scope .scripture-box:hover::before{transform:scaleX(1)}
+  .flair-scope .card:hover h2,.flair-scope .card:hover h3,
+  .flair-scope article.prayer-article:hover .prayer-article-title{color:var(--flair-gold)}
+}
+.flair-scope .card h2,.flair-scope .card h3{transition:color .35s ease}
+
+/* --- Scripture: parchment glow and a giant faint quote mark --- */
+.flair-scope blockquote{position:relative;
+  text-shadow:0 0 26px rgba(197,162,83,.22)}
+.flair-scope blockquote::before{content:"“";position:absolute;left:-.42em;top:-.52em;
+  z-index:-1;pointer-events:none;font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:2.6em;line-height:1;color:rgba(197,162,83,.28)}
+.flair-scope .verse,.flair-scope .prayer-text{
+  text-shadow:0 0 22px rgba(197,162,83,.16)}
+
+/* --- Buttons and chips: flowing gold shine, gentle lift --- */
+.flair-scope button,.flair-scope .btn,.flair-scope .chip,
+.flair-scope .go,.flair-scope .start,.flair-scope .answer{
+  position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,border-color .3s ease}
+.flair-scope button::after,.flair-scope .btn::after,.flair-scope .chip::after,
+.flair-scope .go::after,.flair-scope .start::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,233,184,.45) 50%,transparent 62%);
+  transform:translateX(-120%);transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+@media (hover:hover) and (pointer:fine){
+  .flair-scope button:hover,.flair-scope .btn:hover,.flair-scope .chip:hover,
+  .flair-scope .go:hover,.flair-scope .start:hover,.flair-scope .answer:hover{
+    transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,45,10,.18)}
+  .flair-scope button:hover::after,.flair-scope .btn:hover::after,
+  .flair-scope .chip:hover::after,.flair-scope .go:hover::after,
+  .flair-scope .start:hover::after{transform:translateX(120%)}
+}
+.flair-scope button:focus-visible::after,.flair-scope .btn:focus-visible::after,
+.flair-scope .chip:focus-visible::after{transform:translateX(120%)}
+.flair-scope button:active,.flair-scope .btn:active,.flair-scope .chip:active{
+  transform:translateY(0) scale(.98)}
+
+/* --- Inputs: a warm gold ring as you write --- */
+.flair-scope input,.flair-scope textarea,.flair-scope select{
+  transition:border-color .3s ease,box-shadow .3s ease}
+.flair-scope input:focus,.flair-scope textarea:focus,.flair-scope select:focus{
+  border-color:var(--flair-gold2);
+  box-shadow:0 0 0 3px rgba(197,162,83,.28),0 0 22px rgba(197,162,83,.20);
+  outline:none}
+
+/* --- Nav and brand: gold underline sweeping under each door --- */
+body.flair-on .nav a{position:relative}
+body.flair-on .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;
+  height:2px;pointer-events:none;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--flair-gold2),transparent);
+  transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+body.flair-on .nav a:hover::after,body.flair-on .nav a:focus-visible::after,
+body.flair-on .nav a.active::after{transform:scaleX(1)}
+body.flair-on .brand .cross{box-shadow:0 0 0 0 rgba(232,200,122,.0);
+  transition:box-shadow .5s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
+body.flair-on .brand:hover .cross{transform:rotate(-4deg) scale(1.06);
+  box-shadow:0 0 22px 2px rgba(232,200,122,.55)}
+
+/* --- Timeline dots breathe gold; beatitudes warm as you pass --- */
+.flair-scope .tl-dot{transition:box-shadow .4s ease,transform .4s ease}
+.flair-scope .tl-item.is-in .tl-dot{box-shadow:0 0 14px 2px rgba(232,200,122,.65)}
+.flair-scope .beatitude-line{transition:transform .4s cubic-bezier(.22,.61,.36,1),color .4s ease}
+@media (hover:hover) and (pointer:fine){
+  .flair-scope .beatitude-line:hover{transform:translateX(6px)}
+  .flair-scope .beatitude-line:hover .blessed-word{color:var(--flair-gold)}
+}
+.flair-scope .blessed-word{transition:color .4s ease}
+
+/* --- Seasonal heroes: stars, aurora, rising motes, cursor dawn.
+   Injected by flair.js only after the reduced-motion check. --- */
+.flair-hero{position:relative;overflow:hidden;isolation:isolate}
+.flair-stars-site{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.flair-stars-site i{position:absolute;border-radius:50%;background:#ffeec2;
+  box-shadow:0 0 6px 1px rgba(255,224,150,.85);opacity:.5}
+.flair-hero.flair-live .flair-stars-site i{animation:flairTwinkleSite 3.4s ease-in-out infinite alternate}
+@keyframes flairTwinkleSite{from{opacity:.15;transform:scale(.75)}to{opacity:.95;transform:scale(1.3)}}
+.flair-stars-site::after{content:"";position:absolute;top:12%;left:-12%;width:110px;height:2px;
+  border-radius:2px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,#fff0c4)}
+.flair-hero.flair-live .flair-stars-site::after{animation:flairShootingSite 9s ease-in-out infinite}
+@keyframes flairShootingSite{0%,72%{transform:translate(0,0) rotate(14deg);opacity:0}
+  78%{opacity:1}88%,100%{transform:translate(46vw,11vh) rotate(14deg);opacity:0}}
+.flair-aurora-site{position:absolute;inset:-30% -12% auto;height:78%;z-index:1;
+  pointer-events:none;filter:blur(26px);opacity:.5;mix-blend-mode:screen;
+  background:
+    radial-gradient(52% 90% at 22% 0%,rgba(120,190,170,.34),transparent 70%),
+    radial-gradient(46% 90% at 58% 0%,rgba(232,196,118,.30),transparent 70%),
+    radial-gradient(40% 90% at 86% 0%,rgba(140,150,220,.30),transparent 70%)}
+.flair-hero.flair-live .flair-aurora-site{animation:flairAuroraSite 13s ease-in-out infinite alternate}
+@keyframes flairAuroraSite{from{transform:translateX(-3.5%) skewX(-4deg);opacity:.38}
+  to{transform:translateX(3.5%) skewX(4deg);opacity:.62}}
+.flair-motes-site{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.flair-motes-site i{position:absolute;bottom:-3%;border-radius:50%;background:#ffe9b8;
+  box-shadow:0 0 7px 1px rgba(255,214,140,.8);opacity:0}
+.flair-hero.flair-live .flair-motes-site i{animation:flairMoteSite 11s linear infinite}
+@keyframes flairMoteSite{0%{transform:translate(0,0) scale(.7);opacity:0}
+  12%{opacity:.85}55%{opacity:.55}
+  100%{transform:translate(var(--drift,26px),-62vh) scale(1.15);opacity:0}}
+.flair-cursor-site{position:absolute;inset:0;z-index:1;pointer-events:none;
+  mix-blend-mode:screen;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(340px 340px at var(--mx,72%) var(--my,80%),
+    rgba(255,214,140,.34),rgba(255,180,90,.13) 45%,transparent 72%)}
+.flair-hero.flair-pointer .flair-cursor-site{opacity:1}
+/* Candle glow breathing behind the seasonal title. */
+.flair-hero h1{position:relative;z-index:2}
+.flair-hero h1::before{content:"";position:absolute;left:50%;top:50%;
+  width:min(520px,90vw);height:170px;transform:translate(-50%,-50%);
+  pointer-events:none;z-index:-1;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,205,110,.30),transparent 72%)}
+.flair-hero.flair-live h1::before{animation:flairCandleSite 4.6s ease-in-out infinite alternate}
+@keyframes flairCandleSite{from{opacity:.55;transform:translate(-50%,-50%) scale(.94)}
+  to{opacity:1;transform:translate(-50%,-52%) scale(1.06)}}
+
+/* --- Footer: a gold hairline shimmering along the top edge --- */
+body.flair-on footer{position:relative}
+body.flair-on footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,#e8c476 28%,#fff0c4 50%,#e8c476 72%,transparent);
+  background-size:220% 100%;background-position:110% 0}
+body.flair-on footer.flair-live::before{animation:flairGoldLineSite 9s ease-in-out infinite}
+@keyframes flairGoldLineSite{0%,18%{background-position:110% 0}58%,100%{background-position:-110% 0}}
+
+/* --- Still version: print + reduced motion --- */
+@media print{
+  .flair-path-site,.flair-ambient,.flair-stars-site,.flair-aurora-site,
+  .flair-motes-site,.flair-cursor-site{display:none}
+  .flair-scope::before{display:none}
+  .flair-scope .flair-reveal{opacity:1;transform:none}
+  .flair-scope h1 em{background:none;-webkit-text-fill-color:currentColor;color:inherit;filter:none}
+  .flair-scope blockquote{text-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .flair-ambient,.flair-scope::before,.flair-scope h1 em,
+  .flair-hero .flair-stars-site i,.flair-hero .flair-aurora-site,
+  .flair-hero .flair-motes-site i,.flair-hero h1::before,
+  body.flair-on footer::before{animation:none}
+  .flair-stars-site::after,.flair-cursor-site{display:none}
+  .flair-scope .flair-reveal{opacity:1;transform:none;transition:none}
+  .flair-scope h1::after,.flair-scope .label::after{transform:scaleX(1);transition:none}
+  .flair-scope .card,.flair-scope article.prayer-article,.flair-scope .verse-card,
+  .flair-scope .tl-card,.flair-scope .scripture-box,.flair-scope .faq-item,
+  .flair-scope .rap-arg,.flair-scope .still-promise,.flair-scope button,
+  .flair-scope .btn,.flair-scope .chip,.flair-scope .beatitude-line{transition:none}
+  .flair-scope .card:hover,.flair-scope article.prayer-article:hover,
+  .flair-scope .verse-card:hover,.flair-scope .tl-card:hover,
+  .flair-scope button:hover,.flair-scope .btn:hover,.flair-scope .chip:hover,
+  .flair-scope .beatitude-line:hover{transform:none}
+  .flair-scope button::after,.flair-scope .btn::after,.flair-scope .chip::after{display:none}
+}

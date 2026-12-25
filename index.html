@@ -563,6 +563,7 @@
      Bootstrap's classes or components (every class here is the site's own). -->
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.page,.prop-panel,.about-panel,.parable-panel,.endtime-panel,.rap-sec,.theme-panel{display:block!important}.theme-panel{margin-top:38px}.theme-panel:first-child{margin-top:0}.newsletter-tab,.commandments-tab,.tts-toggle,.prop-tabs,.about-tabs,.teach-tabs,.filters,.prayer-menu,.parable-tabs,.endtime-tabs,.rap-subnav,.rap-begin{display:none!important}</style></noscript>
+<link rel="stylesheet" href="assets/flair.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
@@ -597,7 +598,7 @@
 </div>
 
 <!-- HOME: CHRISTMAS AT MIDNIGHT -->
-<section aria-labelledby="christmasMidnightTitle" style="background:linear-gradient(180deg,#070d1f,#0c1633);color:#f3ead6;text-align:center;padding:54px 0 58px">
+<section class="seasonal-feature" aria-labelledby="christmasMidnightTitle" style="background:linear-gradient(180deg,#070d1f,#0c1633);color:#f3ead6;text-align:center;padding:54px 0 58px">
   <div class="wrap" style="max-width:820px">
     <div class="label" style="color:#e8c476;letter-spacing:.3em">December 25 · Midnight</div>
     <h2 id="christmasMidnightTitle" style="color:#f7dfa8;margin:10px 0 12px">Christmas at <em>Midnight</em></h2>
@@ -724,7 +725,7 @@
 </div></section>
 
 <!-- HOME GROUPS: FIND / PRAY / GROW (Dec 25, 2026; widened Dec 25 — cards side by side on desktop) -->
-<section class="home-block home-group" aria-labelledby="homeGroupFind"><div class="wrap home-wide">
+<section class="home-block home-group" data-flair-word="Find" aria-labelledby="homeGroupFind"><div class="wrap home-wide">
   <div class="label">Find</div>
   <h2 id="homeGroupFind" style="margin:8px 0 8px">Find a word for today</h2>
   <p class="lede">A devotion for how you feel, a verse card to share, and a fresh start for the year ahead.</p>
@@ -755,7 +756,7 @@
     <p>Today’s Verse of the Day drawn as a quiet cream-and-gold card — wide for Facebook, square for posts — to download or share with someone who needs it. A new verse every morning.</p>
     <p><a class="btn gold" href="verse-card.html">Make today’s card →</a></p>
   </div>
-    <div class="card soft">
+    <div class="card soft seasonal-card">
     <div class="label">A New Year, A New Thing</div>
     <h2 id="homeNewYearTitle">Begin the year quietly with God</h2>
     <p>A fresh-start devotion, verses for a new beginning, a prayer for the year ahead, and a candle to light — under a painted dawn made only for this page. His mercies are new every morning.</p>
@@ -764,7 +765,7 @@
   </div>
 </div></section>
 
-<section class="home-block home-group" aria-labelledby="homeGroupPray"><div class="wrap home-wide">
+<section class="home-block home-group" data-flair-word="Pray" aria-labelledby="homeGroupPray"><div class="wrap home-wide">
   <div class="label">Pray</div>
   <h2 id="homeGroupPray" style="margin:8px 0 8px">Bring it to God in prayer</h2>
   <p class="lede">Find a prayer for how you feel, rest in His promises, and keep your prayers in one quiet place.</p>
@@ -796,7 +797,7 @@
   </div>
 </div></section>
 
-<section class="home-block home-group" aria-labelledby="homeGroupGrow"><div class="wrap home-wide">
+<section class="home-block home-group" data-flair-word="Grow" aria-labelledby="homeGroupGrow"><div class="wrap home-wide">
   <div class="label">Grow</div>
   <h2 id="homeGroupGrow" style="margin:8px 0 8px">Grow a little every day</h2>
   <p class="lede">Read at a quiet pace, hide His word in your heart, and test what you know.</p>
@@ -2358,6 +2359,220 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>
+<script>
+/* Homepage flair (Dec 25, 2026, batched): sections and Find/Pray/Grow
+   cards fade up once as they arrive; the hero sunrise glow and the
+   seasonal gold shimmer only animate while on screen. Decoration only:
+   with JavaScript off, reduced motion on, or no IntersectionObserver,
+   everything is simply visible as before. */
+(function(){
+  var home=document.getElementById('home');
+  if(!home||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  home.classList.add('flair-on');
+  /* Sun rays fanning from the hero sunrise (decoration only). */
+  var hero=home.querySelector('.hero');
+  if(hero&&!hero.querySelector('.flair-rays')){
+    var rays=document.createElement('div');
+    rays.className='flair-rays';rays.setAttribute('aria-hidden','true');
+    hero.insertBefore(rays,hero.querySelector('.hero-content'));
+  }
+  /* Twinkling stars over the seasonal feature and the Longest Night
+     invite. Fixed seed positions, so the sky is the same every visit. */
+  function addStars(host,count){
+    if(!host||host.querySelector('.flair-stars'))return;
+    var sky=document.createElement('span');
+    sky.className='flair-stars';sky.setAttribute('aria-hidden','true');
+    var seed=20261225;
+    function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+    for(var i=0;i<count;i++){
+      var s=document.createElement('i');
+      var size=(1.4+rnd()*2.2).toFixed(1);
+      s.style.left=(rnd()*98).toFixed(1)+'%';
+      s.style.top=(rnd()*88).toFixed(1)+'%';
+      s.style.width=size+'px';s.style.height=size+'px';
+      s.style.animationDelay=(rnd()*3.4).toFixed(2)+'s';
+      s.style.animationDuration=(2.6+rnd()*2.4).toFixed(2)+'s';
+      sky.appendChild(s);
+    }
+    host.insertBefore(sky,host.firstChild);
+  }
+  addStars(home.querySelector('.seasonal-feature'),26);
+  addStars(home.querySelector('.night-invite'),16);
+  var targets=[];
+  home.querySelectorAll(':scope > section').forEach(function(el){targets.push(el);});
+  home.querySelectorAll('.home-cards').forEach(function(group){
+    Array.prototype.forEach.call(group.children,function(card,i){
+      card.style.setProperty('--flair-delay',(Math.min(i,5)*70)+'ms');
+      targets.push(card);
+    });
+  });
+  var reveal=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-in');
+        reveal.unobserve(entry.target);
+        /* Once settled, drop the reveal classes so card hover lift
+           and tilt answer the cursor with no leftover delay. */
+        (function(el){window.setTimeout(function(){
+          el.classList.remove('flair-reveal','is-in');
+          el.style.removeProperty('--flair-delay');
+        },1700);})(entry.target);
+      }
+    });
+  },{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+  var homeActive=home.classList.contains('active');
+  targets.forEach(function(el){
+    el.classList.add('flair-reveal');
+    /* Anything already on screen at load shows at once — no flash of
+       hidden content, and no fade for what the reader is looking at. */
+    if(homeActive&&el.getBoundingClientRect().top<window.innerHeight*0.92){
+      el.classList.add('is-in');
+    }else{
+      reveal.observe(el);
+    }
+  });
+  /* Pause the looping glow/shimmer while off screen (performance). */
+  var loops=home.querySelectorAll('.hero,.seasonal-feature,.night-invite,.home-group,.home-feeling');
+  var loopObserver=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      entry.target.classList.toggle('flair-live',entry.isIntersecting);
+    });
+  },{threshold:0.02});
+  loops.forEach(function(el){loopObserver.observe(el);});
+  /* Verse of the Day: one sweep of light as it first arrives. */
+  var votd=document.getElementById('votdText');
+  if(votd){
+    var verseObserver=new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting){
+        votd.classList.add('flair-verse-live');
+        verseObserver.disconnect();
+        window.setTimeout(function(){votd.classList.remove('flair-verse-live');},3200);
+      }
+    },{threshold:0.35});
+    verseObserver.observe(votd);
+  }
+  /* Hero parallax: the words drift a breath slower than the photo
+     (script.js already leans the photo itself). rAF-throttled, and
+     only while the hero is on screen. */
+  if(hero){
+    var heroOnScreen=true,scrollQueued=false;
+    new IntersectionObserver(function(entries){
+      heroOnScreen=entries[0].isIntersecting;
+    },{threshold:0.02}).observe(hero);
+    window.addEventListener('scroll',function(){
+      if(!heroOnScreen||scrollQueued)return;
+      scrollQueued=true;
+      window.requestAnimationFrame(function(){
+        scrollQueued=false;
+        var y=Math.min(Math.max(window.scrollY,0),520);
+        hero.style.setProperty('--flair-scroll',y+'px');
+      });
+    },{passive:true});
+  }
+  /* LEVEL 3: path of light, cursor dawn-light, motes, birds, aurora.
+     Every element here is decoration injected only after the
+     reduced-motion check above, so no-JS / reduced-motion readers
+     simply get the still page. */
+  var path=document.createElement('div');
+  path.className='flair-path';path.setAttribute('aria-hidden','true');
+  home.appendChild(path);
+  var pathQueued=false;
+  function paintPath(){
+    pathQueued=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(Math.max(window.scrollY/max,0),1):0;
+    path.style.setProperty('--flair-progress',p.toFixed(4));
+    path.style.opacity=home.classList.contains('active')?'1':'0';
+  }
+  window.addEventListener('scroll',function(){
+    if(pathQueued)return;pathQueued=true;
+    window.requestAnimationFrame(paintPath);
+  },{passive:true});
+  paintPath();
+  if(window.MutationObserver){
+    new MutationObserver(paintPath).observe(home,{attributes:true,attributeFilter:['class']});
+  }
+  if(hero){
+    var cursor=document.createElement('div');
+    cursor.className='flair-cursor';cursor.setAttribute('aria-hidden','true');
+    hero.insertBefore(cursor,hero.querySelector('.hero-content'));
+    var motes=document.createElement('span');
+    motes.className='flair-motes';motes.setAttribute('aria-hidden','true');
+    var mseed=20261226;
+    function mrnd(){mseed=(mseed*1103515245+12345)%2147483648;return mseed/2147483648;}
+    for(var mi=0;mi<18;mi++){
+      var mote=document.createElement('i');
+      var msize=(2+mrnd()*3).toFixed(1);
+      mote.style.left=(4+mrnd()*92).toFixed(1)+'%';
+      mote.style.width=msize+'px';mote.style.height=msize+'px';
+      mote.style.setProperty('--drift',((mrnd()*70)-20).toFixed(0)+'px');
+      mote.style.animationDelay=(-mrnd()*11).toFixed(2)+'s';
+      mote.style.animationDuration=(8.5+mrnd()*5).toFixed(2)+'s';
+      motes.appendChild(mote);
+    }
+    hero.insertBefore(motes,hero.querySelector('.hero-content'));
+    var birds=document.createElement('span');
+    birds.className='flair-birds';birds.setAttribute('aria-hidden','true');
+    for(var bi=0;bi<3;bi++){
+      var bird=document.createElement('i');
+      bird.style.top=(14+bi*7)+'%';
+      bird.style.animationDelay=(bi*1.6)+'s';
+      bird.style.transform='scale('+(1-bi*0.18)+')';
+      birds.appendChild(bird);
+    }
+    hero.insertBefore(birds,hero.querySelector('.hero-content'));
+    if(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var heroQueued=false,heroEvent=null;
+      hero.addEventListener('pointermove',function(e){
+        heroEvent=e;hero.classList.add('flair-pointer');
+        if(heroQueued)return;heroQueued=true;
+        window.requestAnimationFrame(function(){
+          heroQueued=false;
+          if(!heroEvent)return;
+          var r=hero.getBoundingClientRect();
+          cursor.style.setProperty('--mx',(((heroEvent.clientX-r.left)/r.width)*100).toFixed(1)+'%');
+          cursor.style.setProperty('--my',(((heroEvent.clientY-r.top)/r.height)*100).toFixed(1)+'%');
+        });
+      },{passive:true});
+      hero.addEventListener('pointerleave',function(){hero.classList.remove('flair-pointer');});
+    }
+  }
+  var seasonal=home.querySelector('.seasonal-feature');
+  if(seasonal&&!seasonal.querySelector('.flair-aurora')){
+    var aurora=document.createElement('div');
+    aurora.className='flair-aurora';aurora.setAttribute('aria-hidden','true');
+    seasonal.insertBefore(aurora,seasonal.firstChild);
+  }
+  /* Cards tilt a few degrees toward the cursor (fine pointers only;
+     touch and keyboard keep the lift/glow without the tilt). */
+  if(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    home.querySelectorAll('.home-cards>.card').forEach(function(card){
+      var queued=false,lastEvent=null;
+      card.addEventListener('pointermove',function(e){
+        lastEvent=e;
+        if(queued)return;
+        queued=true;
+        window.requestAnimationFrame(function(){
+          queued=false;
+          if(!lastEvent)return;
+          var r=card.getBoundingClientRect();
+          var px=(lastEvent.clientX-r.left)/r.width-0.5;
+          var py=(lastEvent.clientY-r.top)/r.height-0.5;
+          card.style.setProperty('--tilt-y',(px*5).toFixed(2)+'deg');
+          card.style.setProperty('--mx',((px+0.5)*100).toFixed(1)+'%');
+          card.style.setProperty('--my',((py+0.5)*100).toFixed(1)+'%');
+          card.style.setProperty('--tilt-x',(-py*5).toFixed(2)+'deg');
+        });
+      },{passive:true});
+      card.addEventListener('pointerleave',function(){
+        card.style.removeProperty('--tilt-x');
+        card.style.removeProperty('--tilt-y');
+      });
+    });
+  }
+})();
+</script>
 <!-- Data file: Verse of the Day list + daily devotions (assets/data.js).
      When present, the page reads those lists from it (see the check just
      before renderDevotion below). When absent — e.g. this single file on
@@ -2376,5 +2591,6 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- GoatCounter: privacy-friendly visitor counts (no cookies). Page
      switches between the main tabs are counted in the navigation script. -->
 <script data-goatcounter="https://faithandreflection.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/flair.js" defer></script>
 </body>
 </html>
