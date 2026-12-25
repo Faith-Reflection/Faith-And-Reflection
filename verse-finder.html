@@ -159,7 +159,7 @@ function find(){
   result.innerHTML=crisisHelp(q)+'<p class="verse">“'+esc(top[0].text)+'”</p><p class="ref">'+esc(top[0].ref)+' <span class="pts">('+top[0].score.toFixed(1)+' points)</span></p>'+
   actionsHTML()+
   '<h3>Top three</h3><ol class="top">'+top.map(function(r){return '<li>'+esc(r.ref)+' <span class="pts">'+r.score.toFixed(1)+' points</span><div class="bar"><i style="width:'+Math.max(2,Math.round(r.score/top[0].score*100))+'%"></i></div></li>'}).join('')+'</ol>'+
-  '<p class="pts">Searched 31,098 verses — the whole Bible (World English Bible), with 203 hand-taught feeling verses.</p>';
+  '<p class="pts">Searched 31,098 verses — the whole Bible (World English Bible), with 233 hand-taught feeling verses.</p>';
  }).catch(function(){
   result.innerHTML=crisisHelp(q)+'<p>Sorry — the Verse Finder could not load just now. Please check your connection and try again.</p>';
  });
