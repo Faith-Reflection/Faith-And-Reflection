@@ -101,10 +101,11 @@ document.body.appendChild(tab);document.body.appendChild(backdrop);document.body
    long signup label can never run into Verse Finder — even on a
    phone with larger text. The pair is clamped inside the screen. */
 function placeTabs(){
-  /* Once prayer-finder-panel.js has loaded it coordinates all
-     three right-edge tabs (Quiet Word, Verse Finder, Prayer
-     Finder) with measured heights; until then — or if it fails
-     to load — the two-tab placement below still applies. */
+  /* Once prayer-finder-panel.js has loaded it coordinates every
+     side tab (Quiet Word + Verse Finder centred on the right,
+     Ten Commandments + Prayer Finder centred on the left) with
+     measured heights; until then — or if it fails to load — the
+     two-tab right-edge placement below still applies. */
   if(window.__placeSideTabs){window.__placeSideTabs();return;}
   var news=document.querySelector('.newsletter-tab');
   if(!news)return;

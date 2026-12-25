@@ -1,7 +1,10 @@
 /* Prayer Finder side panel — a compact "find a prayer for how you
-   feel" tab on the right edge, below A Quiet Word Each Morning and
-   Verse Finder where those tabs are present, so visitors can reach
-   it from anywhere without scrolling (Adam approved Dec 24, 2026).
+   feel" tab on the LEFT edge, one line, stacked with Ten
+   Commandments where that tab is present (Adam, Dec 24, 2026:
+   three tabs crowded the right edge and pushed the group off
+   centre; A Quiet Word Each Morning + Verse Finder stay on the
+   right, centred as they were). Visitors can reach it from
+   anywhere without scrolling.
    It searches the same 25 prayers as the Prayer Finder at the top
    of prayers.html, via the shared assets/prayer-finder.js. That
    prayer data loads ONLY when the panel is first opened (on
@@ -16,11 +19,11 @@ style.textContent=
 /* Explicit colours, not page variables: this panel also sits on
    verse-finder.html and christmas-at-midnight.html, whose --ink /
    --brown variables mean different things there. */
-'.prf-tab{position:fixed;right:0;top:min(calc(50% + 300px),calc(100dvh - 80px));transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:#3b2f1e;color:#f7eecb;border:1px solid #c4ab72;border-right:0;border-radius:12px 0 0 12px;padding:16px 10px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
+'.prf-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;white-space:nowrap;background:#3b2f1e;color:#f7eecb;border:1px solid #c4ab72;border-left:0;border-radius:0 12px 12px 0;padding:16px 10px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
 '.prf-tab:hover,.prf-tab:focus-visible{background:#7a5c14;color:#fff;outline:none}'+
 '.prf-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}'+
 '.prf-backdrop.open{opacity:1;pointer-events:auto}'+
-'.prf-panel{position:fixed;top:0;right:0;z-index:86;width:min(360px,90vw);height:100%;height:100dvh;overflow-y:auto;background:#fffdf8;color:#3b2d1e;border-left:1px solid #e3d5bd;box-shadow:-18px 0 44px rgba(60,45,10,.2);padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s;font-family:inherit;box-sizing:border-box}'+
+'.prf-panel{position:fixed;top:0;left:0;z-index:86;width:min(360px,90vw);height:100%;height:100dvh;overflow-y:auto;background:#fffdf8;color:#3b2d1e;border-right:1px solid #e3d5bd;box-shadow:18px 0 44px rgba(60,45,10,.2);padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s;font-family:inherit;box-sizing:border-box}'+
 '.prf-panel.open{transform:translateX(0);visibility:visible;transition:transform .28s ease}'+
 '.prf-close{position:absolute;top:14px;right:14px;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid #e3d5bd;background:#f7ecd7;color:#3b2d1e;font-size:22px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}'+
 '.prf-close:hover,.prf-close:focus-visible{border-color:#b8862b;outline:2px solid #b8862b;outline-offset:2px}'+
@@ -54,14 +57,16 @@ style.textContent=
 '.prf-crisis a,.prf-panel .pf-crisis a{color:#7a5c14;font-weight:700}'+
 '.prf-more{margin:22px 0 0;font-size:15px}'+
 '.prf-more a,.prf-more button{color:#7a5c14;font-weight:700;background:none;border:0;padding:0;font-family:inherit;font-size:15px;cursor:pointer;text-decoration:underline;min-height:44px}'+
-/* Short screens: three tall vertical tabs cannot fit a landscape
+/* Short screens: tall vertical tab pairs cannot fit a landscape
    phone without overlapping, so placeSideTabs() adds .fr-tabs-short
-   and all three right-edge tabs become wide horizontal pills —
-   bigger touch targets, stacked with measured gaps. .fr-tabs-tiny
-   is the next step down for very short windows. */
-'html.fr-tabs-short .newsletter-tab,html.fr-tabs-short .vf-tab,html.fr-tabs-short .prf-tab{writing-mode:horizontal-tb;white-space:nowrap;min-height:48px;padding:12px 16px;font-size:13.5px;letter-spacing:.02em;border-radius:999px 0 0 999px;text-align:center}'+
-'html.fr-tabs-tiny .newsletter-tab,html.fr-tabs-tiny .vf-tab,html.fr-tabs-tiny .prf-tab{min-height:40px;padding:9px 13px;font-size:12.5px}'+
-'@media (prefers-color-scheme: dark){.prf-panel{background:#1e1b12;color:#f2ead6;border-left-color:#35301f}.prf-lede,.prf-hint,.prf-none{color:#c9bfa8}.prf-form input{background:#262114;color:#f2ead6;border-color:#b89d5e}.prf-form input::placeholder{color:#9a8f78}.prf-chip{background:#262114;color:#f2ead6;border-color:#b89d5e}.prf-chip:hover,.prf-chip:focus-visible{background:#35301f}.prf-card{background:#262114;border-color:#35301f}.prf-label{color:#d4af5a}.prf-open{color:#e8c87a;border-color:#e8c87a}.prf-open:hover,.prf-open:focus-visible{background:#7a5c14;color:#fff}.prf-more a,.prf-more button{color:#e8c87a}.prf-close{background:#262114;color:#f2ead6;border-color:#35301f}.prf-crisis,.prf-panel .pf-crisis{background:#2a2113;color:#f2e8d5;border-color:#e8c87a}.prf-crisis a,.prf-panel .pf-crisis a{color:#e8c87a}}'+
+   and every side tab becomes a wide horizontal pill — bigger
+   touch targets, stacked with measured gaps on its own edge.
+   .fr-tabs-tiny is the next step down for very short windows. */
+'html.fr-tabs-short .newsletter-tab,html.fr-tabs-short .vf-tab,html.fr-tabs-short .prf-tab,html.fr-tabs-short .commandments-tab{writing-mode:horizontal-tb;white-space:nowrap;min-height:48px;padding:12px 16px;font-size:13.5px;letter-spacing:.02em;text-align:center}'+
+'html.fr-tabs-short .newsletter-tab,html.fr-tabs-short .vf-tab{border-radius:999px 0 0 999px}'+
+'html.fr-tabs-short .prf-tab,html.fr-tabs-short .commandments-tab{border-radius:0 999px 999px 0}'+
+'html.fr-tabs-tiny .newsletter-tab,html.fr-tabs-tiny .vf-tab,html.fr-tabs-tiny .prf-tab,html.fr-tabs-tiny .commandments-tab{min-height:40px;padding:9px 13px;font-size:12.5px}'+
+'@media (prefers-color-scheme: dark){.prf-panel{background:#1e1b12;color:#f2ead6;border-right-color:#35301f}.prf-lede,.prf-hint,.prf-none{color:#c9bfa8}.prf-form input{background:#262114;color:#f2ead6;border-color:#b89d5e}.prf-form input::placeholder{color:#9a8f78}.prf-chip{background:#262114;color:#f2ead6;border-color:#b89d5e}.prf-chip:hover,.prf-chip:focus-visible{background:#35301f}.prf-card{background:#262114;border-color:#35301f}.prf-label{color:#d4af5a}.prf-open{color:#e8c87a;border-color:#e8c87a}.prf-open:hover,.prf-open:focus-visible{background:#7a5c14;color:#fff}.prf-more a,.prf-more button{color:#e8c87a}.prf-close{background:#262114;color:#f2ead6;border-color:#35301f}.prf-crisis,.prf-panel .pf-crisis{background:#2a2113;color:#f2e8d5;border-color:#e8c87a}.prf-crisis a,.prf-panel .pf-crisis a{color:#e8c87a}}'+
 '@media(max-width:560px){.prf-tab{padding:14px 9px;font-size:12.5px}.prf-panel{padding-left:20px;padding-right:20px}}'+
 '@media (prefers-reduced-motion: reduce){.prf-panel,.prf-backdrop{transition:none}}';
 document.head.appendChild(style);
@@ -102,25 +107,32 @@ panel.innerHTML=
   :'<p class="prf-more"><a href="prayers.html">See all 25 prayers on the Prayers page →</a></p>');
 document.body.appendChild(tab);document.body.appendChild(backdrop);document.body.appendChild(panel);
 
-/* --- right-edge tab spacing -------------------------------------
-   Keep A Quiet Word Each Morning, Verse Finder and Prayer Finder
-   clear of each other on every screen: each tab is measured at its
-   real rendered height (so larger text is accounted for), the
-   group is centred with a measured gap between tabs, and the
-   group is clamped inside the screen. If the three tall vertical
-   tabs cannot fit the window height — a landscape phone, a short
-   desktop window — they switch to horizontal pills (see
-   .fr-tabs-short above) and are measured and stacked again, so
-   they never overlap and never run off the top or bottom.
+/* --- side-tab spacing ------------------------------------------
+   Two centred groups, one per edge (Adam, Dec 24, 2026):
+     right — A Quiet Word Each Morning above Verse Finder,
+             centred as they were before Prayer Finder joined;
+     left  — Ten Commandments above Prayer Finder, centred,
+             each label on one line.
+   Every tab is measured at its real rendered height (so larger
+   text is accounted for), each group is centred with a measured
+   gap and clamped inside the screen. If a tall vertical pair
+   cannot fit the window height — a landscape phone, a short
+   desktop window — all side tabs switch to horizontal pills
+   (see .fr-tabs-short above) and are measured and stacked again,
+   so they never overlap and never run off the top or bottom.
+   Pages without some tabs simply centre what they have (e.g.
+   Prayer Finder alone on the left of verse-finder.html).
    verse-finder-panel.js delegates its placeTabs() here once this
-   file has loaded, so there is one coordinator for all three. */
+   file has loaded, so there is one coordinator for every tab. */
 /* layout:start */
-function computeSideTabLayout(vh,heights,gap,margin){
+function computeSideTabLayout(vh,heights,gap,margin,raise){
   var total=0,i;
   for(i=0;i<heights.length;i++)total+=heights[i];
   if(heights.length>1)total+=gap*(heights.length-1);
   var fits=total<=vh-2*margin;
-  var groupTop=vh/2-total/2;
+  /* Centre the group; `raise` lifts it a little above centre,
+     matching the right pair's long-standing placement. */
+  var groupTop=vh/2-(raise||0)-total/2;
   if(groupTop>vh-margin-total)groupTop=vh-margin-total;
   if(groupTop<margin)groupTop=margin;
   var centers=[],y=groupTop;
@@ -131,29 +143,46 @@ function computeSideTabLayout(vh,heights,gap,margin){
   return {total:total,groupTop:groupTop,centers:centers,fits:fits,gap:gap,margin:margin};
 }
 /* layout:end */
-function sideTabs(){
+function rightTabs(){
   return [document.querySelector('.newsletter-tab'),
-          document.getElementById('verseFinderTab'),
-          tab].filter(Boolean);
+          document.getElementById('verseFinderTab')].filter(Boolean);
+}
+function leftTabs(){
+  return [document.querySelector('.commandments-tab'),tab].filter(Boolean);
 }
 function placeSideTabs(){
-  var tabs=sideTabs();
-  if(!tabs.length)return;
+  var right=rightTabs(),left=leftTabs();
+  if(!right.length&&!left.length)return;
   var vh=window.innerHeight;
   var root=document.documentElement;
-  function measure(){return tabs.map(function(t){return t.getBoundingClientRect().height;});}
+  function measure(tabs){return tabs.map(function(t){return t.getBoundingClientRect().height;});}
+  /* The right pair keeps its earlier, slightly raised centre
+     (36px, 44px on phones — the spacing Adam approved); the
+     left pair sits dead centre. */
+  var raise=window.innerWidth<=560?44:36;
+  function layouts(gap,margin){
+    var rh=measure(right);
+    /* Restore the right pair's exact earlier placement: A Quiet
+       Word's centre sat `raise`px above screen centre, Verse
+       Finder a measured gap below it. Expressed as a group raise
+       that is raise-(gap+verseHeight)/2. */
+    var rightRaise=rh.length>1?raise-(gap+rh[1])/2:0;
+    return {right:computeSideTabLayout(vh,rh,gap,margin,rightRaise),
+            left:computeSideTabLayout(vh,measure(left),gap,margin,0)};
+  }
   root.classList.remove('fr-tabs-short','fr-tabs-tiny');
-  var layout=computeSideTabLayout(vh,measure(),16,12);
-  if(!layout.fits){
+  var lay=layouts(18,12);
+  if(!lay.right.fits||!lay.left.fits){
     root.classList.add('fr-tabs-short');
-    layout=computeSideTabLayout(vh,measure(),12,10);
+    lay=layouts(12,10);
   }
-  if(!layout.fits){
+  if(!lay.right.fits||!lay.left.fits){
     root.classList.add('fr-tabs-tiny');
-    layout=computeSideTabLayout(vh,measure(),8,8);
+    lay=layouts(8,8);
   }
-  tabs.forEach(function(t,i){t.style.top=layout.centers[i]+'px';});
-  return layout;
+  right.forEach(function(t,i){t.style.top=lay.right.centers[i]+'px';});
+  left.forEach(function(t,i){t.style.top=lay.left.centers[i]+'px';});
+  return lay;
 }
 window.__placeSideTabs=placeSideTabs;
 window.__sideTabLayout=computeSideTabLayout;
