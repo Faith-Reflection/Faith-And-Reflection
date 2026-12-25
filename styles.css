@@ -444,6 +444,22 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .home-prayer{background:var(--olive-light);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
 .home-prayer p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.55;font-style:italic;margin:0;color:var(--ink)}
 .home-prayer .btn{margin-top:18px}
+/* Homepage Find/Pray/Grow groups (Dec 25, 2026): wider than the reading
+   column, cards side by side on desktop instead of one narrow line.
+   Side-tab margin kept: 35px until the centred column clears the tabs. */
+.home-wide{max-width:1240px}
+main .wrap.home-wide{padding-left:clamp(20px,calc(655px - 50%),35px);padding-right:clamp(20px,calc(655px - 50%),35px)}
+.home-group{padding-top:30px;padding-bottom:6px}
+.home-cards{display:grid;gap:20px;margin-top:24px;align-items:stretch}
+.home-cards>.card{display:flex;flex-direction:column;height:100%}
+.home-cards>.card>p:last-child{margin-top:auto;padding-top:14px}
+.home-cards-find{grid-template-columns:1fr 1fr}
+.home-cards-find>.devotion-finder{grid-column:1/-1}
+.home-cards-grow{grid-template-columns:repeat(3,1fr)}
+.home-cards-pray{grid-template-columns:1fr}
+.home-cards-pray>.card p{max-width:760px}
+@media(max-width:1020px){.home-cards-grow{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.home-cards-find,.home-cards-grow{grid-template-columns:1fr}.home-group{padding-top:24px}}
 .guide-list{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:24px}
 @media(max-width:760px){.guide-list{grid-template-columns:1fr}}
 .guide-item{display:flex;align-items:center;gap:14px;padding:16px 10px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px;border-radius:8px}
