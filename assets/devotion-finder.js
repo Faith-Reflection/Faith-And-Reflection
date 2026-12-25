@@ -1,7 +1,7 @@
 /* Devotion Finder — Faith and Reflection (Adam chose Today page +
    homepage card, Dec 24, 2026). Same engine as Verse/Prayer Finder:
    cleaned words, simple stemming, TF-IDF points, hand-taught keywords
-   boosted x3, titles x2. Searches Adam's 60 devotions from
+   boosted x3, titles x2. Searches Adam's 90 devotions from
    assets/data.js (window.FAITH_DATA.devotions; texts unchanged).
    Batched in the Muse copy Dec 24, 2026 with Prayer Finder — not
    pushed until Adam asks. Copyright (c) 2026 Adam Rose. */
@@ -67,7 +67,37 @@ var KEYWORDS = {
  "The Prince of Peace": "christmas prince peace child born hope",
  "By His Wounds We Are Healed": "healing wounds suffering pain healed cross",
  "He Has Risen": "easter risen resurrection hope death victory tomb",
- "The Advocate Who Teaches": "holy spirit teach guide advocate help remember"
+ "The Advocate Who Teaches": "holy spirit teach guide advocate help remember",
+ "Hope, Spoken to a Heavy Soul": "downcast depressed heavy soul hope sad discouraged",
+ "When Flesh and Heart Fail": "weak body failing heart strength portion sick",
+ "Through the Waters, Not Alone": "waters fire flood trial through alone danger",
+ "He Delights in You With Singing": "delight loved singing rejoice worth shame",
+ "Blessed Are Those Who Mourn": "mourn grief comfort blessed tears loss",
+ "While He Was Still Far Off": "prodigal return far father welcome home repent",
+ "Nothing Can Separate Us": "separate love death fear nothing secure",
+ "Never Will I Leave You": "alone abandoned leave forsake money content",
+ "He Cares for You": "anxiety cares cast humble worry care",
+ "Fearfully and Wonderfully Made": "made worth body identity fearfully wonderfully shame",
+ "What God Meant for Good": "harm meant good betrayal family forgive purpose",
+ "He Goes Before You": "ahead future change move afraid before leave",
+ "After the Night of Weeping": "weeping night morning joy grief sorrow",
+ "A Heart of Wisdom": "days number wisdom time mortality teach",
+ "In Its Own Season": "season time waiting change purpose timing",
+ "Strength Given to the Weary": "weary weak strength tired power faint",
+ "Rooted by the Water": "rooted drought trust tree water heat anxious",
+ "Though I Sit in Darkness": "darkness fall rise light enemy shame",
+ "Yet I Will Rejoice": "rejoice loss empty fields yet praise hard",
+ "Enough for Today": "tomorrow worry today enough anxiety trouble",
+ "When It Cannot Be Done": "impossible cannot god possible stuck helpless",
+ "Peace in the Middle of Trouble": "trouble peace overcome world heartache pressure",
+ "Power for an Ordinary Witness": "witness power spirit shy speak testimony",
+ "Joyful, Patient, Faithful": "joyful patient faithful prayer affliction hope",
+ "Renewed Day by Day": "renewed wasting aging decay unseen eternal",
+ "More Than We Ask or Imagine": "imagine ask more power prayer impossible",
+ "Strength to Endure with Patience": "endure patience strength trials long suffering",
+ "Sure of What We Cannot See": "faith unseen sure confidence doubt believe",
+ "Let Perseverance Finish": "trials perseverance maturity testing suffering grow",
+ "The Knock at the Door": "knock door open jesus invite close distant"
 };
 function devotions(){
   var list = (typeof window!=="undefined" && window.FAITH_DATA &&
