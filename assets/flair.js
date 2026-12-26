@@ -37,7 +37,10 @@
     'prayer-journal': 'Journal', 'verse-card': 'Verse Card',
     'easter': 'He Is Risen',
     'names-of-god': 'His Names', 'parables': 'Parables',
-    'psalms': 'Psalms', 'family-devotion': 'Family'
+    'psalms': 'Psalms', 'family-devotion': 'Family',
+    'miracles': 'Miracles', 'beatitudes': 'Blessed',
+    'fruit-of-the-spirit': 'Fruit', 'armor-of-god': 'Armor',
+    'holy-week': 'Holy Week'
   };
   var fileWord = FILE_WORDS[(location.pathname.split('/').pop() || '')
     .replace(/\.html$/, '')];
