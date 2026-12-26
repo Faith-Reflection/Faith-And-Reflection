@@ -19,8 +19,8 @@ style.textContent=
 /* Explicit colours, not page variables: this panel also sits on
    verse-finder.html and christmas-at-midnight.html, whose --ink /
    --brown variables mean different things there. */
-'.prf-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;white-space:nowrap;background:#3b2f1e;color:#f7eecb;border:1px solid #c4ab72;border-left:0;border-radius:0 12px 12px 0;padding:16px 10px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
-'.prf-tab:hover,.prf-tab:focus-visible{background:#7a5c14;color:#fff;outline:none}'+
+'.prf-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;white-space:nowrap;background:#3b2f1e;color:#f7eecb;border:1px solid #c4ab72;border-left:0;border-radius:0 12px 12px 0;padding:16px 10px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1;text-align:center;box-sizing:border-box;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}'+
+'.prf-tab:hover,.prf-tab:focus-visible{background:#7a5c14;color:#fff;outline:2px solid #c5a253;outline-offset:-2px}'+
 '.prf-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}'+
 '.prf-backdrop.open{opacity:1;pointer-events:auto}'+
 '.prf-panel{position:fixed;top:0;left:0;z-index:86;width:min(360px,90vw);height:100%;height:100dvh;overflow-y:auto;background:#fffdf8;color:#3b2d1e;border-right:1px solid #e3d5bd;box-shadow:18px 0 44px rgba(60,45,10,.2);padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s;font-family:inherit;box-sizing:border-box}'+

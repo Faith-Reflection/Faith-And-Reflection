@@ -317,8 +317,8 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .faith-faq .faq-prayer{font-family:"Cormorant Garamond",serif;font-size:19px !important;line-height:1.55 !important;font-style:italic;color:var(--ink) !important}
 .page{scroll-margin-top:96px}
 /* A QUIET WORD EACH MORNING SIGNUP (Buttondown) — side panel */
-.newsletter-tab{position:fixed;right:0;top:calc(50% - 36px);transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown);color:var(--onbrown);border:1px solid var(--tan-line);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22)}
-.newsletter-tab:hover,.newsletter-tab:focus-visible{background:var(--gold);color:#fff;outline:none}
+.newsletter-tab{position:fixed;right:0;top:calc(50% - 36px);transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;white-space:nowrap;background:#3b2f1e;color:#f7eecb;border:1px solid #c4ab72;border-right:0;border-radius:12px 0 0 12px;padding:16px 10px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1;text-align:center;box-sizing:border-box;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}
+.newsletter-tab:hover,.newsletter-tab:focus-visible{background:#7a5c14;color:#fff;outline:2px solid #c5a253;outline-offset:-2px}
 .newsletter-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .newsletter-backdrop.open{opacity:1;pointer-events:auto}
 .newsletter-panel{position:fixed;top:0;right:0;z-index:85;width:min(320px,88vw);height:100%;height:100dvh;overflow-y:auto;background:var(--surface);border-left:1px solid var(--line);box-shadow:-18px 0 44px rgba(60,45,10,.2);padding:26px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
@@ -335,13 +335,13 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .newsletter-form .btn{width:100%;min-height:44px}
 .newsletter-note{font-size:11.5px !important;margin:14px 0 0 !important;color:var(--ink3) !important}
 .newsletter-note a{color:var(--ink2)}
-@media(max-width:560px){.newsletter-tab{top:calc(50% - 44px);padding:12px 7px;font-size:12px}
-@media(max-height:520px){.newsletter-tab{padding:10px 6px;font-size:11px}}.newsletter-panel{padding-left:20px;padding-right:20px}}
+@media(max-width:560px){.newsletter-tab{top:calc(50% - 44px);padding:14px 9px;font-size:12.5px}
+@media(max-height:520px){.newsletter-tab{padding:12px 8px;font-size:12px}}.newsletter-panel{padding-left:20px;padding-right:20px}}
 @media (prefers-reduced-motion: reduce){.newsletter-panel,.newsletter-backdrop{transition:none}}
 /* TEN COMMANDMENTS — side panel on the opposite (left) edge, mirroring
    the email signup panel on the right */
-.commandments-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;background:var(--brown);color:var(--onbrown);border:1px solid var(--tan-line);border-left:0;border-radius:0 12px 12px 0;padding:14px 8px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;box-shadow:0 8px 24px rgba(60,45,10,.22)}
-.commandments-tab:hover,.commandments-tab:focus-visible{background:var(--gold);color:#fff;outline:none}
+.commandments-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;white-space:nowrap;background:#3b2f1e;color:#f7eecb;border:1px solid #c4ab72;border-left:0;border-radius:0 12px 12px 0;padding:16px 10px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1;text-align:center;box-sizing:border-box;box-shadow:0 8px 24px rgba(60,45,10,.22);cursor:pointer}
+.commandments-tab:hover,.commandments-tab:focus-visible{background:#7a5c14;color:#fff;outline:2px solid #c5a253;outline-offset:-2px}
 .commandments-backdrop{position:fixed;inset:0;z-index:75;background:rgba(20,16,5,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .commandments-backdrop.open{opacity:1;pointer-events:auto}
 .commandments-panel{position:fixed;top:0;left:0;z-index:85;width:min(360px,88vw);height:100%;height:100dvh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);box-shadow:18px 0 44px rgba(60,45,10,.2);padding:26px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
@@ -359,7 +359,7 @@ footer p{color:var(--ink2);font-size:14px;max-width:640px}
 .commandments-summary{background:var(--olive-light);border-radius:14px;padding:16px 18px;margin-top:18px}
 .commandments-summary b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .commandments-summary p{margin:6px 0 0;font-family:"Cormorant Garamond",serif;font-size:18px;line-height:1.5;font-style:italic;color:var(--ink)}
-@media(max-width:560px){.commandments-tab{padding:12px 7px;font-size:12px}.commandments-panel{padding-left:20px;padding-right:20px}}
+@media(max-width:560px){.commandments-tab{padding:14px 9px;font-size:12.5px}.commandments-panel{padding-left:20px;padding-right:20px}}
 @media (prefers-reduced-motion: reduce){.commandments-panel,.commandments-backdrop{transition:none}}
 .sola{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .sola span{font-size:12px;font-weight:800;letter-spacing:.06em;border:1px solid var(--line);padding:7px 10px;border-radius:999px;background:var(--surface)}
@@ -467,7 +467,10 @@ main .wrap.home-wide{padding-left:clamp(20px,calc(655px - 50%),35px);padding-rig
 .home-cards-pray{grid-template-columns:repeat(3,1fr)} /* 3+2 since Psalms joined Pray (Dec 26) */
 @media(max-width:1020px){.home-cards-grow,.home-cards-pray{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.home-cards-find,.home-cards-grow,.home-cards-pray{grid-template-columns:1fr}.home-group{padding-top:24px}}
-.guide-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:24px;align-items:start}
+/* Find Your Way guide: four columns on desktop (Adam, Dec 26, 2026),
+   stepping down 3 / 2 / 1 so descriptions never get cramped. */
+.guide-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin-top:24px;align-items:start}
+@media(max-width:1180px){.guide-list{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1020px){.guide-list{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.guide-list{grid-template-columns:1fr}}
 .guide-item{display:flex;align-items:center;gap:14px;padding:16px 10px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px;border-radius:8px}
@@ -822,7 +825,7 @@ section.alt.rap{background:var(--bg)}
    16px (so phones don't zoom on focus), and every button/chip/link
    keeps its 44px tap target. Side tabs live outside #home and are
    untouched, as are the 35px side margins. */
-#home .hero h1{font-size:clamp(26px,7.4vw,56px)}
+#home .hero h1{font-size:clamp(26px,7.4vw,56px);color:#2e1f0d;font-weight:700;text-shadow:0 1px 0 rgba(255,250,230,.8),0 2px 22px rgba(255,244,205,.7)} /* Dec 26: Adam — title darker, too light to see, esp. mobile */
 #home .hero p{font-size:16px}
 #home .hero .header-verse-text{font-size:19.5px}
 #home .hero-verse blockquote{font-size:18.5px}
@@ -843,12 +846,12 @@ section.alt.rap{background:var(--bg)}
 #home .votd{font-size:clamp(24px,2.9vw,31px)}
 #home .scripture-box p{font-size:19.5px}
 #home .home-cards{gap:18px;margin-top:20px}
-#home .guide-list{gap:0 28px;margin-top:20px}
+#home .guide-list{gap:0 24px;margin-top:20px}
 #home .guide-item{padding:14px 10px}
 #home .guide-item .guide-title{font-size:21px}
 #home .guide-item .guide-desc{font-size:14px}
 @media(max-width:640px){
-  #home .hero h1{font-size:clamp(26px,8vw,34px)}
+  #home .hero h1{font-size:clamp(26px,8vw,34px);color:#241703;font-weight:700;text-shadow:0 1px 0 rgba(255,250,230,.9),0 2px 18px rgba(255,244,205,.85)}
   #home .hero p{font-size:15.5px}
   #home .hero .header-verse-text{font-size:18px}
   #home>.home-block{padding:30px 0}
@@ -887,7 +890,7 @@ section.alt.rap{background:var(--bg)}
   to{opacity:.92;transform:translateY(-1%) scale(1.045)}
 }
 /* The italic half of the headline catches the same gold. */
-#home .hero h1 em{color:#ffe3ae;text-shadow:0 2px 26px rgba(255,176,66,.45)}
+#home .hero h1 em{color:#6e4706;text-shadow:0 1px 0 rgba(255,250,230,.85),0 2px 18px rgba(255,244,205,.7)}
 
 /* Scroll fade-ins. The hidden state is only ever added by the script
    (which checks reduced motion first), so no-JavaScript and
@@ -958,10 +961,10 @@ section.alt.rap{background:var(--bg)}
 #home .hero.flair-live .flair-rays{animation:flairRays 16s ease-in-out infinite alternate}
 @keyframes flairRays{from{transform:rotate(-2.2deg) translateY(0);opacity:.62}
   to{transform:rotate(2.2deg) translateY(calc(var(--flair-scroll,0px)*-.04));opacity:.95}}
-#home .hero h1 em{background:linear-gradient(100deg,#fff3d0 0%,#eebd63 32%,#fff9e6 52%,#dda53f 74%,#ffe9b8 100%);
+#home .hero h1 em{background:linear-gradient(100deg,#543503 0%,#96660d 32%,#6e4706 52%,#a87412 74%,#4a2e02 100%);
   background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;text-shadow:none;
-  filter:drop-shadow(0 2px 18px rgba(255,176,66,.38))}
+  filter:drop-shadow(0 1px 0 rgba(255,250,230,.85)) drop-shadow(0 2px 14px rgba(255,244,205,.6))}
 #home .hero.flair-live h1 em{animation:flairGoldFlow 8s ease-in-out infinite alternate}
 @keyframes flairGoldFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
 #home .hero-content{transform:translateY(calc(var(--flair-scroll,0px)*.07))}
@@ -975,14 +978,17 @@ section.alt.rap{background:var(--bg)}
   #home .pill:hover{transform:translateY(-2px);background:rgba(255,226,160,.28);border-color:rgba(255,226,160,.65)}
 }
 
-/* --- Group watermarks + drawing label rules --- */
+/* --- Group watermarks + drawing label rules ---
+   Watermarks sit 68px in from the right edge (Adam, Dec 26) so
+   they visibly clear the ~34px side tabs instead of running
+   under them; the drift only ever moves further inward. */
 #home .home-group{position:relative;overflow:clip;isolation:isolate}
 #home .home-group::before{content:attr(data-flair-word);position:absolute;z-index:-1;
-  top:-.18em;right:-.04em;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
+  top:-.18em;right:68px;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
   font-size:clamp(120px,17vw,230px);line-height:1;letter-spacing:.01em;pointer-events:none;
   color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--gold2) 30%,transparent);opacity:.55}
 #home .home-group.flair-live::before{animation:flairGhostDrift 14s ease-in-out infinite alternate}
-@keyframes flairGhostDrift{from{transform:translateX(14px)}to{transform:translateX(-14px)}}
+@keyframes flairGhostDrift{from{transform:translateX(0)}to{transform:translateX(-24px)}}
 #home .home-group .label{display:flex;align-items:center;gap:12px}
 #home .home-group .label::after{content:"";height:1px;flex:0 1 120px;
   background:linear-gradient(90deg,var(--gold2),transparent);
