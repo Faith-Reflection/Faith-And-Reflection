@@ -264,3 +264,79 @@ body.flair-on footer.flair-live::before{animation:flairGoldLineSite 9s ease-in-o
   .flair-scope .beatitude-line:hover{transform:none}
   .flair-scope button::after,.flair-scope .btn::after,.flair-scope .chip::after{display:none}
 }
+
+/* --- One button size, darker light buttons (Adam, Dec 25) ---
+   Every ordinary button on every page shares one size: 17px text,
+   54px minimum height, 13px/24px padding (16px/52px/12px/18px on
+   phones, still matched). The white/cream buttons are now a darker
+   tan with dark-brown text and a stronger border, and gold buttons
+   carrying white text use a deeper gold, so both read clearly.
+   Kept in their special shapes, by design: the vertical side tabs,
+   the round panel close buttons, the tiny header read-aloud switch,
+   the Rapture timeline dots, and the New Year candle itself. */
+body button:not(.newsletter-tab):not(.commandments-tab):not(.vf-tab):not(.prf-tab):not(.newsletter-close):not(.commandments-close):not(.vf-close):not(.prf-close):not(.rap-tl-btn):not(.tts-toggle):not(#candle),
+body .btn,body .home-feeling-chips a,body .prf-open{
+  font-size:17px;line-height:1.25;min-height:54px;padding:13px 24px}
+@media (max-width:640px){
+  body button:not(.newsletter-tab):not(.commandments-tab):not(.vf-tab):not(.prf-tab):not(.newsletter-close):not(.commandments-close):not(.vf-close):not(.prf-close):not(.rap-tl-btn):not(.tts-toggle):not(#candle),
+  body .btn,body .home-feeling-chips a,body .prf-open{
+    font-size:16px;min-height:52px;padding:12px 18px}
+}
+/* Primary/gold buttons: deeper gold under the white text. */
+body .btn.gold,body .go,body .start,body .next,body .vf-find,body .prf-find,
+body button.chip[aria-pressed="true"],body .vf-img-btn[aria-pressed="true"]{
+  background:#7a5c14;border-color:#7a5c14;color:#fff}
+body .btn.gold:hover,body .go:hover,body .start:hover,body .next:hover,
+body .vf-find:hover,body .prf-find:hover{background:#654b0f;border-color:#654b0f}
+#home .btn.gold{background:linear-gradient(110deg,#7a5c14 30%,#8a6d1f 50%,#7a5c14 70%);
+  background-size:220% 100%;background-position:90% 50%;color:#fff;border-color:#7a5c14}
+body .btn-gold{background:linear-gradient(180deg,#e3c078,#c79a3f);color:#241a0c;border-color:#c79a3f}
+/* Light buttons: darker tan, dark-brown text, stronger border. */
+body .btn.secondary,body button.secondary,body .chip,body .pf-chip,body .prf-chip,
+body .vf-chip,body .df-chips button,body .prayer-menu button,body .rap-subnav button,
+body .home-feeling-chips a,body .answer,body .fav-view,body .fav-remove,
+body .vf-fav-view,body .vf-fav-remove,body .vf-ctx-btn,body .vf-img-btn,
+body .prf-open,body .prf-more button{
+  background:#e6d3a3;color:#2a2113;border:2px solid #8a6d1f}
+body .btn.secondary:hover,body button.secondary:hover,body .chip:hover,
+body .pf-chip:hover,body .prf-chip:hover,body .vf-chip:hover,
+body .df-chips button:hover,body .prayer-menu button:hover,
+body .rap-subnav button:hover,body .home-feeling-chips a:hover,
+body .answer:hover,body .fav-view:hover,body .fav-remove:hover,
+body .vf-fav-view:hover,body .vf-fav-remove:hover,body .vf-ctx-btn:hover,
+body .vf-img-btn:hover,body .prf-open:hover,body .prf-more button:hover{
+  background:#d9bf82;color:#241a0c;border-color:#7a5c14}
+/* Selected tabs/chips stay tan with dark-brown names, a shade deeper. */
+body .chip.active,body .prayer-menu button.active,body .rap-subnav button.active{
+  background:#d9c48f;color:#2a2113;border:2px solid #7a5c14;
+  box-shadow:inset 0 0 0 1px rgba(122,92,20,.35)}
+/* Christmas at Midnight is a dark page in both modes: its ghost and
+   candle buttons darken behind their cream text instead. */
+body .btn-ghost,body .candle-btn{
+  background:rgba(7,13,31,.72);color:#f7ead0;border:2px solid #e8c476}
+body .btn-ghost:hover,body .candle-btn:hover{background:rgba(7,13,31,.88);color:#fff}
+/* A clear focus ring on every standard button. */
+body button:not(.newsletter-tab):not(.commandments-tab):not(.vf-tab):not(.prf-tab):focus-visible,
+body .btn:focus-visible,body .home-feeling-chips a:focus-visible{
+  outline:3px solid #7a5c14;outline-offset:2px}
+@media (prefers-color-scheme:dark){
+  body .btn.secondary,body button.secondary,body .chip,body .pf-chip,body .prf-chip,
+  body .vf-chip,body .df-chips button,body .prayer-menu button,body .rap-subnav button,
+  body .home-feeling-chips a,body .answer,body .fav-view,body .fav-remove,
+  body .vf-fav-view,body .vf-fav-remove,body .vf-ctx-btn,body .vf-img-btn,
+  body .prf-open,body .prf-more button{
+    background:#45371c;color:#f7eecb;border-color:#c5a253}
+  body .btn.secondary:hover,body button.secondary:hover,body .chip:hover,
+  body .pf-chip:hover,body .prf-chip:hover,body .vf-chip:hover,
+  body .df-chips button:hover,body .prayer-menu button:hover,
+  body .rap-subnav button:hover,body .home-feeling-chips a:hover,
+  body .answer:hover,body .fav-view:hover,body .fav-remove:hover,
+  body .vf-fav-view:hover,body .vf-fav-remove:hover,body .vf-ctx-btn:hover,
+  body .vf-img-btn:hover,body .prf-open:hover,body .prf-more button:hover{
+    background:#55431f;color:#fff;border-color:#e8c87a}
+  body .chip.active,body .prayer-menu button.active,body .rap-subnav button.active{
+    background:#d9c48f;color:#2a2113;border-color:#e8c87a}
+  body button:not(.newsletter-tab):not(.commandments-tab):not(.vf-tab):not(.prf-tab):focus-visible,
+  body .btn:focus-visible,body .home-feeling-chips a:focus-visible{
+    outline-color:#e8c87a}
+}

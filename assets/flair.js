@@ -34,7 +34,10 @@
     'longest-night': 'Longest Night', 'prayers': 'Prayers',
     'verse-finder': 'Verse Finder', 'trivia': 'Trivia',
     'reading-plan': 'Reading Plan', 'verse-trainer': 'Memorize',
-    'prayer-journal': 'Journal', 'verse-card': 'Verse Card'
+    'prayer-journal': 'Journal', 'verse-card': 'Verse Card',
+    'easter': 'He Is Risen',
+    'names-of-god': 'His Names', 'parables': 'Parables',
+    'psalms': 'Psalms', 'family-devotion': 'Family'
   };
   var fileWord = FILE_WORDS[(location.pathname.split('/').pop() || '')
     .replace(/\.html$/, '')];

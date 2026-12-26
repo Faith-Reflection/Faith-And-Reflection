@@ -463,9 +463,9 @@ main .wrap.home-wide{padding-left:clamp(20px,calc(655px - 50%),35px);padding-rig
 .home-cards>.card>p:last-child{margin-top:auto;padding-top:14px}
 .home-cards-find{grid-template-columns:1fr 1fr}
 .home-cards-find>.devotion-finder{grid-column:1/-1}
-.home-cards-grow{grid-template-columns:repeat(3,1fr)}
-.home-cards-pray{grid-template-columns:1fr 1fr}
-@media(max-width:1020px){.home-cards-grow{grid-template-columns:1fr 1fr}}
+.home-cards-grow{grid-template-columns:repeat(3,1fr)} /* 3+3 since Family Devotion joined Grow (Dec 26) */
+.home-cards-pray{grid-template-columns:repeat(3,1fr)} /* 3+2 since Psalms joined Pray (Dec 26) */
+@media(max-width:1020px){.home-cards-grow,.home-cards-pray{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.home-cards-find,.home-cards-grow,.home-cards-pray{grid-template-columns:1fr}.home-group{padding-top:24px}}
 .guide-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:24px;align-items:start}
 @media(max-width:1020px){.guide-list{grid-template-columns:1fr 1fr}}
