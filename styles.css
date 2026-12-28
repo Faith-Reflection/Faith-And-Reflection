@@ -1214,3 +1214,35 @@ section.alt.rap{background:var(--bg)}
   #home .guide-item::before{display:none}
   #home .home-cards>.card h2{transition:none}
 }
+
+/* BATCHED Dec 26, 2026 evening (Adam: "Batch a fix for both in the
+   Muse copy, don't push yet") — NOT LIVE until Adam says push, or
+   the authorized Dec 28 New Year swap carries it live with the
+   homepage (see cron amendment). Two fixes:
+   1) Grow has 10 cards in 3 desktop columns, so Family Devotion sat
+      alone at the left of the last row. Centre that lone 10th card
+      in the middle column so the row looks intentional. Tablet
+      (2 columns, 10 = even) and phone (1 column) need no change.
+   2) "God's love." gold gradient was still soft against the pale
+      hills (lightest stop #a87412, weight 500). Deepened every stop
+      to dark bronze-brown-gold and raised weight to 700, with a
+      stronger cream halo; phone size gets an even darker gradient.
+      Readability first, living-gold character kept. */
+@media(min-width:1021px){
+  #home .home-cards-grow>.card:nth-child(10):last-child{grid-column:2}
+}
+#home .hero h1 em{font-weight:700;
+  background:linear-gradient(100deg,#2a1801 0%,#5c3a02 32%,#3d2702 52%,#6b4505 74%,#211200 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 1px 0 rgba(255,250,230,.95)) drop-shadow(0 2px 16px rgba(255,244,205,.8))}
+@media(max-width:640px){
+  #home .hero h1 em{font-weight:700;
+    background:linear-gradient(100deg,#1d1000 0%,#472b01 32%,#2a1801 52%,#543503 74%,#170c00 100%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(255,250,230,1)) drop-shadow(0 2px 18px rgba(255,244,205,.95))}
+}
+@media print{
+  #home .hero h1 em{background:none;-webkit-text-fill-color:currentColor;color:inherit;filter:none}
+}
