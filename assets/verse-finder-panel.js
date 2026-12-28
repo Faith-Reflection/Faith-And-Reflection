@@ -28,6 +28,7 @@ style.textContent=
 '.vf-form input:focus{outline:2px solid var(--gold2,#b8862b);outline-offset:2px}'+
 '.vf-find{width:100%;min-height:44px;border-radius:999px;border:1px solid #7a5c14;background:#7a5c14;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}'+
 '.vf-find:hover,.vf-find:focus-visible{outline:2px solid var(--gold2,#b8862b);outline-offset:2px}'+
+'.vf-voice-note{font-size:12.5px;font-weight:400;margin-top:10px}'+
 '.vf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}'+
 '.vf-chip{border-radius:999px;border:1px solid var(--line,#e3d5bd);background:var(--tan,#f0e4cf);color:var(--tan-ink,#2a2113);padding:7px 13px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}'+
 '.vf-result{margin-top:18px}'+
@@ -82,7 +83,10 @@ panel.innerHTML=
 '<form class="vf-form" id="verseFinderForm">'+
 '<label for="verseFinderFeeling">How are you feeling?</label>'+
 '<input id="verseFinderFeeling" type="text" placeholder="quiet and hopeful tonight…" autocomplete="off">'+
-'<button class="vf-find" type="submit">Find a verse</button></form>'+
+'<button class="vf-find" type="submit">Find a verse</button>'+
+'<button class="vf-ctx-btn" type="button" id="verseFinderVoice" aria-pressed="false" disabled>🎙 Say how you feel</button>'+
+'<span class="vf-action-status" id="verseFinderVoiceStatus" aria-live="polite"></span></form>'+
+'<p class="vf-voice-note">Prefer to speak? Your browser handles the listening; Faith and Reflection doesn’t record or upload your voice. Some browsers send speech to their own service to turn it into words.</p>'+
 '<div class="vf-chips" aria-label="Examples">'+
 '<button class="vf-chip" type="button">heartbroken</button>'+
 '<button class="vf-chip" type="button">quiet and hopeful</button>'+
@@ -137,11 +141,13 @@ function openPanel(opener){lastOpener=opener||tab;
   document.body.style.overflow='hidden';
   window.setTimeout(function(){input.focus();},300);
   ensureEngine();
+  wireVoice();
   ensureFavorites().then(renderFavorites).catch(function(){
     favoritesBox.innerHTML='<p class="vf-favorites-note">Favorites could not load in this browser.</p>';
   });
 }
 function closePanel(){
+  if(voice&&voice.isListening())voice.stop();
   if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
   if(!panel.classList.contains('open'))return;
   panel.classList.remove('open');backdrop.classList.remove('open');
@@ -213,6 +219,52 @@ function ensureImage(){
   });
   imageLoading.catch(function(){imageLoading=null;});
   return imageLoading;
+}
+/* By voice: shared speech-recognition wiring, lazy-loaded on
+   first open like the engine. Spoken words fill the box and run
+   this same search — crisis help included. Where recognition
+   isn't offered the button rests disabled and typing is
+   unchanged. */
+var voiceLoading=null,voice=null,voiceWired=false;
+function ensureVoice(){
+  if(window.VerseFinderVoice)return Promise.resolve(window.VerseFinderVoice);
+  if(voiceLoading)return voiceLoading;
+  voiceLoading=new Promise(function(resolve,reject){
+    var sc=document.createElement('script');
+    sc.src='assets/verse-finder-voice.js';
+    sc.onload=function(){resolve(window.VerseFinderVoice);};
+    sc.onerror=function(){
+      var sc2=document.createElement('script');
+      sc2.src='/assets/verse-finder-voice.js';
+      sc2.onload=function(){resolve(window.VerseFinderVoice);};
+      sc2.onerror=reject;
+      document.head.appendChild(sc2);
+    };
+    document.head.appendChild(sc);
+  });
+  voiceLoading.catch(function(){voiceLoading=null;});
+  return voiceLoading;
+}
+function wireVoice(){
+  if(voiceWired)return;
+  voiceWired=true;
+  ensureVoice().then(function(mod){
+    voice=mod.wire({
+      button:panel.querySelector('#verseFinderVoice'),
+      status:panel.querySelector('#verseFinderVoiceStatus'),
+      input:input,
+      onStart:function(){
+        if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
+      },
+      onTranscript:function(){find();}
+    });
+  }).catch(function(){
+    var btn=panel.querySelector('#verseFinderVoice');
+    if(btn)btn.disabled=true;
+    var st=panel.querySelector('#verseFinderVoiceStatus');
+    if(st)st.textContent=
+      "Voice search isn't available in this browser — typing works just the same.";
+  });
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var currentRef="",currentText="",currentFeeling="";
@@ -317,6 +369,7 @@ function crisisHelp(q){
 }
 function find(){
   var q=input.value.trim();if(!q)return;
+  if(voice&&voice.isListening())voice.stop();
   if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
   result.innerHTML=crisisHelp(q)+'<p>Searching the whole Bible…</p>';
   ensureEngine().then(function(){

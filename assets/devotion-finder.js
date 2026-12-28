@@ -4,7 +4,11 @@
    boosted x3, titles x2. Searches Adam's 90 devotions from
    assets/data.js (window.FAITH_DATA.devotions; texts unchanged).
    Batched in the Muse copy Dec 24, 2026 with Prayer Finder — not
-   pushed until Adam asks. Copyright (c) 2026 Adam Rose. */
+   pushed until Adam asks. Dec 28, 2026 (roadmap 7, batched, not
+   pushed): PHRASES teaches one everyday phrasing per devotion
+   (90 new, no repeats) — an exact phrase match earns a strong
+   boost on top of the word points, so plain-word searches rank
+   exactly as before. Copyright (c) 2026 Adam Rose. */
 (function(){
 "use strict";
 var KEYWORDS = {
@@ -99,6 +103,102 @@ var KEYWORDS = {
  "Let Perseverance Finish": "trials perseverance maturity testing suffering grow",
  "The Knock at the Door": "knock door open jesus invite close distant"
 };
+/* Everyday phrasings (roadmap 7): how someone might actually type
+   it, one per devotion, hand-taught. Keep in exact sync with the
+   Python program — its build.py reads KEYWORDS and PHRASES from
+   this file, so the two can never drift apart. */
+var PHRASES = {
+ "The Shepherd Who Stays Close": ["i feel alone in this"],
+ "Be Still, and Know": ["my mind won't slow down"],
+ "Do Not Fear, I Am With You": ["i'm scared of what comes next"],
+ "The Peace That Guards": ["my thoughts won't stop racing"],
+ "Rest for the Weary": ["i'm worn out from carrying this"],
+ "New Every Morning": ["i need a fresh start today"],
+ "Trust With All Your Heart": ["i don't know which way to turn"],
+ "His Peace, Left With You": ["i need peace in my heart"],
+ "Working All Things Together": ["why is this happening to me"],
+ "The Keeper Who Does Not Sleep": ["i can't sleep at night"],
+ "Strong and Courageous": ["starting something new and i'm nervous"],
+ "What the Lord Requires": ["i want to do what's right"],
+ "Not Fear, but Power and Love": ["i feel too timid to speak up"],
+ "Under His Wings": ["i don't feel safe right now"],
+ "Wait Upon the Lord": ["i'm tired of waiting for an answer"],
+ "Plans to Give You Hope": ["i don't know what my future holds"],
+ "Grace Is Enough": ["i don't feel like i'm enough"],
+ "Remain in Me": ["god feels far away from me"],
+ "Rejoice in the Lord Always": ["i need a reason to smile today"],
+ "Seek First the Kingdom": ["i'm worried about money and bills"],
+ "The Lord Is My Light": ["everything feels dark around me"],
+ "Forgive as You Were Forgiven": ["i can't let go of what they did"],
+ "Give Thanks in All Circumstances": ["i want to be thankful even now"],
+ "In Humility, Value Others": ["i keep putting myself first"],
+ "Strength for Every Season": ["i need strength to get through today"],
+ "The Fruit of the Spirit": ["i keep losing my temper"],
+ "A Lamp for My Feet": ["show me the next step"],
+ "Loved First": ["i don't feel loved by anyone"],
+ "Come Near to God": ["i want to come back to god"],
+ "The God of Hope": ["i've lost hope that things will change"],
+ "The Lord Will Fight for You": ["i can't fight this battle myself"],
+ "Walk by Faith, Not by Sight": ["i can't see how this will work out"],
+ "My Soul Finds Rest in God": ["my soul feels restless tonight"],
+ "A Fortified Tower": ["i need somewhere safe to run"],
+ "Cast Your Cares on Him": ["a friend let me down"],
+ "Do Everything in Love": ["help me be kind at work"],
+ "His Love Endures Forever": ["does god still love me"],
+ "Delight Yourself in the Lord": ["my heart longs for something more"],
+ "A Cheerful Heart": ["i could use a good laugh"],
+ "God Is at Work in You": ["is god still working on me"],
+ "Do Not Grow Weary": ["i want to quit doing good"],
+ "Close to the Brokenhearted": ["my heart is broken in pieces"],
+ "The Good Shepherd": ["i feel like a lost sheep"],
+ "Your Father Knows": ["i don't know how my needs will be met"],
+ "Always Pray, and Not Give Up": ["my prayers feel unanswered"],
+ "God Is Faithful in Temptation": ["i keep giving in to temptation"],
+ "Be Strong in the Lord": ["i feel weak in this spiritual battle"],
+ "Let Your Light Shine": ["how can i shine for jesus"],
+ "Walk in the Way of Love": ["help me love people like jesus"],
+ "God So Loved the World": ["does god love the whole world"],
+ "Jesus Wept": ["i lost someone i love"],
+ "Making Everything New": ["will god make this broken world new"],
+ "A Place Prepared for You": ["what will heaven be like"],
+ "Watch and Pray": ["my spirit is willing but i'm weak"],
+ "The Word Became Flesh": ["what does christmas really mean"],
+ "Immanuel, God With Us": ["is god really with us"],
+ "The Prince of Peace": ["we need peace this christmas"],
+ "By His Wounds We Are Healed": ["i'm hurting and need healing"],
+ "He Has Risen": ["did jesus really rise again"],
+ "The Advocate Who Teaches": ["i need the holy spirit to teach me"],
+ "Hope, Spoken to a Heavy Soul": ["my soul feels heavy and down"],
+ "When Flesh and Heart Fail": ["my body is failing me"],
+ "Through the Waters, Not Alone": ["i'm going through deep waters"],
+ "He Delights in You With Singing": ["i feel ashamed of who i am"],
+ "Blessed Are Those Who Mourn": ["i'm mourning and need comfort"],
+ "While He Was Still Far Off": ["i've wandered too far from god"],
+ "Nothing Can Separate Us": ["can anything separate me from god's love"],
+ "Never Will I Leave You": ["i feel abandoned and forgotten"],
+ "He Cares for You": ["does god care what i'm going through"],
+ "Fearfully and Wonderfully Made": ["i don't like how i was made"],
+ "What God Meant for Good": ["my family hurt me deeply"],
+ "He Goes Before You": ["i'm facing a big change ahead"],
+ "After the Night of Weeping": ["i cried all night long"],
+ "A Heart of Wisdom": ["teach me to use my days well"],
+ "In Its Own Season": ["is this just a season i'm in"],
+ "Strength Given to the Weary": ["i have no strength left"],
+ "Rooted by the Water": ["i feel dry and worn down"],
+ "Though I Sit in Darkness": ["i fell and can't get back up"],
+ "Yet I Will Rejoice": ["everything feels empty right now"],
+ "Enough for Today": ["i'm worried about tomorrow"],
+ "When It Cannot Be Done": ["this feels impossible for me"],
+ "Peace in the Middle of Trouble": ["i need peace in this trouble"],
+ "Power for an Ordinary Witness": ["i'm too shy to talk about jesus"],
+ "Joyful, Patient, Faithful": ["help me stay patient in hard times"],
+ "Renewed Day by Day": ["i feel like i'm wasting away"],
+ "More Than We Ask or Imagine": ["i'm praying for something big"],
+ "Strength to Endure with Patience": ["this trial has gone on so long"],
+ "Sure of What We Cannot See": ["i have doubts about my faith"],
+ "Let Perseverance Finish": ["why do trials make us grow"],
+ "The Knock at the Door": ["jesus is knocking at my door"]
+};
 function devotions(){
   var list = (typeof window!=="undefined" && window.FAITH_DATA &&
     window.FAITH_DATA.devotions) || [];
@@ -139,6 +239,24 @@ function index(){
     doc.forEach(function(w){ if(!seen[w]){seen[w]=1;_df[w]=(_df[w]||0)+1;} });
   });
 }
+/* Phrase match: punctuation, curly apostrophes and a dropped
+   opening "I / I'm / I've / my" still count ("can't sleep at
+   night" finds "i can't sleep at night"). */
+function normalizePhrase(t){
+  return " "+String(t||"").toLowerCase().replace(/[\u2018\u2019]/g,"'")
+    .replace(/[^a-z0-9']+/g," ").replace(/\s+/g," ").trim()+" ";
+}
+function phraseMatches(feeling,title){
+  var q=normalizePhrase(feeling), list=PHRASES[title]||[];
+  for(var i=0;i<list.length;i++){
+    var p=normalizePhrase(list[i]).trim();
+    if(q.indexOf(" "+p+" ")>-1) return true;
+    var core=p.replace(/^(?:i'm|i've|i|my) /,"");
+    if(core!==p&&q.indexOf(" "+core+" ")>-1) return true;
+  }
+  return false;
+}
+var PHRASE_BOOST=18;
 function findDevotions(feeling){
   index();
   var q=words(feeling), list=_list;
@@ -148,6 +266,7 @@ function findDevotions(feeling){
     q.forEach(function(w){
       if(counts[w]) score+=(1+Math.log(counts[w]))*Math.log(1+list.length/(1+(_df[w]||0)));
     });
+    if(phraseMatches(feeling,d.title)) score+=PHRASE_BOOST;
     return {devotion:d,index:i,score:score};
   }).filter(function(r){return r.score>0;})
     .sort(function(a,b){return b.score-a.score||a.index-b.index;});
@@ -265,8 +384,19 @@ function init(){
   if(t) wire(t,false);
   var h=document.getElementById("homeDevotionFinder");
   if(h) wire(h,true);
+  /* Search Everything links here as ?devotion=<title>#today so a
+     devotion result opens that devotion, not just today's. */
+  try{
+    var wanted=new URLSearchParams(window.location.search).get("devotion");
+    if(wanted&&t){
+      var ti=t.querySelector("input");
+      if(ti)ti.value=wanted;
+      t.dispatchEvent(new CustomEvent("df:search",{detail:wanted}));
+    }
+  }catch(e){}
 }
-var api={KEYWORDS:KEYWORDS,devotions:devotions,findDevotions:findDevotions,
+var api={KEYWORDS:KEYWORDS,PHRASES:PHRASES,PHRASE_BOOST:PHRASE_BOOST,
+  phraseMatches:phraseMatches,normalizePhrase:normalizePhrase,devotions:devotions,findDevotions:findDevotions,
   crisisIntent:crisisIntent,crisisHelpHTML:crisisHelpHTML};
 if(typeof window!=="undefined"){
   window.DevotionFinder=api;

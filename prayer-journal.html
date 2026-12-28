@@ -3,18 +3,18 @@
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <title>Prayer Journal — Private Prayers, Answered Prayers &amp; Gratitude | Faith and Reflection</title>
-<meta name="description" content="Keep a quiet, private prayer journal at Faith and Reflection: write prayers, mark them answered with a note on how God answered, and keep a gratitude list. Entries stay only in your browser — no account, nothing sent anywhere. Export a copy to keep it safe."/>
+<meta name="description" content="Keep a quiet, private prayer journal at Faith and Reflection: write prayers, look back on answered prayers, follow a weekly reflection prompt, keep a gratitude list, and turn on an optional once-a-week reminder on this page. Entries stay only in your browser — no account, nothing sent anywhere."/>
 <meta name="author" content="Adam Rose"/><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
 <link rel="canonical" href="https://faithandreflection.com/prayer-journal.html"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Faith and Reflection"/><meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="Prayer Journal — Private Prayers and Gratitude"/>
-<meta property="og:description" content="Write prayers, mark them answered, and keep a gratitude list. Private — your journal stays only in your browser, with export to keep a copy safe."/>
+<meta property="og:title" content="Prayer Journal — Private Prayers, Answered Prayers and a Weekly Reflection"/>
+<meta property="og:description" content="Write prayers, look back on how God answered them, and take up a new reflection prompt each week, with an optional gentle weekly reminder on this page only — no email, no push. Private — your journal stays only in your browser, with export to keep a copy safe."/>
 <meta property="og:url" content="https://faithandreflection.com/prayer-journal.html"/>
 <meta property="og:image" content="https://faithandreflection.com/assets/hero.webp"/><meta property="og:image:alt" content="Golden sunrise over rolling green hills with a stone path leading toward the light"/>
-<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Prayer Journal — Private Prayers and Gratitude"/>
-<meta name="twitter:description" content="Write prayers, mark them answered, and keep a gratitude list. Private — your journal stays only in your browser, with export to keep a copy safe."/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Prayer Journal — Answered Prayers and a Weekly Reflection"/>
+<meta name="twitter:description" content="Write prayers, look back on answered prayers, reflect with a new prompt each week, and opt in to a gentle once-a-week reminder on this page. Private — your journal stays only in your browser."/>
 <meta name="twitter:image" content="https://faithandreflection.com/assets/hero.webp"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://faithandreflection.com/prayer-journal.html", "url": "https://faithandreflection.com/prayer-journal.html", "name": "Prayer Journal — Private Prayers and Gratitude", "description": "A quiet, private prayer journal at Faith and Reflection: write a prayer, mark it answered when God answers with a note on how, and keep a gratitude list alongside. Entries are saved only in your browser on your device, with export (.md, .txt, .json) and import to keep a copy safe.", "isPartOf": {"@type": "WebSite", "name": "Faith and Reflection", "url": "https://faithandreflection.com/"}, "author": {"@type": "Person", "name": "Adam Rose"}, "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://faithandreflection.com/"}, {"@type": "ListItem", "position": 2, "name": "Prayer Journal", "item": "https://faithandreflection.com/prayer-journal.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://faithandreflection.com/prayer-journal.html", "url": "https://faithandreflection.com/prayer-journal.html", "name": "Prayer Journal — Private Prayers, Answered Prayers and a Weekly Reflection", "description": "A quiet, private prayer journal at Faith and Reflection: write a prayer, mark it answered when God answers with a note on how, look back on answered prayers most recent first, take up a weekly reflection prompt that changes each Monday, keep a gratitude list alongside, and optionally turn on a gentle once-a-week reminder that appears only on this page when you visit — no email, no push notification. Entries are saved only in your browser on your device, with export (.md, .txt, .json) and import to keep a copy safe.", "isPartOf": {"@type": "WebSite", "name": "Faith and Reflection", "url": "https://faithandreflection.com/"}, "author": {"@type": "Person", "name": "Adam Rose"}, "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://faithandreflection.com/"}, {"@type": "ListItem", "position": 2, "name": "Prayer Journal", "item": "https://faithandreflection.com/prayer-journal.html"}]}]}</script>
 <style>
 :root{--cream:#fcfaf6;--ink:#3b2d1e;--brown:#5a4632;--gold:#b8862b;--tan:#f0e4cf;--card:#fffdf8;--line:#e3d5bd}
 @media(prefers-color-scheme:dark){:root{--cream:#17130c;--ink:#f2e8d5;--brown:#d8c3a0;--card:#211a10;--tan:#332817;--line:#4a3a24}}
@@ -25,6 +25,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;text-align:center;margin:.2em
 .lede{text-align:center;color:var(--brown);font-size:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin:24px 0;box-shadow:0 4px 24px rgba(90,70,50,.08)}
 .privacy{border-left:5px solid var(--gold)}
+.nudge{border:2px solid var(--gold)}
 button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--gold);padding:10px 22px;background:var(--gold);color:#fff;min-height:52px;font-size:17px}
 button.secondary,button.chip{background:var(--tan);color:var(--brown);border-color:var(--line)}
 button.chip[aria-pressed="true"]{background:var(--gold);color:#fff;border-color:var(--gold)}
@@ -44,6 +45,7 @@ summary{cursor:pointer;font-size:18px;min-height:44px}
 nav.pages{text-align:center;line-height:2.2}nav.pages a{margin:0 10px;color:var(--brown)}
 [hidden]{display:none!important}
 </style><link rel="stylesheet" href="assets/flair.css">
+<script src="assets/comfort.js"></script>
 </head><body>
 <header><a href="/">Faith and Reflection</a><p>Rest in God’s love</p></header>
 <main>
@@ -51,6 +53,29 @@ nav.pages{text-align:center;line-height:2.2}nav.pages a{margin:0 10px;color:var(
 <h1>Prayer Journal</h1>
 <p class="lede">“In everything, by prayer and petition with thanksgiving, let your requests be made known to God.” — Philippians 4:6</p>
 <section class="card privacy" aria-label="Privacy"><p style="margin:0"><strong>Private:</strong> your journal is saved only in this browser on this device. There is no account and nothing is sent to Faith and Reflection. Export a copy to keep it safe — clearing browser data can erase it.</p></section>
+<section class="card nudge" id="nudgeCard" aria-label="A gentle weekly reminder" hidden>
+<h2 id="nudgeTitle">A gentle weekly reminder?</h2>
+<p id="nudgeText">If you turn this on, this page — only when you visit it, and only once a week or more after your last visit — will quietly ask if you would like to write. No email, no push notification, no account: the choice and the dates stay only in this browser on this device, and you can snooze it or turn it off any time.</p>
+<div class="row">
+<button id="nudgeOn" type="button">Turn on the weekly reminder</button>
+<button class="secondary" id="nudgeWrite" type="button" hidden>Write now</button>
+<button class="secondary" id="nudgeSnooze" type="button" hidden>Snooze a week</button>
+<button class="secondary" id="nudgeDismiss" type="button">Not now</button>
+<button class="secondary" id="nudgeOff" type="button" hidden>Turn it off</button>
+</div>
+<p class="sub" id="nudgeStatus" aria-live="polite"></p>
+<noscript><style>#nudgeCard{display:block!important}#nudgeOn,#nudgeDismiss{display:none}</style><p>The optional weekly reminder needs JavaScript and lives only in your browser; without it, this journal simply waits here whenever you come. Nothing is emailed or pushed either way.</p></noscript>
+</section>
+<section class="card" aria-label="This week's reflection">
+<h2>This Week’s Reflection</h2>
+<p id="promptWeek" class="sub"></p>
+<h3 id="promptTitle"></h3>
+<p id="promptText" class="verse"></p>
+<p><button class="secondary" id="promptWrite" type="button">Write about this</button></p>
+<p class="sub">A new reflection prompt each Monday — the same prompt for everyone that week, chosen only from the date. What you write stays only in this browser on this device.</p>
+<noscript><p>One example prompt: <strong>Look back</strong> — read one answered prayer from your journal. What does it teach you about how God has cared for you? With JavaScript on, this card shows the prompt for the current week, a new one each Monday.</p>
+<style>#promptWrite{display:none}</style></noscript>
+</section>
 <section class="card" aria-label="Write in your journal">
 <div class="chips" role="group" aria-label="Entry kind">
 <button id="kindPrayer" class="chip" type="button" aria-pressed="true">A prayer</button>
@@ -79,6 +104,15 @@ nav.pages{text-align:center;line-height:2.2}nav.pages a{margin:0 10px;color:var(
 <div id="list" aria-live="polite"></div>
 <noscript><p>With JavaScript on, your entries appear here — still praying, answered, and gratitude — and you can search them. Nothing you write leaves this device.</p>
 <style>[data-filter],#search,label[for=search]{display:none}</style></noscript>
+</section>
+<section class="card" aria-label="Answered prayers">
+<h2>Answered Prayers — Look Back</h2>
+<p id="answeredSummary" aria-live="polite"></p>
+<div id="answeredList"></div>
+<p><button class="secondary" id="answeredSeeAll" type="button">See all answered prayers</button></p>
+<p class="sub">This view gathers only the answered prayers saved in this browser on this device — nothing is sent to Faith and Reflection.</p>
+<noscript><p>With JavaScript on, your answered prayers gather here, most recent first — the prayer as you prayed it and how God answered, in your own words — so you can look back and remember.</p>
+<style>#answeredSeeAll{display:none}</style></noscript>
 </section>
 <section class="card">
 <h2>Keep a copy</h2>
@@ -115,6 +149,7 @@ document.getElementById("add").onclick=function(){
   if(!save(entries)){msg("This browser would not save it — export is not possible until storage is allowed.");return}
   document.getElementById("title").value="";document.getElementById("body").value="";
   msg(kind==="gratitude"?"Added to your gratitude list.":"Added. We'll keep praying.");render();
+  saveNudge(nudgeWrote(loadNudge(),today()));renderNudge();
 };
 document.querySelectorAll("[data-filter]").forEach(function(b){b.onclick=function(){
   filter=b.getAttribute("data-filter");
@@ -130,6 +165,7 @@ function visible(e){
 }
 function render(){
   var entries=load(), list=document.getElementById("list");
+  renderAnswered(entries);
   var open=entries.filter(function(e){return e.kind==="prayer"&&!e.answered}).length;
   var ans=entries.filter(function(e){return e.answered}).length;
   var grat=entries.filter(function(e){return e.kind==="gratitude"}).length;
@@ -189,10 +225,186 @@ document.getElementById("importFile").addEventListener("change",function(ev){
     save(entries);msg("Imported "+added+" entries.");render();
   }).catch(function(){msg("That file could not be read as a prayer journal export.")});
 });
+/* Weekly reflection prompt: 53 original prompts, a new one each Monday,
+   the same for everyone that week, chosen only from the date — enough for
+   a full year of weeks with no repeat. Mirrors prayer_journal.py. */
+var WEEKLY_PROMPTS=[["Look back", "Read one answered prayer from your journal. What does it teach you about how God has cared for you?"], ["Still waiting", "Name one prayer you are still waiting on. What would trusting God with the timing look like this week?"], ["Small mercies", "Write down three small mercies from the last seven days that you might otherwise have walked past."], ["For someone else", "Who has been on your heart lately? Pray for them by name, and write what you asked."], ["A hard thing", "Bring one hard thing to God plainly, without dressing it up. What do you most need from Him in it?"], ["Gratitude for people", "Thank God for one person who has quietly helped you. What did their kindness make possible?"], ["Forgiveness", "Is there someone you need to forgive, or ask forgiveness from? Write the first honest sentence of that prayer."], ["Rest", "Where have you been carrying more than you were meant to carry? Ask God for rest, and note one thing you can lay down."], ["Provision", "Look back at a time God provided when you did not see how. How does remembering it steady you now?"], ["Courage", "What is one brave, right thing in front of you this week? Ask God for courage and write the first small step."], ["Grief and comfort", "Name a loss you still feel. Tell God honestly what you miss, and ask Him to comfort you in it."], ["Joy noticed", "What brought you real joy recently, however small? Thank God for it in writing so you remember."], ["Guidance", "What decision are you turning over? Write what you know, what you do not know, and ask God for wisdom."], ["Family", "Pray for your family one person at a time. Write one specific hope for each of them."], ["Health", "Bring your body and health to God as they are today. What care, healing, or patience do you need?"], ["Work of your hands", "Ask God to bless the work in front of you this week — paid or unpaid, seen or unseen. What would faithfulness look like?"], ["A verse to keep", "Choose one verse that has stayed with you. Write why it matters and where you need it this week."], ["Confession", "Is there something you have been avoiding bringing to God? Write it plainly and ask for His mercy."], ["Patience", "Where is God asking you to be patient right now? What might He be growing in you while you wait?"], ["Neighbors", "Pray for the people who live near you, even the ones you barely know. What good do you wish for them?"], ["Money and trust", "Bring your finances to God honestly — the worries and the thanks. What would contentment look like this month?"], ["Answered differently", "Think of a prayer God answered differently than you asked. Looking back, what good came from His way?"], ["Loneliness", "If you have felt alone lately, tell God so. Who might He be putting in your path, and how could you reach out?"], ["Thankful for the ordinary", "Thank God for one ordinary thing you use every day and rarely notice. What does it make possible?"], ["Hope ahead", "What are you hoping for in the season ahead? Write it down and ask God to shape the hope as He wills."], ["Peace in trouble", "What trouble keeps coming to mind at night? Hand it to God in writing, one worry at a time."], ["Someone who hurt you", "Pray, as honestly as you can, for someone who has hurt you. You do not have to feel it all at once — start with one sentence."], ["God's nearness", "When did you last sense God near? Write what was happening, and thank Him for it."], ["Children and young people", "Pray for a child or young person you know. What do you hope God grows in them?"], ["Strength for today", "What does today require of you? Ask God for exactly the strength for today — no more, no less."], ["A door opened", "Look back at a door God opened that you did not expect. How did it change your path?"], ["Habits of the heart", "What small habit would draw you closer to God this week? Write it down and ask for help keeping it."], ["Thankful in the valley", "Even in a hard season, is there one thing you can thank God for? Write it without pretending the hard part is easy."], ["Wisdom with words", "Think of a conversation ahead of you. Ask God for words that are true and kind, and write what you hope to say."], ["The people who serve", "Thank God for people who serve quietly — in church, in town, at home. Pray for one of them by name."], ["Letting go", "What are you holding too tightly? Write what it would mean to open your hands and trust God with it."], ["A prayer for your town", "Pray for your town or neighborhood: its families, its workers, its hurting people. What good do you ask for it?"], ["Remembering rescue", "Recall a time God brought you through something you thought would undo you. Write the story in a few lines."], ["New beginnings", "Is something new beginning, or needing to begin? Ask God to bless the first step."], ["Quiet", "Sit quietly for a few minutes before writing. What surfaced? Bring that to God first."], ["For those who grieve", "Who do you know who is grieving? Pray for their comfort, and write one way you could be present to them."], ["Faith when it is hard to believe", "Where is faith hardest right now? Tell God plainly, and ask Him to help your unbelief."], ["Thankful for Scripture", "Thank God for His Word. Which passage has fed you most, and what did it give you?"], ["Making amends", "Is there an apology or an amends you owe? Write what you would say, and ask God for the right moment."], ["Protection", "Ask God's protection over the people you love and the road ahead of you this week. Name them."], ["Contentment", "What do you already have that is enough? Write a short list and thank God for each item."], ["A long prayer", "Which prayer have you prayed the longest? Write it again today, and note how you have changed while praying it."], ["Kindness to give", "Who could use a kindness from you this week? Ask God to show you, and write the plan."], ["Healing of memories", "Is there an old memory that still stings? Bring it to God and ask Him to heal what it left behind."], ["Trust for tomorrow", "What about tomorrow worries you? Write it down, then write one reason you can trust God with it."], ["Celebration", "What good news, yours or someone else's, can you celebrate with God this week? Thank Him out loud in writing."], ["The year so far", "Look back over this year so far. Where do you see God's hand that you missed at the time?"], ["One word", "Choose one word for the week ahead — peace, courage, gratitude, trust. Write why, and pray it over your days."]];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function weeklyPrompt(on){
+  var d=on?new Date(on.getFullYear(),on.getMonth(),on.getDate()):new Date();
+  var monday=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));
+  var weeks=Math.floor((Date.UTC(monday.getFullYear(),monday.getMonth(),monday.getDate())-Date.UTC(2024,0,1))/604800000);
+  var index=((weeks%WEEKLY_PROMPTS.length)+WEEKLY_PROMPTS.length)%WEEKLY_PROMPTS.length;
+  return {index:index,title:WEEKLY_PROMPTS[index][0],prompt:WEEKLY_PROMPTS[index][1],
+    weekOf:MONTHS[monday.getMonth()]+" "+monday.getDate()+", "+monday.getFullYear()};
+}
+function renderPrompt(){
+  var p=weeklyPrompt();
+  document.getElementById("promptWeek").textContent="Week of "+p.weekOf;
+  document.getElementById("promptTitle").textContent=p.title;
+  document.getElementById("promptText").textContent=p.prompt;
+}
+document.getElementById("promptWrite").onclick=function(){
+  var p=weeklyPrompt(), title=document.getElementById("title");
+  setKind("gratitude");
+  if(!title.value.trim())title.value=p.title;
+  msg("This week's reflection is ready above — write in your own words. It stays only in this browser.");
+  document.getElementById("body").focus();
+};
+/* Answered-prayer view: gathered only from entries in this browser,
+   most recently answered first. The Answered filter above is unchanged. */
+function answeredPrayers(entries){
+  return entries.filter(function(e){return e.kind==="prayer"&&e.answered})
+    .sort(function(a,b){
+      if(a.answered!==b.answered)return a.answered<b.answered?1:-1;
+      return a.created<b.created?1:(a.created>b.created?-1:0);});
+}
+function renderAnswered(entries){
+  var rows=answeredPrayers(entries);
+  document.getElementById("answeredSummary").textContent=rows.length?
+    rows.length+" answered prayer"+(rows.length===1?"":"s")+" to look back on — most recent first.":
+    "No answered prayers yet. When God answers, mark a prayer answered and it will gather here, so you can look back and remember.";
+  document.getElementById("answeredList").innerHTML=rows.slice(0,3).map(function(e){
+    return '<article class="entry answered"><h3>'+esc(e.title)+'</h3>'+
+      '<p class="meta">✓ Answered '+esc(e.answered)+" · prayed "+esc(e.created)+"</p>"+
+      (e.answer_note?"<p><strong>How God answered:</strong> "+esc(e.answer_note)+"</p>":
+       (e.body?"<p>"+esc(e.body)+"</p>":""))+"</article>";
+  }).join("");
+  document.getElementById("answeredSeeAll").hidden=rows.length<=3;
+}
+document.getElementById("answeredSeeAll").onclick=function(){
+  filter="answered";
+  document.querySelectorAll("[data-filter]").forEach(function(x){
+    x.setAttribute("aria-pressed",x.getAttribute("data-filter")==="answered");});
+  render();
+  document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+/* A gentle weekly reminder, on this page only: optional and opt-in.
+   If turned on, this page -- only when visited, and only once a week
+   or more after the last visit -- quietly asks if the visitor would
+   like to write. No email, no push, no account; the choice and dates
+   live only in this browser. Dismissing the offer rests it a month;
+   snoozing rests the reminder a week; turning it off rests the offer
+   too. Same rules as prayer_journal.py. */
+var NUDGE_KEY="prayerJournalNudge";
+function nudgeParse(s){
+  if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
+  var a=s.split("-");
+  return Date.UTC(+a[0],+a[1]-1,+a[2]);}
+function nudgeAddDays(iso,n){
+  return new Date(nudgeParse(iso)+n*864e5).toISOString().slice(0,10);}
+function normalizeNudge(state){
+  state=state&&typeof state==="object"?state:{};
+  function iso(k){return nudgeParse(state[k])!==null?state[k]:null}
+  return {enabled:!!state.enabled,last_visit:iso("last_visit"),
+    snoozed_until:iso("snoozed_until"),offer_after:iso("offer_after")};}
+function loadNudge(){
+  try{return normalizeNudge(JSON.parse(localStorage.getItem(NUDGE_KEY)||"null"))}
+  catch(e){return normalizeNudge(null)}}
+function saveNudge(state){
+  try{localStorage.setItem(NUDGE_KEY,JSON.stringify(normalizeNudge(state)))}catch(e){}}
+function nudgeDecision(state,on){
+  state=normalizeNudge(state);on=on||today();
+  if(state.enabled){
+    if(state.snoozed_until&&on<state.snoozed_until)return "on";
+    if(state.last_visit&&
+       (nudgeParse(on)-nudgeParse(state.last_visit))/864e5>=7)return "nudge";
+    return "on";}
+  if(state.offer_after&&on<state.offer_after)return "none";
+  return "offer";}
+function nudgeVisit(state,on){
+  state=normalizeNudge(state);on=on||today();
+  var decision=nudgeDecision(state,on);
+  if(state.enabled&&decision!=="nudge")state.last_visit=on;
+  return {state:state,decision:decision};}
+function nudgeOptIn(state,on){
+  state=normalizeNudge(state);on=on||today();
+  state.enabled=true;state.last_visit=on;
+  state.snoozed_until=null;state.offer_after=null;return state;}
+function nudgeSnooze(state,on){
+  state=normalizeNudge(state);on=on||today();
+  state.last_visit=on;state.snoozed_until=nudgeAddDays(on,7);return state;}
+function nudgeWrote(state,on){
+  state=normalizeNudge(state);on=on||today();
+  if(state.enabled){state.last_visit=on;state.snoozed_until=null;}
+  return state;}
+function nudgeDismissOffer(state,on){
+  state=normalizeNudge(state);on=on||today();
+  state.offer_after=nudgeAddDays(on,30);return state;}
+function nudgeTurnOff(state,on){
+  state=normalizeNudge(state);on=on||today();
+  state.enabled=false;state.snoozed_until=null;
+  state.offer_after=nudgeAddDays(on,30);return state;}
+function renderNudge(decision){
+  var card=document.getElementById("nudgeCard");
+  decision=decision||nudgeDecision(loadNudge(),today());
+  card.hidden=decision==="none";
+  if(decision==="none")return decision;
+  var show=function(id,on){document.getElementById(id).hidden=!on};
+  show("nudgeOn",decision==="offer");
+  show("nudgeDismiss",decision==="offer");
+  show("nudgeWrite",decision==="nudge");
+  show("nudgeSnooze",decision==="nudge");
+  show("nudgeOff",decision==="nudge"||decision==="on");
+  if(decision==="offer"){
+    document.getElementById("nudgeTitle").textContent=
+      "A gentle weekly reminder?";
+    document.getElementById("nudgeText").textContent=
+      "If you turn this on, this page — only when you visit it, and "+
+      "only once a week or more after your last visit — will quietly "+
+      "ask if you would like to write. No email, no push "+
+      "notification, no account: the choice and the dates stay only "+
+      "in this browser on this device, and you can snooze it or "+
+      "turn it off any time.";
+  }else if(decision==="nudge"){
+    document.getElementById("nudgeTitle").textContent=
+      "It's been a week — would you like to write?";
+    document.getElementById("nudgeText").textContent=
+      "A quiet moment with your journal, if you would like one. "+
+      "This week's reflection is below, or simply write what is on "+
+      "your heart. No hurry either way.";
+  }else{
+    document.getElementById("nudgeTitle").textContent=
+      "Your weekly reminder is on";
+    document.getElementById("nudgeText").textContent=
+      "This page will quietly ask once a week or more after your "+
+      "last visit — here only, no email and no push notification. "+
+      "Your choice stays only in this browser.";
+  }
+  return decision;}
+document.getElementById("nudgeOn").onclick=function(){
+  saveNudge(nudgeOptIn(loadNudge(),today()));renderNudge();
+  document.getElementById("nudgeStatus").textContent=
+    "On. This page will quietly ask, once a week or more after your last visit.";};
+document.getElementById("nudgeDismiss").onclick=function(){
+  saveNudge(nudgeDismissOffer(loadNudge(),today()));renderNudge();};
+document.getElementById("nudgeSnooze").onclick=function(){
+  saveNudge(nudgeSnooze(loadNudge(),today()));renderNudge();
+  document.getElementById("nudgeStatus").textContent=
+    "Snoozed for a week. Rest well.";};
+document.getElementById("nudgeOff").onclick=function(){
+  saveNudge(nudgeTurnOff(loadNudge(),today()));renderNudge();};
+document.getElementById("nudgeWrite").onclick=function(){
+  saveNudge(nudgeWrote(loadNudge(),today()));renderNudge();
+  document.getElementById("body").focus();
+  document.getElementById("body").scrollIntoView({behavior:"smooth",block:"center"});};
+window.__journalNudge={normalize:normalizeNudge,decision:nudgeDecision,
+  visit:nudgeVisit,optIn:nudgeOptIn,snooze:nudgeSnooze,wrote:nudgeWrote,
+  dismissOffer:nudgeDismissOffer,turnOff:nudgeTurnOff,load:loadNudge,
+  key:NUDGE_KEY};
+window.__journalWeekly={prompts:WEEKLY_PROMPTS,forDate:weeklyPrompt,answeredPrayers:answeredPrayers};
+renderPrompt();
 render();
+(function(){
+  var visit=nudgeVisit(loadNudge(),today());
+  saveNudge(visit.state);
+  renderNudge(visit.decision);
+})();
 </script>
 <script src="assets/side-tabs.js" defer></script>
 <script src="assets/verse-finder-panel.js" defer></script>
 <script src="assets/prayer-finder-panel.js" defer></script>
 <script src="assets/flair.js" defer></script>
+<script src="assets/offline.js" defer></script>
 </body></html>

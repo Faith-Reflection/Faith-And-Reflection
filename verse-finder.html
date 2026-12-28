@@ -3,18 +3,18 @@
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <title>Find a Bible Verse for How You Feel — Verse Finder | Faith and Reflection</title>
-<meta name="description" content="Tell Verse Finder how you feel — anxious, heartbroken, stressed, grateful, quiet and hopeful — and find a Bible verse for today, searching the whole Bible — 31,103 verses — at Faith and Reflection."/>
+<meta name="description" content="Tell Verse Finder how you feel, typed or spoken aloud — anxious, heartbroken, stressed, grateful, quiet and hopeful — and find a Bible verse for today, searching the whole Bible — 31,103 verses — at Faith and Reflection."/>
 <meta name="author" content="Adam Rose"/><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
 <link rel="canonical" href="https://faithandreflection.com/verse-finder.html"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Faith and Reflection"/><meta property="og:locale" content="en_US"/>
 <meta property="og:title" content="Find a Bible Verse for How You Feel — Verse Finder"/>
-<meta property="og:description" content="Type how you feel in your own words and find a Bible verse for today, searching the whole Bible (31,103 verses)."/>
+<meta property="og:description" content="Type or say how you feel in your own words and find a Bible verse for today, searching the whole Bible (31,103 verses)."/>
 <meta property="og:url" content="https://faithandreflection.com/verse-finder.html"/>
 <meta property="og:image" content="https://faithandreflection.com/assets/hero.webp"/><meta property="og:image:alt" content="Golden sunrise over rolling green hills with a stone path leading toward the light"/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Find a Bible Verse for How You Feel — Verse Finder"/>
-<meta name="twitter:description" content="Type how you feel in your own words and find a Bible verse for today."/>
+<meta name="twitter:description" content="Type or say how you feel in your own words and find a Bible verse for today."/>
 <meta name="twitter:image" content="https://faithandreflection.com/assets/hero.webp"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://faithandreflection.com/verse-finder.html","url":"https://faithandreflection.com/verse-finder.html","name":"Find a Bible Verse for How You Feel — Verse Finder","description":"Type how you feel in your own words and find a Bible verse for today, searching the whole Bible — 31,103 verses (World English Bible).","isPartOf":{"@type":"WebSite","name":"Faith and Reflection","url":"https://faithandreflection.com/"},"author":{"@type":"Person","name":"Adam Rose"},"inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://faithandreflection.com/"},{"@type":"ListItem","position":2,"name":"Verse Finder","item":"https://faithandreflection.com/verse-finder.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://faithandreflection.com/verse-finder.html","url":"https://faithandreflection.com/verse-finder.html","name":"Find a Bible Verse for How You Feel — Verse Finder","description":"Type or say how you feel in your own words and find a Bible verse for today, searching the whole Bible — 31,103 verses (World English Bible).","isPartOf":{"@type":"WebSite","name":"Faith and Reflection","url":"https://faithandreflection.com/"},"author":{"@type":"Person","name":"Adam Rose"},"inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://faithandreflection.com/"},{"@type":"ListItem","position":2,"name":"Verse Finder","item":"https://faithandreflection.com/verse-finder.html"}]}]}</script>
 <style>
 :root{--cream:#fcfaf6;--ink:#3b2d1e;--brown:#5a4632;--gold:#b8862b;--tan:#f0e4cf;--card:#fffdf8;--line:#e3d5bd}
 @media(prefers-color-scheme:dark){:root{--cream:#17130c;--ink:#f2e8d5;--brown:#d8c3a0;--card:#211a10;--tan:#332817;--line:#4a3a24}}
@@ -42,6 +42,7 @@ button.secondary{background:transparent;color:var(--brown)}button:disabled{opaci
 .ctx-found{background:#f3dfae;color:#3b2d1e;border-radius:4px;padding:0 2px}
 @media(prefers-color-scheme:dark){.ctx-found{background:#5a4517;color:#f7ecd7}.ctx sup{color:#e8c87a}}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.voice-note{color:var(--brown);font-size:14px;margin:6px 0 0}
 .actions button{min-height:44px}
 .action-status{color:var(--brown);font-size:14px}
 .favorites{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
@@ -52,15 +53,19 @@ button.secondary{background:transparent;color:var(--brown)}button:disabled{opaci
 button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
 </style><link rel="stylesheet" href="assets/flair.css">
+<script src="assets/comfort.js"></script>
 </head><body>
 <header><a href="/">Faith and Reflection</a><p>Rest in God’s love</p></header>
 <main>
 <h1>Find a verse for how you feel</h1>
-<p class="lede">Tell it in your own words — anxious, heartbroken, tired, grateful, quiet and hopeful — and Verse Finder will search the whole Bible — 31,103 verses — for the one that fits today.</p>
+<p class="lede">Tell it in your own words, typed or spoken — anxious, heartbroken, tired, grateful, quiet and hopeful — and Verse Finder will search the whole Bible — 31,103 verses — for the one that fits today.</p>
 <section class="card" aria-label="Verse Finder">
 <label for="feeling">How are you feeling?</label>
 <input id="feeling" type="text" placeholder="quiet and hopeful tonight…" autocomplete="off"/>
 <button id="find" type="button">Find a verse</button>
+<p class="actions" id="voiceRow"><button id="voiceBtn" class="secondary" type="button" aria-pressed="false">🎙 Say how you feel</button><span class="action-status" id="voiceStatus" aria-live="polite"></span></p>
+<p class="voice-note">Prefer to speak? Tap “Say how you feel” and say it in your own words — they will fill the box and the search will run, just as if you had typed them. Your browser handles the listening; Faith and Reflection doesn’t record or upload your voice. Some browsers send speech to their own service to turn it into words.</p>
+<noscript><style>#voiceRow,.voice-note{display:none}</style></noscript>
 <div class="chips" aria-label="Examples">
 <button class="chip" type="button">quiet and hopeful tonight</button><button class="chip" type="button">heartbroken</button><button class="chip" type="button">stressed</button><button class="chip" type="button">grateful this morning</button><button class="chip" type="button">angry</button><button class="chip" type="button">worried about money</button><button class="chip" type="button">anxious and can't sleep</button><button class="chip" type="button">tired and heavy</button>
 </div>
@@ -86,10 +91,11 @@ nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
 </main>
 <footer><p>Faith &amp; Reflection<br/>By Adam Rose</p><p>“May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.” — Romans 15:13</p><p>Scripture in Verse Finder: World English Bible (WEB), public domain, text unchanged (eBible.org).</p><p>© 2026 Adam Rose. All rights reserved.</p></footer>
 <script src="assets/verse-finder-favorites.js"></script>
+<script src="assets/verse-finder-voice.js"></script>
 <script>
 (function(){
 "use strict";
-var input=document.getElementById('feeling'),result=document.getElementById('result'),current=null,currentFeeling="";
+var input=document.getElementById('feeling'),result=document.getElementById('result'),current=null,currentFeeling="",voice=null;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function favorites(){return window.VerseFinderFavorites?window.VerseFinderFavorites.load():[]}
 function renderFavorites(){
@@ -152,6 +158,7 @@ function showFavorite(fav){
 }
 function find(){
  var q=input.value.trim();if(!q)return;
+ if(voice&&voice.isListening())voice.stop();
  if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
  result.innerHTML=crisisHelp(q)+'<p>Searching the whole Bible…</p>';
  ensureEngine().then(function(){return window.VerseFinderEngine.search(q,3);}).then(function(top){
@@ -218,6 +225,24 @@ result.addEventListener('click',function(e){
   }).catch(function(){box.innerHTML='<p>Sorry — the surrounding verses could not be loaded.</p>';});
  }
 });
+/* By voice: the browser's own speech recognition fills the
+   feeling box and runs this same search — crisis help included.
+   Where it isn't offered, the button rests disabled with a plain
+   note and typing is unchanged. */
+if(window.VerseFinderVoice){
+ voice=window.VerseFinderVoice.wire({
+  button:document.getElementById('voiceBtn'),
+  status:document.getElementById('voiceStatus'),
+  input:input,
+  onStart:function(){if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();},
+  onTranscript:function(){find();}
+ });
+}else{
+ var vb=document.getElementById('voiceBtn');
+ vb.disabled=true;
+ document.getElementById('voiceStatus').textContent=
+  "Voice search isn't available in this browser — typing works just the same.";
+}
 document.getElementById('find').addEventListener('click',find);
 input.addEventListener('keydown',function(e){if(e.key==='Enter')find()});
 input.addEventListener('focus',function(){ensureEngine();},{once:true});
@@ -259,4 +284,5 @@ window.__verseFinderCount=31098;
 <script src="assets/verse-finder-panel.js" defer></script>
 <script src="assets/prayer-finder-panel.js" defer></script>
 <script src="assets/flair.js" defer></script>
+<script src="assets/offline.js" defer></script>
 </body></html>

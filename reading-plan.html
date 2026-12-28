@@ -3,18 +3,18 @@
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <title>Bible Reading Plan Builder — January 1 Start, Book or Theme | Faith and Reflection</title>
-<meta name="description" content="Build a quiet Bible reading plan at Faith and Reflection: start January 1, 2027 with the whole Bible (about 17 minutes a day) or the New Testament (about 4 minutes a day), or choose any of the 66 books or a theme, by days or minutes a day. Balanced daily readings you can tick off or print."/>
+<meta name="description" content="Build a quiet Bible reading plan at Faith and Reflection: start January 1, 2027 with the whole Bible (about 17 minutes a day) or the New Testament (about 4 minutes a day), or choose any of the 66 books or a theme, by days or minutes a day. Balanced daily readings you can tick off — remembered privately in your browser, with today’s reading shortcut, gentle catch-up, and Listen to hear today’s chapters aloud — or print."/>
 <meta name="author" content="Adam Rose"/><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
 <link rel="canonical" href="https://faithandreflection.com/reading-plan.html"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Faith and Reflection"/><meta property="og:locale" content="en_US"/>
 <meta property="og:title" content="Bible Reading Plan Builder — January 1 Start, Book or Theme"/>
-<meta property="og:description" content="Start January 1, 2027: whole Bible about 17 minutes a day, or New Testament about 4 minutes a day. Or choose any book or theme, by days or minutes a day."/>
+<meta property="og:description" content="Start January 1, 2027: whole Bible about 17 minutes a day, or New Testament about 4 minutes a day. Or choose any book or theme — and hear today’s chapters read aloud."/>
 <meta property="og:url" content="https://faithandreflection.com/reading-plan.html"/>
 <meta property="og:image" content="https://faithandreflection.com/assets/hero.webp"/><meta property="og:image:alt" content="Golden sunrise over rolling green hills with a stone path leading toward the light"/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Bible Reading Plan Builder — January 1 Start, Book or Theme"/>
-<meta name="twitter:description" content="A January 1, 2027 start: whole Bible or New Testament, paced by minutes a day — or any book or theme, ticked off day by day."/>
+<meta name="twitter:description" content="A January 1, 2027 start: whole Bible or New Testament, paced by minutes a day — or any book or theme, ticked off day by day, with today’s chapters read aloud."/>
 <meta name="twitter:image" content="https://faithandreflection.com/assets/hero.webp"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://faithandreflection.com/reading-plan.html","url":"https://faithandreflection.com/reading-plan.html","name":"Bible Reading Plan Builder — January 1 Start, Book or Theme","description":"Start January 1, 2027 with the whole Bible (about 17 minutes a day) or the New Testament (about 4 minutes a day), or build a Bible reading plan from any of the 66 books or seven themes — Comfort and Hope, Peace and Rest, Faith and Trust, Learning to Pray, The Life of Jesus, Wisdom for Every Day, New to the Bible — by number of days or minutes a day, balanced by chapter length and ready to print.","isPartOf":{"@type":"WebSite","name":"Faith and Reflection","url":"https://faithandreflection.com/"},"author":{"@type":"Person","name":"Adam Rose"},"inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://faithandreflection.com/"},{"@type":"ListItem","position":2,"name":"Bible Reading Plan Builder","item":"https://faithandreflection.com/reading-plan.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://faithandreflection.com/reading-plan.html","url":"https://faithandreflection.com/reading-plan.html","name":"Bible Reading Plan Builder — January 1 Start, Book or Theme","description":"Start January 1, 2027 with the whole Bible (about 17 minutes a day) or the New Testament (about 4 minutes a day), or build a Bible reading plan from any of the 66 books or seven themes — Comfort and Hope, Peace and Rest, Faith and Trust, Learning to Pray, The Life of Jesus, Wisdom for Every Day, New to the Bible — by number of days or minutes a day, balanced by chapter length, ticked days remembered privately in your browser with a today shortcut, gentle catch-up, and Listen to hear today’s chapters aloud in the World English Bible, and ready to print.","isPartOf":{"@type":"WebSite","name":"Faith and Reflection","url":"https://faithandreflection.com/"},"author":{"@type":"Person","name":"Adam Rose"},"inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://faithandreflection.com/"},{"@type":"ListItem","position":2,"name":"Bible Reading Plan Builder","item":"https://faithandreflection.com/reading-plan.html"}]}]}</script>
 <style>
 :root{--cream:#fcfaf6;--ink:#3b2d1e;--brown:#5a4632;--gold:#b8862b;--tan:#f0e4cf;--card:#fffdf8;--line:#e3d5bd}
 @media(prefers-color-scheme:dark){:root{--cream:#17130c;--ink:#f2e8d5;--brown:#d8c3a0;--card:#211a10;--tan:#332817;--line:#4a3a24}}
@@ -50,19 +50,30 @@ nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
 .share-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
 #shareStatus{color:var(--brown);font-size:16px}
 td.day small{display:block;font-weight:400;font-size:14px}
+.memory{background:var(--tan);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.memory p{margin:.3em 0}
+#progressPrivacy,#listenNote{color:var(--brown);font-size:16px}
+.listen{border-top:1px solid var(--line);margin-top:16px;padding-top:8px}
+.row-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.row-actions button{flex:1 1 200px}
+button:disabled{opacity:.55;cursor:default}
+tr.today-row td{background:var(--tan)}
+tr.jump td{background:var(--tan)}
+tr.jump td:first-child{box-shadow:inset 5px 0 0 var(--gold)}
 [hidden]{display:none!important}
 @media print{header,footer,nav,.controls,.preset-card,.no-print{display:none}body{background:#fff;color:#000}.card{box-shadow:none;border:0;padding:0}}
 </style><link rel="stylesheet" href="assets/flair.css">
+<script src="assets/comfort.js"></script>
 </head><body>
 <header><a href="/">Faith and Reflection</a><p>Rest in God’s love</p></header>
 <main>
 <h1>Bible Reading Plan Builder</h1>
-<p class="lede">Choose a book of the Bible — any of the 66 — or a theme, then how many days you want, or how many minutes a day you have. Your plan balances each day so no day is much heavier than another. Tick days off, or print it and keep it in your Bible.</p>
+<p class="lede">Choose a book of the Bible — any of the 66 — or a theme, then how many days you want, or how many minutes a day you have. Your plan balances each day so no day is much heavier than another. Tick days off and the plan remembers you — privately, in this browser — with a shortcut to today’s reading, a gentle way to catch up, and Listen to hear today’s chapters read aloud. Or print it and keep it in your Bible.</p>
 <section class="card preset-card" id="january-1" aria-label="January 1, 2027 reading plan start">
 <h2>Start on January 1, 2027</h2>
 <p>A fresh year, a quiet beginning. Choose the whole Bible or the New Testament,
 both paced by minutes a day and dated from January 1, 2027. Your plan appears
-below with tick-off boxes, ready to print.</p>
+below with tick-off boxes, ready to print. Ticked days are remembered privately in this browser, so you can return any day and go straight to today’s reading.</p>
 <div class="preset-grid">
 <div class="preset">
 <h3>Whole Bible</h3>
@@ -111,6 +122,25 @@ out below.</p></noscript>
 <section class="card" aria-live="polite" aria-label="Your reading plan">
 <h2 id="planTitle">John — 14-day reading plan</h2>
 <p id="planMeta">21 chapters, at a quiet pace. Tick each day off as you read.</p>
+<div class="memory no-print" id="planMemory">
+<p id="progressStatus" aria-live="polite">Your ticked days are remembered here.</p>
+<p id="progressPrivacy"><strong>Private:</strong> your ticks are saved only in this browser on this device — no account, and nothing is sent to Faith and Reflection. Clearing browser data can erase them. Each plan keeps its own ticks.</p>
+<div class="row-actions">
+<button type="button" id="todayBtn">Today’s reading</button>
+<button type="button" class="secondary" id="catchUpBtn" hidden>Catch up gently</button>
+<button type="button" class="secondary" id="clearProgress">Clear ticks for this plan</button>
+</div>
+<div class="listen">
+<p id="listenStatus" aria-live="polite"></p>
+<div class="row-actions">
+<button type="button" id="listenBtn">▶ Hear today’s reading aloud</button>
+<button type="button" class="secondary" id="listenPause" hidden>Pause</button>
+<button type="button" class="secondary" id="listenStop" hidden>Stop</button>
+</div>
+<p id="listenNote">Hear today’s chapters in the World English Bible, read calmly by your own device’s voice. The Bible text already on this site for Verse Finder is loaded only when you first tap Listen, so this page stays light. Pause or stop any time; nothing is uploaded or recorded.</p>
+</div>
+</div>
+<noscript><style>#planMemory,#print{display:none}</style><p>Remembering ticked days, today’s reading shortcut, gentle catch-up, and listening to today’s chapters aloud need JavaScript; the sample plan below is written out in full either way.</p></noscript>
 <table id="planTable">
 <tr><th scope="col">Done</th><th scope="col">Day</th><th scope="col">Reading</th><th scope="col">Time</th></tr>
 <tr><td class="box">☐</td><td class="day">Day 1</td><td>John 1, John 2</td><td class="mins">about 12 min</td></tr>
@@ -140,7 +170,7 @@ out below.</p></noscript>
 <details><summary>The Life of Jesus — 20 chapters</summary><p>Matthew 1, Matthew 2, Matthew 5, Matthew 6, Matthew 7, Matthew 13, Matthew 26, Matthew 27, Matthew 28, Mark 1, Mark 10, Luke 2, Luke 15, Luke 24, John 1, John 3, John 10, John 15, John 20, John 21</p></details>
 <details><summary>Wisdom for Every Day — 13 chapters</summary><p>Proverbs 1, Proverbs 2, Proverbs 3, Proverbs 4, Proverbs 8, Proverbs 10, Proverbs 15, Proverbs 16, Proverbs 31, Ecclesiastes 3, Ecclesiastes 12, James 1, James 3</p></details>
 <details><summary>New to the Bible — 22 chapters</summary><p>Genesis 1, Genesis 2, Genesis 3, Genesis 12, Exodus 20, Psalms 1, Psalms 19, Psalms 23, Isaiah 53, Matthew 5, John 1, John 3, Romans 8, Romans 12, 1 Corinthians 13, Ephesians 2, Philippians 4, Hebrews 11, James 1, 1 John 4, Revelation 21, Revelation 22</p></details>
-<p>Reading time is estimated at a quiet pace of about 120 words a minute. Chapters stay whole, so a long chapter like Psalm 119 makes its day heavier — that is by design. Chapter counts come from the World English Bible, which is in the public domain.</p>
+<p>Reading time is estimated at a quiet pace of about 120 words a minute. Chapters stay whole, so a long chapter like Psalm 119 makes its day heavier — that is by design. Chapter counts and the Listen text come from the World English Bible, which is in the public domain.</p>
 </section>
 <nav aria-label="Pages"><a href="/">Home</a><a href="/#today">Today’s Devotion</a><a href="/verse-finder.html">Verse Finder</a><a href="/trivia.html">Bible Trivia</a><a href="/prayers.html">Prayers</a><a href="/#scripture">Scripture</a><a href="/#about">About</a></nav>
 </main>
@@ -152,6 +182,123 @@ var BOOKS={"Genesis":[[31,734],[25,617],[24,664],[26,586],[32,530],[22,529],[24,
 var THEMES={"Comfort and Hope":[["Psalms",23],["Psalms",42],["Psalms",46],["Psalms",91],["Psalms",121],["Psalms",130],["Isaiah",40],["Isaiah",41],["Isaiah",43],["Lamentations",3],["John",14],["Romans",8],["Romans",15],["2 Corinthians",1],["Revelation",21],["Revelation",22]],"Peace and Rest":[["Psalms",4],["Psalms",23],["Psalms",62],["Psalms",131],["Isaiah",26],["Matthew",11],["John",14],["John",16],["Philippians",4],["Colossians",3],["Hebrews",4]],"Faith and Trust":[["Genesis",12],["Genesis",15],["Genesis",22],["Joshua",1],["Psalms",37],["Psalms",84],["Daniel",3],["Daniel",6],["Matthew",6],["Hebrews",11],["James",1],["James",2]],"Learning to Pray":[["1 Samuel",1],["Psalms",5],["Psalms",51],["Psalms",63],["Psalms",86],["Psalms",102],["Psalms",141],["Daniel",9],["Matthew",6],["Matthew",7],["Luke",11],["Luke",18],["John",17],["Ephesians",3],["Philippians",4]],"The Life of Jesus":[["Matthew",1],["Matthew",2],["Matthew",5],["Matthew",6],["Matthew",7],["Matthew",13],["Matthew",26],["Matthew",27],["Matthew",28],["Mark",1],["Mark",10],["Luke",2],["Luke",15],["Luke",24],["John",1],["John",3],["John",10],["John",15],["John",20],["John",21]],"Wisdom for Every Day":[["Proverbs",1],["Proverbs",2],["Proverbs",3],["Proverbs",4],["Proverbs",8],["Proverbs",10],["Proverbs",15],["Proverbs",16],["Proverbs",31],["Ecclesiastes",3],["Ecclesiastes",12],["James",1],["James",3]],"New to the Bible":[["Genesis",1],["Genesis",2],["Genesis",3],["Genesis",12],["Exodus",20],["Psalms",1],["Psalms",19],["Psalms",23],["Isaiah",53],["Matthew",5],["John",1],["John",3],["Romans",8],["Romans",12],["1 Corinthians",13],["Ephesians",2],["Philippians",4],["Hebrews",11],["James",1],["1 John",4],["Revelation",21],["Revelation",22]]};
 var PACE=120;
 var kind="Book",mode="days";
+/* Remembering progress (roadmap item 1): ticked days are saved only in
+   this browser (localStorage), keyed by the exact plan so different plans
+   never share ticks. Same identity/status rules as reading_plan.py. */
+var currentPlan=null,clearArmed=false;
+function isoLocal(d){function p(n){return (n<10?"0":"")+n;}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function parseISO(s){var a=s.split("-");return Date.UTC(+a[0],+a[1]-1,+a[2]);}
+function diffDays(a,b){return Math.round((parseISO(b)-parseISO(a))/864e5);}
+function addDaysISO(s,n){return new Date(parseISO(s)+n*864e5).toISOString().slice(0,10);}
+function fmtISO(s){var a=s.split("-");
+  return new Date(+a[0],+a[1]-1,+a[2]).toLocaleDateString("en-US",
+    {month:"long",day:"numeric",year:"numeric"});}
+function djb2(text){var h=5381;
+  for(var i=0;i<text.length;i++)h=((h*33)+text.charCodeAt(i))>>>0;
+  var x=h.toString(16);while(x.length<8)x="0"+x;return x;}
+function identityFor(kindName,title,readings,startISO){
+  return kindName+":"+title+":"+readings.length+":"+(startISO||"")+":"+
+    djb2(readings.join("\n"));}
+function storageKey(id){return "frReadingPlan:"+id;}
+function loadProgress(id){try{
+    var v=JSON.parse(localStorage.getItem(storageKey(id))||"null");
+    if(v&&Array.isArray(v.ticked))return{
+      ticked:v.ticked.filter(function(d){return d>=1;}),
+      started:v.started||null};
+  }catch(e){}
+  return{ticked:[],started:null};}
+function saveProgress(){if(!currentPlan)return;
+  try{localStorage.setItem(storageKey(currentPlan.id),
+    JSON.stringify(currentPlan.progress));}catch(e){}}
+function progressStatus(total,ticked,startISO,todayISO){
+  var done=ticked.filter(function(d,i){return d>=1&&d<=total&&
+    ticked.indexOf(d)===i;}).sort(function(a,b){return a-b;});
+  var todayDay=startISO?diffDays(startISO,todayISO)+1:null;
+  var state,missed=[];
+  if(todayDay===null)state="not-started";
+  else if(todayDay<1)state="before-start";
+  else if(todayDay>total){state="past-end";
+    for(var d=1;d<=total;d++)if(done.indexOf(d)<0)missed.push(d);}
+  else{state="active";
+    for(var d2=1;d2<todayDay;d2++)if(done.indexOf(d2)<0)missed.push(d2);}
+  var nextOpen=null;
+  for(var d3=1;d3<=total;d3++)if(done.indexOf(d3)<0){nextOpen=d3;break;}
+  var message;
+  if(state==="before-start")
+    message="This plan has not begun yet. Day 1 will be waiting.";
+  else if(state==="not-started")
+    message="Begin today with Day 1, and this plan will remember you.";
+  else if(missed.length)
+    message=missed.length+" earlier day"+(missed.length===1?" is":"s are")+
+      " still open. Read one when you have a quiet moment, or simply "+
+      "continue with today. Either way is fine.";
+  else if(state==="past-end"&&nextOpen===null)
+    message="Every day is ticked. Well read.";
+  else if(state==="past-end")
+    message="The plan's dates have finished, and the remaining days are "+
+      "still here whenever you are ready.";
+  else message="You are right where today finds you.";
+  return{state:state,totalDays:total,ticked:done,tickedCount:done.length,
+    todayDay:todayDay,missed:missed,nextOpen:nextOpen,message:message};}
+function beginPlan(kindName,title,readings,startISO,days){
+  stopListen("replaced");
+  currentPlan={id:identityFor(kindName,title,readings,startISO),title:title,
+    total:readings.length,startISO:startISO||null,progress:null,
+    readings:readings,days:days||[]};
+  currentPlan.progress=loadProgress(currentPlan.id);
+  clearArmed=false;
+  $("clearProgress").textContent="Clear ticks for this plan";}
+function checkedAttr(day){
+  return currentPlan&&currentPlan.progress.ticked.indexOf(day)>-1
+    ?" checked":"";}
+function rowFor(day){
+  return document.querySelector("#planTable tr[data-day='"+day+"']");}
+function jumpToDay(day){var r=rowFor(day);if(!r)return;
+  document.querySelectorAll("#planTable tr.jump").forEach(function(x){
+    x.classList.remove("jump");});
+  r.classList.add("jump");
+  r.scrollIntoView({behavior:"smooth",block:"center"});
+  var box=r.querySelector("input[type=checkbox]");
+  if(box)box.focus({preventScroll:true});}
+function updateMemory(){if(!currentPlan)return;
+  var startISO=currentPlan.startISO||currentPlan.progress.started;
+  var st=progressStatus(currentPlan.total,currentPlan.progress.ticked,
+    startISO,isoLocal(new Date()));
+  var base=st.tickedCount+" of "+st.totalDays+" days ticked.";
+  var text,todayLabel,todayTarget;
+  if(st.state==="before-start"){
+    text="This plan begins "+fmtISO(startISO)+". "+base+
+      " Tick a day and it will be remembered here.";
+    todayLabel="See Day 1 — "+fmtISO(startISO);todayTarget=1;}
+  else if(st.state==="not-started"){
+    text=base+" Begin today and this plan will remember you.";
+    todayLabel="Start today — Day 1";todayTarget=1;}
+  else if(st.state==="active"){
+    text="Today is Day "+st.todayDay+" of "+st.totalDays+". "+base+" "+
+      st.message;
+    todayLabel="Go to today's reading — Day "+st.todayDay;
+    todayTarget=st.todayDay;}
+  else{text=base+" "+st.message;
+    if(st.nextOpen){todayLabel="Go to the next open day — Day "+st.nextOpen;
+      todayTarget=st.nextOpen;}
+    else{todayLabel="See the last day";todayTarget=st.totalDays;}}
+  $("progressStatus").textContent=text;
+  var tb=$("todayBtn");tb.textContent=todayLabel;
+  tb.setAttribute("data-day",todayTarget);
+  var cb=$("catchUpBtn");
+  if(st.missed.length){cb.hidden=false;
+    cb.textContent="Catch up gently — Day "+st.missed[0]+
+      " ("+st.missed.length+" open)";
+    cb.setAttribute("data-day",st.missed[0]);}
+  else cb.hidden=true;
+  $("clearProgress").disabled=
+    !(st.tickedCount||currentPlan.progress.started);
+  document.querySelectorAll("#planTable tr.today-row").forEach(function(x){
+    x.classList.remove("today-row");});
+  if(st.state==="active"){var r=rowFor(st.todayDay);
+    if(r)r.classList.add("today-row");}
+  paintListen(st);}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function units(){
@@ -203,12 +350,16 @@ function build(){currentPreset=null;
   $("planTitle").textContent=$("choice").value+" — "+plan.length+"-day reading plan";
   $("planMeta").textContent=chapters+" chapter"+(chapters===1?"":"s")+", about "+
     total.toLocaleString()+" words, at a quiet pace. Tick each day off as you read.";
+  var readings=plan.map(function(d){return d.map(label).join(", ");});
+  beginPlan(kind==="Book"?"book":"theme",$("choice").value,readings,null,plan);
   $("planTable").innerHTML="<tr><th scope='col'><span aria-hidden='true'>Done</span></th>"+
     "<th scope='col'>Day</th><th scope='col'>Reading</th><th scope='col'>Time</th></tr>"+
     plan.map(function(d,i){var w=d.reduce(function(s,u){return s+u.words},0);
-    return "<tr><td class='box'><input type='checkbox' aria-label='Day "+(i+1)+" done'></td>"+
-    "<td class='day'>Day "+(i+1)+"</td><td>"+esc(d.map(label).join(", "))+"</td>"+
+    return "<tr data-day='"+(i+1)+"'><td class='box'><input type='checkbox' data-day='"+
+    (i+1)+"'"+checkedAttr(i+1)+" aria-label='Day "+(i+1)+" done'></td>"+
+    "<td class='day'>Day "+(i+1)+"</td><td>"+esc(readings[i])+"</td>"+
     "<td class='mins'>about "+Math.max(1,Math.round(w/PACE))+" min</td></tr>"}).join("");
+  updateMemory();
 }
 var PRESETS={
  "whole-bible":{title:"Whole Bible",books:Object.keys(BOOKS)},
@@ -233,13 +384,17 @@ function buildPreset(key){var us=presetUnits(key),plan=distribute(us,365);
     "December 31, 2027 — about "+avg+" minutes a day ("+Math.min.apply(null,mins)+
     "–"+Math.max.apply(null,mins)+" min, quiet pace of "+PACE+
     " words a minute). Tick each day off as you read.";
+  var readings=plan.map(function(d){return d.map(label).join(", ");});
+  beginPlan("preset",PRESETS[key].title,readings,"2027-01-01",plan);
   $("planTable").innerHTML="<tr><th scope='col'><span aria-hidden='true'>Done</span></th>"+
     "<th scope='col'>Date</th><th scope='col'>Reading</th><th scope='col'>Time</th></tr>"+
     plan.map(function(d,i){
-    return "<tr><td class='box'><input type='checkbox' aria-label='"+fmtDate(i)+
+    return "<tr data-day='"+(i+1)+"'><td class='box'><input type='checkbox' data-day='"+
+    (i+1)+"'"+checkedAttr(i+1)+" aria-label='"+fmtDate(i)+
     " done'></td><td class='day'>"+fmtDate(i)+"<small>Day "+(i+1)+"</small></td><td>"+
-    esc(d.map(label).join(", "))+"</td><td class='mins'>about "+mins[i]+
+    esc(readings[i])+"</td><td class='mins'>about "+mins[i]+
     " min</td></tr>"}).join("");
+  updateMemory();
   try{history.replaceState(null,"","?start=january-1&plan="+key+"#january-1");}catch(e){}
 }
 function press(group,btn){group.querySelectorAll(".chip").forEach(function(x){
@@ -255,6 +410,290 @@ $("modeChips").addEventListener("click",function(e){var b=e.target.closest("[dat
 $("choice").addEventListener("change",build);
 $("build").addEventListener("click",build);
 $("print").addEventListener("click",function(){window.print()});
+$("planTable").addEventListener("change",function(e){
+  var box=e.target.closest("input[type=checkbox][data-day]");
+  if(!box||!currentPlan)return;
+  var day=parseInt(box.getAttribute("data-day"),10);
+  var ticked=currentPlan.progress.ticked;
+  if(box.checked){if(ticked.indexOf(day)<0)ticked.push(day);
+    if(!currentPlan.startISO&&!currentPlan.progress.started)
+      currentPlan.progress.started=
+        addDaysISO(isoLocal(new Date()),-(day-1));}
+  else currentPlan.progress.ticked=ticked.filter(function(d){return d!==day;});
+  currentPlan.progress.ticked.sort(function(a,b){return a-b;});
+  saveProgress();clearArmed=false;
+  $("clearProgress").textContent="Clear ticks for this plan";
+  updateMemory();});
+$("todayBtn").addEventListener("click",function(){
+  if(!currentPlan)return;
+  if(!currentPlan.startISO&&!currentPlan.progress.started){
+    currentPlan.progress.started=isoLocal(new Date());
+    saveProgress();updateMemory();}
+  jumpToDay(parseInt(this.getAttribute("data-day"),10)||1);});
+$("catchUpBtn").addEventListener("click",function(){
+  jumpToDay(parseInt(this.getAttribute("data-day"),10)||1);});
+$("clearProgress").addEventListener("click",function(){
+  if(!currentPlan)return;
+  if(!clearArmed){clearArmed=true;
+    this.textContent="Tap again to clear this plan's ticks";return;}
+  currentPlan.progress={ticked:[],started:null};
+  try{localStorage.removeItem(storageKey(currentPlan.id));}catch(e){}
+  document.querySelectorAll("#planTable input[type=checkbox]").forEach(
+    function(b){b.checked=false;});
+  clearArmed=false;this.textContent="Clear ticks for this plan";
+  updateMemory();
+  $("progressStatus").textContent=
+    "Cleared — this plan starts fresh. "+$("progressStatus").textContent;});
+
+/* Listening to today's reading: hear today's chapters aloud in the
+   visitor's own device voice -- a natural / neural / premium English
+   voice where offered, rate 0.92, pitch 0.95, the same calm choice as
+   Verse Finder and Psalms. The chapter text is the World English
+   Bible file already on the site for Verse Finder
+   (assets/bible-web.txt, about 4.4 MB, about 1.3 MB gzipped); it is
+   fetched lazily, only when Listen is first tapped, and kept in
+   memory for the visit -- this page ships no second copy and stays
+   light. Long chapters are spoken in chunks of whole verses (a long
+   verse split at its own pauses), one chunk at a time, so no single
+   utterance is long enough for a browser to cut off. Same rules as
+   reading_plan.py (listening_day / parse_chapter_text / chunk_verses).
+   Nothing is uploaded or recorded. */
+var LISTEN_RATE=0.92,LISTEN_PITCH=0.95,LISTEN_MAX=200;
+var bibleTextP=null;
+var listen={state:"idle",gen:0,chunks:[],index:0,day:null,label:"",timer:null};
+function listeningDay(st){
+  if(st.state==="active")return st.todayDay;
+  if(st.state==="past-end")return st.nextOpen||st.totalDays;
+  return 1;}
+function currentStatus(){
+  var startISO=currentPlan.startISO||currentPlan.progress.started;
+  return progressStatus(currentPlan.total,currentPlan.progress.ticked,
+    startISO,isoLocal(new Date()));}
+function voiceScore(voice){
+  var name=String((voice&&voice.name)||"").toLowerCase();
+  var lang=String((voice&&voice.lang)||"").toLowerCase().replace("_","-");
+  if(lang.indexOf("en")!==0)return -Infinity;
+  var score=0;
+  if(/natural|neural|premium|enhanced/.test(name))score+=100;
+  if(name.indexOf("google")!==-1)score+=lang==="en-us"?80:50;
+  if(name.indexOf("microsoft")!==-1&&/aria|jenny|guy/.test(name))score+=70;
+  if(/samantha|alex/.test(name))score+=60;
+  score+=lang==="en-us"?40:20;
+  if(voice.localService)score+=2;
+  return score;}
+function pickVoice(voices){
+  var best=null,bestScore=-Infinity;
+  (voices||[]).forEach(function(v){
+    var s=voiceScore(v);
+    if(s>bestScore){bestScore=s;best=v;}});
+  return best;}
+function splitLong(text,maxChars){
+  var pieces=[],rest=String(text||"").trim();
+  while(rest.length>maxChars){
+    var windowText=rest.slice(0,maxChars+1),cut=-1;
+    [". ","! ","? ","; ",": ",", "].some(function(mark){
+      var at=windowText.lastIndexOf(mark);
+      if(at>maxChars*0.4){cut=at+1;return true;}
+      return false;});
+    if(cut<0)cut=windowText.lastIndexOf(" ");
+    if(cut<=0)cut=maxChars;
+    pieces.push(rest.slice(0,cut).trim());
+    rest=rest.slice(cut).trim();}
+  if(rest)pieces.push(rest);
+  return pieces;}
+function chunkVerses(title,verses,maxChars){
+  var limit=maxChars||LISTEN_MAX,chunks=[],current="";
+  function push(text){
+    splitLong(text,limit).forEach(function(piece){
+      if(current&&(current+" "+piece).length>limit){
+        chunks.push(current);current=piece;}
+      else current=current?current+" "+piece:piece;});}
+  if(title)push(String(title).trim().replace(/[.\s]+$/,"")+".");
+  (verses||[]).forEach(function(v){
+    var text=String(v||"").trim();
+    if(text)push(text);});
+  if(current)chunks.push(current);
+  return chunks;}
+function parseChapterText(text,units){
+  var wanted={},order=[];
+  units.forEach(function(u){
+    var total=BOOKS[u.book][u.chapter-1][0];
+    var end=Math.min(u.end,total);
+    order.push({label:label(u),book:u.book,chapter:u.chapter,
+      start:u.start,end:end});
+    if(!wanted[u.book+"|"+u.chapter])wanted[u.book+"|"+u.chapter]={};});
+  String(text||"").split("\n").forEach(function(line){
+    var tab=line.indexOf("\t");
+    if(tab<0)return;
+    var verseText=line.slice(tab+1).trim();
+    if(!verseText)return;
+    var ref=line.slice(0,tab);
+    var colon=ref.lastIndexOf(":");
+    if(colon<0)return;
+    var bookChapter=ref.slice(0,colon);
+    var space=bookChapter.lastIndexOf(" ");
+    if(space<0)return;
+    var key=bookChapter.slice(0,space)+"|"+bookChapter.slice(space+1);
+    if(wanted[key])wanted[key][parseInt(ref.slice(colon+1),10)]=verseText;});
+  return order.map(function(o){
+    var verses=[],row=wanted[o.book+"|"+o.chapter]||{};
+    for(var n=o.start;n<=o.end;n++)if(row[n])verses.push(row[n]);
+    return {label:o.label,verses:verses};});}
+function fetchBibleText(){
+  if(bibleTextP)return bibleTextP;
+  var urls=["assets/bible-web.txt","/assets/bible-web.txt",
+    "https://faithandreflection.com/assets/bible-web.txt"];
+  function attempt(i){
+    if(i>=urls.length)throw new Error("bible text unavailable");
+    return fetch(urls[i]).then(function(r){
+      if(!r.ok)throw new Error("http "+r.status);
+      return r.text();}).then(function(text){
+      if(text.length<100000||text.indexOf("Genesis 1:1\t")!==0)
+        throw new Error("unexpected bible text");
+      return text;}).catch(function(){return attempt(i+1);});}
+  bibleTextP=attempt(0).catch(function(e){bibleTextP=null;throw e;});
+  return bibleTextP;}
+function listenSupported(){
+  return !!(window.speechSynthesis&&window.SpeechSynthesisUtterance);}
+function paintListen(st){
+  var btn=$("listenBtn");if(!btn)return;
+  var pauseBtn=$("listenPause"),stopBtn=$("listenStop");
+  if(!listenSupported()){
+    btn.disabled=true;
+    btn.textContent="Listen is not available in this browser";
+    pauseBtn.hidden=true;stopBtn.hidden=true;
+    return;}
+  var busy=listen.state==="speaking"||listen.state==="paused"||
+    listen.state==="loading";
+  btn.disabled=listen.state==="loading";
+  if(listen.state==="loading")
+    btn.textContent="Loading today's chapters…";
+  else if(busy)
+    btn.textContent=(listen.state==="paused"?"Paused — ":"Reading ")+
+      listen.label+" aloud";
+  else if(currentPlan){
+    st=st||currentStatus();
+    var day=listeningDay(st);
+    var what=currentPlan.readings[day-1]||"";
+    btn.textContent=(st.state==="active"?"▶ Hear today's reading aloud":
+      st.state==="past-end"?"▶ Hear Day "+day+" aloud":
+      "▶ Hear Day 1 aloud")+(what?" — "+what:"");}
+  pauseBtn.hidden=!(listen.state==="speaking"||listen.state==="paused");
+  pauseBtn.textContent=listen.state==="paused"?"Resume":"Pause";
+  stopBtn.hidden=!busy;}
+function listenSay(text){var el=$("listenStatus");if(el)el.textContent=text;}
+function stopListen(reason){
+  listen.gen++;
+  if(listen.timer){clearInterval(listen.timer);listen.timer=null;}
+  var was=listen.state!=="idle";
+  listen.state="idle";listen.chunks=[];listen.index=0;
+  if(window.speechSynthesis){
+    try{
+      if(speechSynthesis.speaking||speechSynthesis.pending||
+         speechSynthesis.paused)speechSynthesis.cancel();
+    }catch(e){}}
+  if(was&&reason==="stopped")listenSay("Listening stopped.");
+  paintListen();}
+function speakChunks(chunks,day,dayLabel){
+  var gen=++listen.gen;
+  listen.chunks=chunks;listen.index=0;listen.day=day;
+  listen.label="Day "+day+" ("+dayLabel+")";listen.state="speaking";
+  var voice=null;
+  try{voice=pickVoice(speechSynthesis.getVoices());}catch(e){}
+  function speakNext(){
+    if(gen!==listen.gen||listen.state==="idle")return;
+    if(listen.index>=chunks.length){
+      listen.state="idle";
+      if(listen.timer){clearInterval(listen.timer);listen.timer=null;}
+      listenSay("Day "+day+" finished. Tick it off above when you are ready.");
+      paintListen();return;}
+    var utter=new SpeechSynthesisUtterance(chunks[listen.index++]);
+    if(voice){utter.voice=voice;
+      try{utter.lang=voice.lang||"en-US";}catch(e){}}
+    else{try{utter.lang="en-US";}catch(e){}}
+    utter.rate=LISTEN_RATE;utter.pitch=LISTEN_PITCH;
+    utter.onend=function(){
+      if(gen===listen.gen&&listen.state!=="idle")speakNext();};
+    utter.onerror=function(event){
+      if(event&&(event.error==="interrupted"||event.error==="canceled"))
+        return;
+      if(gen!==listen.gen)return;
+      stopListen("error");
+      listenSay("Sorry — listening stopped in this browser. "+
+        "Today's chapters are written in the plan below.");};
+    listenSay("Reading "+listen.label+" aloud — part "+
+      listen.index+" of "+chunks.length+".");
+    paintListen();
+    try{speechSynthesis.resume();}catch(e){}
+    try{speechSynthesis.speak(utter);}
+    catch(e){stopListen("error");
+      listenSay("Sorry — listening could not start in this browser.");}}
+  speakNext();
+  /* Some phones stall a long reading; a gentle resume keeps it going,
+     but never while the visitor has paused it. */
+  listen.timer=setInterval(function(){
+    if(listen.state!=="speaking")return;
+    try{if(speechSynthesis.speaking)speechSynthesis.resume();}catch(e){}
+  },4000);
+  paintListen();}
+function startListen(){
+  if(!currentPlan||listen.state==="loading")return;
+  if(listen.state==="paused"){togglePause();return;}
+  if(listen.state==="speaking")return;
+  if(!listenSupported()){
+    listenSay("Listen is not available in this browser; "+
+      "today's chapters are written in the plan below.");
+    paintListen();return;}
+  var st=currentStatus(),day=listeningDay(st);
+  var unitsForDay=(currentPlan.days||[])[day-1]||[];
+  var dayLabel=currentPlan.readings[day-1]||("Day "+day);
+  if(!unitsForDay.length){
+    listenSay("There is nothing to read for Day "+day+" yet.");return;}
+  var gen=++listen.gen;
+  listen.state="loading";listen.day=day;
+  listen.label="Day "+day+" ("+dayLabel+")";
+  listenSay("Loading the World English Bible text for Day "+day+"…");
+  paintListen();
+  fetchBibleText().then(function(text){
+    if(gen!==listen.gen)return;
+    var chapters=parseChapterText(text,unitsForDay);
+    var chunks=[];
+    chapters.forEach(function(ch){
+      chunks=chunks.concat(chunkVerses(ch.label,ch.verses));});
+    if(!chunks.length){
+      listen.state="idle";paintListen();
+      listenSay("Sorry — today's chapter text could not be found. "+
+        "The reading is written in the plan below.");
+      return;}
+    speakChunks(chunks,day,dayLabel);
+  }).catch(function(){
+    if(gen!==listen.gen)return;
+    listen.state="idle";paintListen();
+    listenSay("Sorry — today's chapters could not be loaded. "+
+      "Check your connection and tap Listen again, or read "+
+      dayLabel+" in the plan below.");});}
+function togglePause(){
+  if(listen.state==="speaking"){
+    try{speechSynthesis.pause();}catch(e){}
+    listen.state="paused";
+    listenSay("Paused — "+listen.label+". Tap Resume when you are ready.");
+  }else if(listen.state==="paused"){
+    listen.state="speaking";
+    try{speechSynthesis.resume();}catch(e){}
+    listenSay("Reading "+listen.label+" aloud.");
+  }
+  paintListen();}
+$("listenBtn").addEventListener("click",startListen);
+$("listenPause").addEventListener("click",togglePause);
+$("listenStop").addEventListener("click",function(){stopListen("stopped");});
+if(window.addEventListener){
+  window.addEventListener("pagehide",function(){stopListen("left");});
+  window.addEventListener("beforeunload",function(){stopListen("left");});}
+if(window.speechSynthesis){
+  try{speechSynthesis.getVoices();}catch(e){}
+  if(typeof speechSynthesis.addEventListener==="function"){
+    try{speechSynthesis.addEventListener("voiceschanged",function(){
+      try{speechSynthesis.getVoices();}catch(e){}});}catch(e){}}}
 var q=new URLSearchParams(location.search);
 if(q.get("theme")&&THEMES[q.get("theme")]){kind="Theme";
   press($("kindChips"),$("kindChips").querySelector("[data-kind=Theme]"));
@@ -291,10 +730,21 @@ if(q.get("start")==="january-1"){
 }else build();
 window.__readingPlanBooks=Object.keys(BOOKS).length;
 window.__readingPlanThemes=Object.keys(THEMES).length;
+window.__readingPlanListen={listeningDay:listeningDay,
+  parseChapterText:parseChapterText,chunkVerses:chunkVerses,
+  splitLong:splitLong,voiceScore:voiceScore,pickVoice:pickVoice,
+  start:startListen,stop:stopListen,togglePause:togglePause,
+  state:function(){return listen.state;},
+  rate:LISTEN_RATE,pitch:LISTEN_PITCH};
+window.__readingPlanMemory={identityFor:identityFor,
+  progressStatus:progressStatus,loadProgress:loadProgress,
+  storageKey:storageKey,isoLocal:isoLocal,addDaysISO:addDaysISO,
+  diffDays:diffDays};
 })();
 </script>
 <script src="assets/side-tabs.js" defer></script>
 <script src="assets/verse-finder-panel.js" defer></script>
 <script src="assets/prayer-finder-panel.js" defer></script>
 <script src="assets/flair.js" defer></script>
+<script src="assets/offline.js" defer></script>
 </body></html>
