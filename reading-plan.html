@@ -2,19 +2,19 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<title>Bible Reading Plan Builder — Book or Theme, Days or Minutes | Faith and Reflection</title>
-<meta name="description" content="Build a quiet Bible reading plan at Faith and Reflection: choose any of the 66 books or a theme like Comfort and Hope, then the days or minutes a day you have. Balanced daily readings you can tick off or print."/>
+<title>Bible Reading Plan Builder — January 1 Start, Book or Theme | Faith and Reflection</title>
+<meta name="description" content="Build a quiet Bible reading plan at Faith and Reflection: start January 1, 2027 with the whole Bible (about 17 minutes a day) or the New Testament (about 4 minutes a day), or choose any of the 66 books or a theme, by days or minutes a day. Balanced daily readings you can tick off or print."/>
 <meta name="author" content="Adam Rose"/><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
 <link rel="canonical" href="https://faithandreflection.com/reading-plan.html"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Faith and Reflection"/><meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="Bible Reading Plan Builder — Book or Theme, Days or Minutes"/>
-<meta property="og:description" content="Choose a book of the Bible or a theme, then how many days — or how many minutes a day — you have. A balanced plan you can tick off or print."/>
+<meta property="og:title" content="Bible Reading Plan Builder — January 1 Start, Book or Theme"/>
+<meta property="og:description" content="Start January 1, 2027: whole Bible about 17 minutes a day, or New Testament about 4 minutes a day. Or choose any book or theme, by days or minutes a day."/>
 <meta property="og:url" content="https://faithandreflection.com/reading-plan.html"/>
 <meta property="og:image" content="https://faithandreflection.com/assets/hero.webp"/><meta property="og:image:alt" content="Golden sunrise over rolling green hills with a stone path leading toward the light"/>
-<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Bible Reading Plan Builder — Book or Theme, Days or Minutes"/>
-<meta name="twitter:description" content="A quiet Bible reading plan built around the time you have — any book, or a theme, ticked off day by day."/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Bible Reading Plan Builder — January 1 Start, Book or Theme"/>
+<meta name="twitter:description" content="A January 1, 2027 start: whole Bible or New Testament, paced by minutes a day — or any book or theme, ticked off day by day."/>
 <meta name="twitter:image" content="https://faithandreflection.com/assets/hero.webp"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://faithandreflection.com/reading-plan.html","url":"https://faithandreflection.com/reading-plan.html","name":"Bible Reading Plan Builder — Book or Theme, Days or Minutes","description":"Build a Bible reading plan from any of the 66 books or seven themes — Comfort and Hope, Peace and Rest, Faith and Trust, Learning to Pray, The Life of Jesus, Wisdom for Every Day, New to the Bible — by number of days or minutes a day, balanced by chapter length and ready to print.","isPartOf":{"@type":"WebSite","name":"Faith and Reflection","url":"https://faithandreflection.com/"},"author":{"@type":"Person","name":"Adam Rose"},"inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://faithandreflection.com/"},{"@type":"ListItem","position":2,"name":"Bible Reading Plan Builder","item":"https://faithandreflection.com/reading-plan.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://faithandreflection.com/reading-plan.html","url":"https://faithandreflection.com/reading-plan.html","name":"Bible Reading Plan Builder — January 1 Start, Book or Theme","description":"Start January 1, 2027 with the whole Bible (about 17 minutes a day) or the New Testament (about 4 minutes a day), or build a Bible reading plan from any of the 66 books or seven themes — Comfort and Hope, Peace and Rest, Faith and Trust, Learning to Pray, The Life of Jesus, Wisdom for Every Day, New to the Bible — by number of days or minutes a day, balanced by chapter length and ready to print.","isPartOf":{"@type":"WebSite","name":"Faith and Reflection","url":"https://faithandreflection.com/"},"author":{"@type":"Person","name":"Adam Rose"},"inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://faithandreflection.com/"},{"@type":"ListItem","position":2,"name":"Bible Reading Plan Builder","item":"https://faithandreflection.com/reading-plan.html"}]}]}</script>
 <style>
 :root{--cream:#fcfaf6;--ink:#3b2d1e;--brown:#5a4632;--gold:#b8862b;--tan:#f0e4cf;--card:#fffdf8;--line:#e3d5bd}
 @media(prefers-color-scheme:dark){:root{--cream:#17130c;--ink:#f2e8d5;--brown:#d8c3a0;--card:#211a10;--tan:#332817;--line:#4a3a24}}
@@ -40,14 +40,58 @@ td.day{white-space:nowrap;font-weight:700;color:var(--brown)}td.mins{white-space
 details{margin:14px 0;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--tan)}
 summary{cursor:pointer;font-size:18px;min-height:44px}
 nav{text-align:center}nav a{margin:0 10px;color:var(--brown)}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+@media(max-width:600px){.preset-grid{grid-template-columns:1fr}}
+.preset{background:var(--tan);border:1px solid var(--line);border-radius:14px;padding:20px}
+.preset h3{margin:.1em 0 .4em;font-size:22px;color:var(--brown)}
+.preset .mins{font-size:20px;font-weight:700}
+.preset button{width:100%;margin-top:10px}
+.preset button[aria-pressed="true"]{outline:3px solid var(--brown);outline-offset:2px}
+.share-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+#shareStatus{color:var(--brown);font-size:16px}
+td.day small{display:block;font-weight:400;font-size:14px}
 [hidden]{display:none!important}
-@media print{header,footer,nav,.controls,.no-print{display:none}body{background:#fff;color:#000}.card{box-shadow:none;border:0;padding:0}}
+@media print{header,footer,nav,.controls,.preset-card,.no-print{display:none}body{background:#fff;color:#000}.card{box-shadow:none;border:0;padding:0}}
 </style><link rel="stylesheet" href="assets/flair.css">
 </head><body>
 <header><a href="/">Faith and Reflection</a><p>Rest in God’s love</p></header>
 <main>
 <h1>Bible Reading Plan Builder</h1>
 <p class="lede">Choose a book of the Bible — any of the 66 — or a theme, then how many days you want, or how many minutes a day you have. Your plan balances each day so no day is much heavier than another. Tick days off, or print it and keep it in your Bible.</p>
+<section class="card preset-card" id="january-1" aria-label="January 1, 2027 reading plan start">
+<h2>Start on January 1, 2027</h2>
+<p>A fresh year, a quiet beginning. Choose the whole Bible or the New Testament,
+both paced by minutes a day and dated from January 1, 2027. Your plan appears
+below with tick-off boxes, ready to print.</p>
+<div class="preset-grid">
+<div class="preset">
+<h3>Whole Bible</h3>
+<p class="mins">About 17 minutes a day</p>
+<p>1,189 chapters over 365 days, January 1 to December 31, 2027.
+Most days run 11–23 minutes at a quiet pace of
+120 words a minute. Day 1 reads Genesis 1, Genesis 2, Genesis 3;
+the last day reads Revelation 19, Revelation 20, Revelation 21, Revelation 22.</p>
+<button type="button" data-preset="whole-bible" aria-pressed="false">Start the Whole Bible on January 1</button>
+</div>
+<div class="preset">
+<h3>New Testament</h3>
+<p class="mins">About 4 minutes a day</p>
+<p>260 chapters over 365 days, January 1 to December 31, 2027.
+Most days run 2–7 minutes at a quiet pace of
+120 words a minute. Day 1 reads Matthew 1;
+the last day reads Revelation 22.</p>
+<button type="button" data-preset="new-testament" aria-pressed="false">Start the New Testament on January 1</button>
+</div>
+</div>
+<div class="share-row">
+<button type="button" id="sharePreset">Share this January 1 start</button>
+<a href="?start=january-1#january-1">Link to this January 1 start</a>
+<span id="shareStatus" role="status" aria-live="polite"></span>
+</div>
+<noscript><p>Both January 1, 2027 options are described above with their minutes
+a day; building the full dated plan needs JavaScript. A sample plan is written
+out below.</p></noscript>
+</section>
 <section class="card controls" aria-label="Build your reading plan">
 <fieldset><legend>Read a</legend><div class="chips" id="kindChips">
 <button class="chip" type="button" data-kind="Book" aria-pressed="true">Book of the Bible</button>
@@ -145,7 +189,10 @@ function distribute(list,days){list=ensure(list,days);
 function fillChoices(keep){var names=kind==="Book"?Object.keys(BOOKS):Object.keys(THEMES);
   $("choice").innerHTML=names.map(function(n){return "<option>"+esc(n)+"</option>"}).join("");
   $("choice").value=(keep&&names.indexOf(keep)>-1)?keep:(kind==="Book"?"John":names[0]);}
-function build(){var us=units();
+function build(){currentPreset=null;
+  document.querySelectorAll("[data-preset]").forEach(function(b){
+    b.setAttribute("aria-pressed","false");});
+  var us=units();
   var n=parseInt($("amount").value,10)||1;
   n=Math.max(1,Math.min(mode==="days"?365:180,n));$("amount").value=n;
   var total=us.reduce(function(s,u){return s+u.words},0);
@@ -162,6 +209,38 @@ function build(){var us=units();
     return "<tr><td class='box'><input type='checkbox' aria-label='Day "+(i+1)+" done'></td>"+
     "<td class='day'>Day "+(i+1)+"</td><td>"+esc(d.map(label).join(", "))+"</td>"+
     "<td class='mins'>about "+Math.max(1,Math.round(w/PACE))+" min</td></tr>"}).join("");
+}
+var PRESETS={
+ "whole-bible":{title:"Whole Bible",books:Object.keys(BOOKS)},
+ "new-testament":{title:"New Testament",books:Object.keys(BOOKS).slice(39)}};
+var currentPreset=null;
+function presetUnits(key){var out=[];
+  PRESETS[key].books.forEach(function(b){BOOKS[b].forEach(function(c,i){
+    out.push({book:b,chapter:i+1,start:1,end:c[0],words:c[1]});});});
+  return out;}
+function fmtDate(i){return new Date(2027,0,i+1).toLocaleDateString("en-US",
+  {month:"short",day:"numeric",year:"numeric"});}
+function buildPreset(key){var us=presetUnits(key),plan=distribute(us,365);
+  var total=us.reduce(function(s,u){return s+u.words},0);
+  var mins=plan.map(function(d){var w=d.reduce(function(s,u){return s+u.words},0);
+    return Math.max(1,Math.round(w/PACE));});
+  var avg=Math.round(total/365/PACE);
+  currentPreset=key;
+  document.querySelectorAll("[data-preset]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-preset")===key?"true":"false");});
+  $("planTitle").textContent=PRESETS[key].title+" — January 1, 2027 start";
+  $("planMeta").textContent=us.length.toLocaleString()+" chapters, January 1 to "+
+    "December 31, 2027 — about "+avg+" minutes a day ("+Math.min.apply(null,mins)+
+    "–"+Math.max.apply(null,mins)+" min, quiet pace of "+PACE+
+    " words a minute). Tick each day off as you read.";
+  $("planTable").innerHTML="<tr><th scope='col'><span aria-hidden='true'>Done</span></th>"+
+    "<th scope='col'>Date</th><th scope='col'>Reading</th><th scope='col'>Time</th></tr>"+
+    plan.map(function(d,i){
+    return "<tr><td class='box'><input type='checkbox' aria-label='"+fmtDate(i)+
+    " done'></td><td class='day'>"+fmtDate(i)+"<small>Day "+(i+1)+"</small></td><td>"+
+    esc(d.map(label).join(", "))+"</td><td class='mins'>about "+mins[i]+
+    " min</td></tr>"}).join("");
+  try{history.replaceState(null,"","?start=january-1&plan="+key+"#january-1");}catch(e){}
 }
 function press(group,btn){group.querySelectorAll(".chip").forEach(function(x){
   x.setAttribute("aria-pressed",x===btn?"true":"false")});}
@@ -185,11 +264,37 @@ if(q.get("minutes")){mode="minutes";
   press($("modeChips"),$("modeChips").querySelector("[data-mode=minutes]"));
   $("amountLabel").textContent="Minutes a day";$("amount").value=q.get("minutes");}
 else if(q.get("days"))$("amount").value=q.get("days");
-build();
+document.querySelectorAll("[data-preset]").forEach(function(b){
+  b.addEventListener("click",function(){buildPreset(b.getAttribute("data-preset"));
+    $("planTitle").scrollIntoView({behavior:"smooth",block:"start"});});});
+$("sharePreset").addEventListener("click",function(){
+  var url="https://faithandreflection.com/reading-plan.html?start=january-1"+
+    (currentPreset?"&plan="+currentPreset:"")+"#january-1";
+  var text=currentPreset
+    ?"Start the "+PRESETS[currentPreset].title+" on January 1, 2027 — a quiet "+
+     "reading plan from Faith and Reflection."
+    :"Start reading on January 1, 2027 — whole Bible (about 17 minutes a day) "+
+     "or New Testament (about 4 minutes a day), from Faith and Reflection.";
+  function done(msg){$("shareStatus").textContent=msg;}
+  if(navigator.share){navigator.share({title:"January 1 Bible Reading Plan — Faith and Reflection",
+      text:text,url:url}).then(function(){done("Shared. Thank you.")},
+      function(){done("");});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text+" "+url).then(
+      function(){done("Link copied — paste it anywhere to share.")},
+      function(){done(url);});}
+  else done(url);
+});
+if(q.get("start")==="january-1"){
+  buildPreset(PRESETS[q.get("plan")]?q.get("plan"):"whole-bible");
+  var sec=$("january-1");if(sec)sec.scrollIntoView();
+}else build();
 window.__readingPlanBooks=Object.keys(BOOKS).length;
 window.__readingPlanThemes=Object.keys(THEMES).length;
 })();
 </script>
+<script src="assets/side-tabs.js" defer></script>
+<script src="assets/verse-finder-panel.js" defer></script>
 <script src="assets/prayer-finder-panel.js" defer></script>
 <script src="assets/flair.js" defer></script>
 </body></html>

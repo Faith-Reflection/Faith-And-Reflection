@@ -245,9 +245,11 @@ function injectStyle(doc) {
   styleInjected = true;
   var style = doc.createElement("style");
   style.textContent =
-    ".vf-img-box{margin-top:12px;padding:14px;border:1px solid var(--line,#e3d5bd);" +
+    ".vf-img-box{box-sizing:border-box;max-width:100%;margin-top:12px;padding:14px;" +
+    "border:1px solid var(--line,#e3d5bd);" +
     "border-radius:12px;background:var(--tan,#f0e4cf);color:var(--ink,#3b2d1e)}" +
-    ".vf-img-box img{display:block;width:100%;height:auto;border-radius:8px;" +
+    ".vf-img-box img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;" +
+    "border-radius:8px;" +
     "border:1px solid var(--line,#e3d5bd);background:#fcfaf6}" +
     ".vf-img-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}" +
     ".vf-img-btn{min-height:44px;border-radius:999px;border:1px solid var(--line,#e3d5bd);" +
@@ -273,6 +275,10 @@ function toggle(box, button, verse) {
     return Promise.resolve("closed");
   }
   injectStyle(doc);
+  /* The preview styles key off this class; add it here so a caller
+     that forgets it cannot show the full-size PNG overflowing a
+     phone screen (Daily Verse Card, Dec 28, 2026). */
+  if (box.classList) box.classList.add("vf-img-box");
   box.hidden = false;
   box.setAttribute("data-ref", verse.ref);
   button.setAttribute("aria-expanded", "true");
