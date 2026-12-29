@@ -1259,9 +1259,9 @@ function dayIndex(){ var start=new Date(now.getFullYear(),0,0); return Math.floo
 var votdIdx=(dayIndex()-1)%dailyVerses.length;
 function showVotd(i){ var v=dailyVerses[i]; document.getElementById('votdText').textContent='“'+v.text+'”'; var r=document.getElementById('votdRef'); r.textContent=v.ref; r.setAttribute('data-tip',v.text); r.setAttribute('data-tipref',v.ref); }
 showVotd(votdIdx);
-// Today's podcast episode — thirty-five quiet episodes in a daily rotation
+// Today's podcast episode — forty quiet episodes in a daily rotation
 // anchored to Dec 16, 2026, which plays episode 1; it counts up one each
-// day through all thirty-five, then starts back at 1. The count runs
+// day through all forty, then starts back at 1. The count runs
 // continuously across the year boundary rather than resetting on Jan 1.
 (function(){
   var episodes=[
@@ -1299,7 +1299,12 @@ showVotd(votdIdx);
     {title:'He Who Watches Over You',ref:'Psalm 121',duration:'4 minutes 57 seconds',desc:'My help comes from the Lord, who made heaven and earth — He who keeps you will neither slumber nor sleep.',src:'assets/podcast-he-who-watches-over-you.mp3'},
     {title:'He Rejoices Over You',ref:'Zephaniah 3:17',duration:'5 minutes 19 seconds',desc:'The Lord your God is in your midst, mighty to save — He rejoices over you with gladness and quiets you by His love.',src:'assets/podcast-he-rejoices-over-you.mp3'},
     {title:'The Fruit of the Spirit',ref:'Galatians 5:22\u201323',duration:'5 minutes 26 seconds',desc:'Love, joy, peace, patience, kindness — the Holy Spirit quietly growing the character of Christ in us.',src:'assets/podcast-the-fruit-of-the-spirit.mp3'},
-    {title:'I Will Never Leave You',ref:'Hebrews 13:5\u20136',duration:'5 minutes 17 seconds',desc:'I will never leave you nor forsake you — so we can confidently say, the Lord is my helper; I will not fear.',src:'assets/podcast-i-will-never-leave-you.mp3'}
+    {title:'I Will Never Leave You',ref:'Hebrews 13:5\u20136',duration:'5 minutes 17 seconds',desc:'I will never leave you nor forsake you — so we can confidently say, the Lord is my helper; I will not fear.',src:'assets/podcast-i-will-never-leave-you.mp3'},
+    {title:'The Lord Will Fight for You',ref:'Exodus 14:14',duration:'5 minutes 5 seconds',desc:'The Lord will fight for you; you need only to be still — comfort for anyone who feels cornered and outmatched.',src:'assets/podcast-the-lord-will-fight-for-you.mp3'},
+    {title:'Built on the Rock',ref:'Matthew 7:24\u201327',duration:'4 minutes 47 seconds',desc:'Everyone who hears Jesus\u2019 words and puts them into practice builds on the rock — a house that stands when the storm comes.',src:'assets/podcast-built-on-the-rock.mp3'},
+    {title:'Joy Comes in the Morning',ref:'Psalm 30:5',duration:'4 minutes 29 seconds',desc:'Weeping may stay for the night, but rejoicing comes in the morning — hope for grieving hearts in a long night.',src:'assets/podcast-joy-comes-in-the-morning.mp3'},
+    {title:'The Father Who Runs',ref:'Luke 15:20\u201324',duration:'4 minutes 29 seconds',desc:'While he was still a long way off, his father saw him and ran — coming home to the God who runs to meet us.',src:'assets/podcast-the-father-who-runs.mp3'},
+    {title:'God Works for Good',ref:'Romans 8:28',duration:'4 minutes 35 seconds',desc:'In all things God works for the good of those who love Him — peace in the middle of the story, even before we can see the good.',src:'assets/podcast-god-works-for-good.mp3'}
   ];
   var anchor=new Date(2026,11,16);
   var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());

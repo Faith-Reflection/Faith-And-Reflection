@@ -23,7 +23,7 @@
    so visitors move cleanly to the new copy. */
 'use strict';
 
-var VERSION = 'fr-2026-12-28-2';
+var VERSION = 'fr-2026-12-29-1';
 var PAGE_CACHE = 'fr-pages-' + VERSION;
 var ASSET_CACHE = 'fr-assets-' + VERSION;
 var KEEP = [PAGE_CACHE, ASSET_CACHE];
