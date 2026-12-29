@@ -31,7 +31,30 @@
     'outline:2px solid #c5a253;outline-offset:2px}',
     '.fr-comfort-toggle .fr-comfort-aa{font-size:17px;font-weight:800;letter-spacing:.01em}',
     '.fr-comfort-toggle[aria-pressed="true"]{background:#7a5c14;color:#fff;border-color:#c5a253}',
-    '@media print{.fr-comfort-toggle{display:none}}',
+    /* Jump-to-bottom (Adam, Dec 28, 2026): pages are long, so a clear
+       down-arrow pill sits bottom-right above the back-to-top button,
+       shown whenever there is still a good way to scroll. */
+    '.fr-to-bottom{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));',
+    'bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));',
+    'z-index:66;display:inline-flex;align-items:center;gap:7px;min-height:44px;',
+    'padding:9px 15px;border-radius:999px;border:1px solid #c4ab72;',
+    'background:#3b2f1e;color:#f7eecb;font-family:inherit;font-size:14px;',
+    'font-weight:700;line-height:1;cursor:pointer;',
+    'box-shadow:0 8px 24px rgba(60,45,10,.28)}',
+    '.fr-to-bottom[hidden]{display:none}',
+    '.fr-to-bottom:hover,.fr-to-bottom:focus-visible{background:#7a5c14;color:#fff;',
+    'outline:2px solid #c5a253;outline-offset:2px}',
+    '@media print{.fr-comfort-toggle,.fr-to-bottom{display:none}}',
+    /* Keep page text clear of the floating bottom buttons (Adam,
+       Dec 28, 2026): reserve room below the footer so the last lines
+       can always scroll up past the pills. */
+    'body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}',
+    /* Mistake-report line above every footer (Adam, Dec 28, 2026). */
+    '.fr-mistake{max-width:760px;margin:28px auto 0;padding:14px 20px;text-align:center;',
+    'font-size:14.5px;line-height:1.6;color:var(--ink2,#5c5344)}',
+    '.fr-mistake a{color:#7a5c14;font-weight:700}',
+    '@media (prefers-color-scheme: dark){.fr-mistake a{color:#e8c87a}}',
+    '@media print{.fr-mistake{display:none}}',
     /* Comfort mode itself. `zoom` scales the whole layout like a
        slightly narrower window, so px-sized text, buttons and the side
        tabs all grow together and reflow instead of overlapping.
@@ -76,6 +99,61 @@
       } catch (e) { /* choice still applies for this page */ }
     });
     document.body.appendChild(btn);
+
+    if (!document.getElementById('frToBottom')) {
+      var down = document.createElement('button');
+      down.type = 'button';
+      down.id = 'frToBottom';
+      down.className = 'fr-to-bottom';
+      down.setAttribute('aria-label', 'Go to the bottom of this page');
+      down.innerHTML = '<span aria-hidden="true">↓</span><span aria-hidden="true">Bottom</span>';
+      down.hidden = true;
+      var reduced = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      down.addEventListener('click', function () {
+        var doc = document.documentElement;
+        window.scrollTo({
+          top: Math.max(doc.scrollHeight, document.body.scrollHeight),
+          behavior: reduced ? 'auto' : 'smooth'
+        });
+      });
+      document.body.appendChild(down);
+      var ticking = false;
+      function updateDown() {
+        ticking = false;
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        /* Show while more than a screenful remains below. */
+        down.hidden = !(max > window.innerHeight && window.scrollY < max - window.innerHeight);
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(updateDown); }
+      }, { passive: true });
+      window.addEventListener('resize', updateDown);
+      updateDown();
+    }
+
+    /* "Spot a mistake?" line above the footer on every page, so a
+       visitor who finds an error can tell Adam in one tap. The email
+       opens pre-addressed with the page named in the subject. */
+    if (!document.querySelector('.fr-mistake')) {
+      var footer = document.querySelector('footer');
+      if (footer && footer.parentNode) {
+        var note = document.createElement('p');
+        note.className = 'fr-mistake';
+        var subject = encodeURIComponent(
+          'A possible mistake on Faith and Reflection — ' +
+          (document.title || location.pathname));
+        var body = encodeURIComponent(
+          'Hi Adam,\n\nI think I spotted a mistake on this page: ' +
+          location.href + '\n\nWhat I noticed:\n');
+        note.innerHTML = 'We try to get every word right, but we are not perfect. ' +
+          'Spot a mistake — a verse, a date, a broken link? ' +
+          '<a href="mailto:contact@faithandreflection.com?subject=' + subject +
+          '&body=' + body + '">Please tell us</a> and we will fix it. Thank you.';
+        footer.parentNode.insertBefore(note, footer);
+      }
+    }
   }
 
   if (document.readyState === 'loading') {

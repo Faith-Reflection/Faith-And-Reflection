@@ -36,6 +36,8 @@ style.textContent=
 '.vf-ref{margin-top:8px;font-weight:700;color:#7a5c14;font-size:14.5px}'+
 '.vf-more{margin-top:16px;font-size:13.5px}'+
 '.vf-more a{color:#7a5c14;font-weight:700}'+
+'.vf-full{display:block;margin-top:14px;padding:12px 16px;border-radius:999px;border:2px solid #7a5c14;background:var(--tan,#f0e4cf);color:#3b2f1e;font-size:15px;font-weight:700;text-align:center;text-decoration:none}'+
+'.vf-full:hover,.vf-full:focus-visible{background:#7a5c14;color:#fff;outline:2px solid var(--gold2,#b8862b);outline-offset:2px}'+
 '.vf-crisis{margin-top:16px;padding:14px 16px;border:1px solid #b8862b;border-left:4px solid #b8862b;border-radius:12px;background:#fdf6e3;color:#3b2d1e;font-size:14px;line-height:1.55}'+
 '.vf-crisis p{margin:0 0 8px;font-weight:400;color:#3b2d1e}'+
 '.vf-crisis ul{margin:0 0 8px;padding-left:18px}'+
@@ -80,6 +82,7 @@ panel.innerHTML=
 '<div class="cross" aria-hidden="true">✝</div>'+
 '<h2 id="verseFinderPanelTitle">Verse Finder</h2>'+
 '<p>Tell it how you feel, in your own words, and find a verse for today — searching the whole Bible.</p>'+
+'<a class="vf-full" href="verse-finder.html">Open the full Verse Finder →</a>'+
 '<form class="vf-form" id="verseFinderForm">'+
 '<label for="verseFinderFeeling">How are you feeling?</label>'+
 '<input id="verseFinderFeeling" type="text" placeholder="quiet and hopeful tonight…" autocomplete="off">'+

@@ -40,31 +40,22 @@ function wrapText(measure, text, maxWidth) {
   return lines;
 }
 
-/* Largest size (down to minSize) whose wrapped lines fit the box.
-   If even minSize overflows — a very long verse — the lines are
-   trimmed to the box and the last one ends with an ellipsis, so
-   the picture never spills past its border. */
+/* Largest size whose wrapped lines fit the box. The verse is
+   NEVER trimmed (Adam, Dec 28, 2026: "Can't have that") — for a
+   very long verse the type simply keeps shrinking, with tighter
+   leading, until every word fits. */
 function fitVerse(measureAt, text, maxWidth, maxHeight, startSize, minSize) {
   var size, lines, lineHeight;
-  for (size = startSize; size >= minSize; size -= 2) {
-    lineHeight = Math.round(size * 1.42);
+  for (size = startSize; size >= 10; size -= (size > minSize ? 2 : 1)) {
+    lineHeight = Math.round(size * (size > minSize ? 1.42 : 1.28));
     lines = wrapText(function (t) { return measureAt(t, size); }, text, maxWidth);
     if (lines.length * lineHeight <= maxHeight)
       return {fontSize: size, lineHeight: lineHeight, lines: lines, truncated: false};
   }
-  size = minSize;
-  lineHeight = Math.round(size * 1.42);
+  size = 10;
+  lineHeight = Math.round(size * 1.28);
   lines = wrapText(function (t) { return measureAt(t, size); }, text, maxWidth);
-  var maxLines = Math.max(1, Math.floor(maxHeight / lineHeight));
-  var truncated = lines.length > maxLines;
-  if (truncated) {
-    lines = lines.slice(0, maxLines);
-    var last = lines[maxLines - 1];
-    while (last && measureAt(last + "…", size) > maxWidth)
-      last = last.replace(/\s*\S+$/, "");
-    lines[maxLines - 1] = last + "…";
-  }
-  return {fontSize: size, lineHeight: lineHeight, lines: lines, truncated: truncated};
+  return {fontSize: size, lineHeight: lineHeight, lines: lines, truncated: false};
 }
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -309,7 +300,7 @@ function toggle(box, button, verse) {
       img.src = objectUrl;
       box._made = made;
       status.textContent = made.info.truncated
-        ? "Image ready — this long verse was trimmed to fit."
+        ? "Image ready."
         : "Image ready.";
       return made;
     }).catch(function () {

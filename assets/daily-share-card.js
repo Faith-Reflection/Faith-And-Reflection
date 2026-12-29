@@ -41,30 +41,21 @@ function wrapText(measure, text, maxWidth) {
   return lines;
 }
 
-/* Largest size (down to minSize) whose wrapped lines fit the box;
-   a still-too-long text is trimmed with an ellipsis so the card
-   never spills past its border. */
+/* Largest size whose wrapped lines fit the box. Text is NEVER
+   trimmed (Adam, Dec 28, 2026) — the type keeps shrinking, with
+   tighter leading, until every word fits. */
 function fitText(measureAt, text, maxWidth, maxHeight, startSize, minSize) {
   var size, lines, lineHeight;
-  for (size = startSize; size >= minSize; size -= 2) {
-    lineHeight = Math.round(size * 1.32);
+  for (size = startSize; size >= 10; size -= (size > minSize ? 2 : 1)) {
+    lineHeight = Math.round(size * (size > minSize ? 1.32 : 1.24));
     lines = wrapText(function (t) { return measureAt(t, size); }, text, maxWidth);
     if (lines.length * lineHeight <= maxHeight)
       return {fontSize: size, lineHeight: lineHeight, lines: lines, truncated: false};
   }
-  size = minSize;
-  lineHeight = Math.round(size * 1.32);
+  size = 10;
+  lineHeight = Math.round(size * 1.24);
   lines = wrapText(function (t) { return measureAt(t, size); }, text, maxWidth);
-  var maxLines = Math.max(1, Math.floor(maxHeight / lineHeight));
-  var truncated = lines.length > maxLines;
-  if (truncated) {
-    lines = lines.slice(0, maxLines);
-    var last = lines[maxLines - 1];
-    while (last && measureAt(last + "…", size) > maxWidth)
-      last = last.replace(/\s*\S+$/, "");
-    lines[maxLines - 1] = last + "…";
-  }
-  return {fontSize: size, lineHeight: lineHeight, lines: lines, truncated: truncated};
+  return {fontSize: size, lineHeight: lineHeight, lines: lines, truncated: false};
 }
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -376,7 +367,7 @@ function toggle(box, button, entry) {
       img.src = objectUrl;
       box._made = made;
       status.textContent = made.info.truncated
-        ? "Card ready — the verse was trimmed a little to fit."
+        ? "Card ready."
         : "Card ready.";
       return made;
     }).catch(function () {

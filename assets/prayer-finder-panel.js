@@ -55,6 +55,8 @@ style.textContent=
 '.prf-crisis ul,.prf-panel .pf-crisis ul{margin:0 0 8px;padding-left:20px}'+
 '.prf-crisis li,.prf-panel .pf-crisis li{margin:5px 0}'+
 '.prf-crisis a,.prf-panel .pf-crisis a{color:#7a5c14;font-weight:700}'+
+'.prf-full{display:block;width:100%;margin-top:14px;padding:12px 16px;border-radius:999px;border:2px solid #7a5c14;background:var(--tan,#f0e4cf);color:#3b2f1e;font-family:inherit;font-size:15px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box}'+
+'.prf-full:hover,.prf-full:focus-visible{background:#7a5c14;color:#fff;outline:2px solid #b8862b;outline-offset:2px}'+
 '.prf-more{margin:22px 0 0;font-size:15px}'+
 '.prf-more a,.prf-more button{color:#7a5c14;font-weight:700;background:none;border:0;padding:0;font-family:inherit;font-size:15px;cursor:pointer;text-decoration:underline;min-height:44px}'+
 /* Short screens: tall vertical tab pairs cannot fit a landscape
@@ -87,6 +89,9 @@ panel.innerHTML=
 '<div class="prf-cross" aria-hidden="true">✝</div>'+
 '<h2 id="prayerFinderPanelTitle">Prayer Finder</h2>'+
 '<p class="prf-lede">Tell it how you feel, in your own words, and find a prayer for today — from the 25 prayers on the Prayers page.</p>'+
+(onPrayersPage
+  ?'<button type="button" class="prf-full prf-see-all">See all 25 prayers on this page →</button>'
+  :'<a class="prf-full" href="prayers.html">See all 25 prayers →</a>')+
 '<form class="prf-form" id="prayerFinderPanelForm">'+
 '<label for="prayerFinderPanelFeeling">How are you feeling?</label>'+
 '<input id="prayerFinderPanelFeeling" type="text" placeholder="anxious, lonely, can\'t sleep…" autocomplete="off" aria-describedby="prayerFinderPanelHint">'+
@@ -103,7 +108,7 @@ panel.innerHTML=
 '<button class="prf-chip" type="button" data-prf-chip="forgive">Need to forgive</button></div>'+
 '<div class="prf-result" id="prayerFinderPanelResult" aria-live="polite"></div>'+
 (onPrayersPage
-  ?'<p class="prf-more"><button type="button" id="prayerFinderSeeAll">See all 25 prayers on this page →</button></p>'
+  ?'<p class="prf-more"><button type="button" class="prf-see-all">See all 25 prayers on this page →</button></p>'
   :'<p class="prf-more"><a href="prayers.html">See all 25 prayers on the Prayers page →</a></p>');
 document.body.appendChild(tab);document.body.appendChild(backdrop);document.body.appendChild(panel);
 
@@ -224,12 +229,11 @@ panel.addEventListener('keydown',function(e){
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 });
-var seeAll=panel.querySelector('#prayerFinderSeeAll');
-if(seeAll)seeAll.addEventListener('click',function(){
+panel.querySelectorAll('.prf-see-all').forEach(function(seeAll){seeAll.addEventListener('click',function(){
   closePanel();
   var section=document.querySelector('.prayer-finder');
   if(section)section.scrollIntoView({behavior:'smooth',block:'start'});
-});
+});});
 
 /* --- search: shared 25-prayer data, lazy-loaded on first open --- */
 var prayerLoading=null;
