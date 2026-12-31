@@ -371,10 +371,14 @@ function crisisHelp(q){
     ?window.VerseFinderEngine.crisisHelpHTML('vf-crisis'):'';
 }
 function find(){
-  var q=input.value.trim();if(!q)return;
+  var q=input.value.trim();
+  var btn=panel.querySelector('.vf-find');
+  if(!q){result.innerHTML='<p>Tell it how you feel first — a word or two is plenty, like “tired” or “quiet and hopeful” — then tap Find a verse.</p>';input.focus();result.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
   if(voice&&voice.isListening())voice.stop();
   if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
+  btn.disabled=true;btn.textContent='Searching…';
   result.innerHTML=crisisHelp(q)+'<p>Searching the whole Bible…</p>';
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
   ensureEngine().then(function(){
     return window.VerseFinderEngine.search(q,1);
   }).then(function(top){
@@ -390,6 +394,9 @@ function find(){
     ensureFavorites().then(renderFavorites).catch(function(){});
   }).catch(function(){
     result.innerHTML=crisisHelp(q)+'<p>Sorry — the Verse Finder could not load just now. Please check your connection and try again.</p>';
+  }).finally(function(){
+    btn.disabled=false;btn.textContent='Find a verse';
+    result.scrollIntoView({behavior:'smooth',block:'start'});
   });
 }
 favoritesBox.addEventListener('click',function(e){

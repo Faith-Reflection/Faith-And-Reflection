@@ -157,10 +157,14 @@ function showFavorite(fav){
  result.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function find(){
- var q=input.value.trim();if(!q)return;
+ var q=input.value.trim();
+ var btn=document.getElementById('find');
+ if(!q){result.innerHTML='<p>Tell it how you feel first — a word or two is plenty, like “tired” or “quiet and hopeful” — then tap Find a verse.</p>';input.focus();result.scrollIntoView({behavior:'smooth',block:'nearest'});return}
  if(voice&&voice.isListening())voice.stop();
  if(window.VerseFinderEngine)window.VerseFinderEngine.stopReading();
+ btn.disabled=true;btn.textContent='Searching…';
  result.innerHTML=crisisHelp(q)+'<p>Searching the whole Bible…</p>';
+ result.scrollIntoView({behavior:'smooth',block:'nearest'});
  ensureEngine().then(function(){return window.VerseFinderEngine.search(q,3);}).then(function(top){
   if(!top.length){current=null;result.innerHTML=crisisHelp(q)+'<p>No close match yet — try words like anxious, tired, grateful, hopeful, or quiet.</p>';return}
   current=top[0];currentFeeling=q;
@@ -170,6 +174,9 @@ function find(){
   '<p class="pts">Searched 31,098 verses — the whole Bible (World English Bible), with 331 hand-taught feeling verses.</p>';
  }).catch(function(){
   result.innerHTML=crisisHelp(q)+'<p>Sorry — the Verse Finder could not load just now. Please check your connection and try again.</p>';
+ }).finally(function(){
+  btn.disabled=false;btn.textContent='Find a verse';
+  result.scrollIntoView({behavior:'smooth',block:'start'});
  });
 }
 /* Read around this verse: surrounding passage, filled on first open

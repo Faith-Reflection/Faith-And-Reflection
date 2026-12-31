@@ -283,9 +283,13 @@ function cardHTML(r,label){
     '<div class="prf-body">'+esc(r.prayer.body)+'</div>'+open+'</article>';
 }
 function find(){
-  var q=input.value.trim();if(!q)return;
+  var q=input.value.trim();
+  var btn=panel.querySelector('.prf-find');
+  if(!q){result.innerHTML='<p class="prf-none">Tell it what you need prayer for first — a word or two is plenty, like “anxious” or “grieving” — then tap Find a prayer.</p>';input.focus();result.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
   var crisis=crisisIntent(q)?crisisHelpHTML():'';
+  btn.disabled=true;btn.textContent='Finding…';
   result.innerHTML=crisis+'<p class="prf-none">Finding a prayer for you…</p>';
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
   ensurePrayerFinder().then(function(api){
     var top=api.findPrayers(q).slice(0,2);
     if(!top.length){
@@ -297,6 +301,9 @@ function find(){
       (top.length>1?cardHTML(top[1],'You might also pray'):'');
   }).catch(function(){
     result.innerHTML=crisis+'<p class="prf-none">Sorry — the Prayer Finder could not load just now. Please check your connection and try again, or read the prayers on the <a href="prayers.html">Prayers page</a>.</p>';
+  }).finally(function(){
+    btn.disabled=false;btn.textContent='Find a prayer';
+    result.scrollIntoView({behavior:'smooth',block:'start'});
   });
 }
 result.addEventListener('click',function(e){
