@@ -1259,10 +1259,12 @@ function dayIndex(){ var start=new Date(now.getFullYear(),0,0); return Math.floo
 var votdIdx=(dayIndex()-1)%dailyVerses.length;
 function showVotd(i){ var v=dailyVerses[i]; document.getElementById('votdText').textContent='“'+v.text+'”'; var r=document.getElementById('votdRef'); r.textContent=v.ref; r.setAttribute('data-tip',v.text); r.setAttribute('data-tipref',v.ref); }
 showVotd(votdIdx);
-// Today's podcast episode — forty quiet episodes in a daily rotation
-// anchored to Dec 16, 2026, which plays episode 1; it counts up one each
-// day through all forty, then starts back at 1. The count runs
-// continuously across the year boundary rather than resetting on Jan 1.
+// Today's podcast episode — forty quiet episodes in a weekday rotation
+// (Adam, Dec 30, 2026): a new episode Monday through Friday, and
+// Friday's episode stays up Saturday and Sunday until Monday. Anchored
+// so Wed Dec 30, 2026 plays episode 15, continuing where the old daily
+// rotation left off; it counts up one each weekday through all forty,
+// then starts back at 1, continuously across the year boundary.
 (function(){
   var episodes=[
     {title:'The Shepherd Who Stays Close',ref:'Psalm 23',duration:'4 minutes 58 seconds',desc:'A quiet Psalm 23 devotion about the Shepherd who leads us beside quiet waters and stays close through every valley.',src:'assets/podcast-the-shepherd-who-stays-close.mp3'},
@@ -1306,10 +1308,23 @@ showVotd(votdIdx);
     {title:'The Father Who Runs',ref:'Luke 15:20\u201324',duration:'4 minutes 29 seconds',desc:'While he was still a long way off, his father saw him and ran — coming home to the God who runs to meet us.',src:'assets/podcast-the-father-who-runs.mp3'},
     {title:'God Works for Good',ref:'Romans 8:28',duration:'4 minutes 35 seconds',desc:'In all things God works for the good of those who love Him — peace in the middle of the story, even before we can see the good.',src:'assets/podcast-god-works-for-good.mp3'}
   ];
-  var anchor=new Date(2026,11,16);
+  var anchor=new Date(2026,11,30); // Wed Dec 30, 2026 = episode 15
+  var anchorIndex=14;
   var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var daysSince=Math.round((today-anchor)/86400000);
-  var i=((daysSince%episodes.length)+episodes.length)%episodes.length;
+  // Weekend holds Friday's episode: step Sat/Sun back to Friday.
+  var dow=today.getDay();
+  if(dow===6) today.setDate(today.getDate()-1);
+  else if(dow===0) today.setDate(today.getDate()-2);
+  // Count weekday steps between the anchor and today (either direction).
+  var steps=0;
+  var dir=today>=anchor?1:-1;
+  var cursor=new Date(anchor);
+  while(cursor.getTime()!==today.getTime()){
+    cursor.setDate(cursor.getDate()+dir);
+    var cd=cursor.getDay();
+    if(cd!==0&&cd!==6) steps+=dir;
+  }
+  var i=((anchorIndex+steps)%episodes.length+episodes.length)%episodes.length;
   // Christmas pin: every year, Christmas Day (Dec 25) plays episode 21,
   // "Prince of Peace" (Isaiah 9:6), whatever the rotation would have given.
   // The episode is looked up by title, and every other day is unchanged.

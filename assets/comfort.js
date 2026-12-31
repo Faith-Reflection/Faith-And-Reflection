@@ -34,8 +34,10 @@
     /* Jump-to-bottom (Adam, Dec 28, 2026): pages are long, so a clear
        down-arrow pill sits bottom-right above the back-to-top button,
        shown whenever there is still a good way to scroll. */
-    '.fr-to-bottom{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));',
-    'bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));',
+    /* Beside the back-to-top arrow on the same bottom line (Adam,
+       Dec 28, 2026) — not above it, where it crowded a side tab. */
+    '.fr-to-bottom{position:fixed;right:calc(76px + env(safe-area-inset-right,0px));',
+    'bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));',
     'z-index:66;display:inline-flex;align-items:center;gap:7px;min-height:44px;',
     'padding:9px 15px;border-radius:999px;border:1px solid #c4ab72;',
     'background:#3b2f1e;color:#f7eecb;font-family:inherit;font-size:14px;',
@@ -44,6 +46,7 @@
     '.fr-to-bottom[hidden]{display:none}',
     '.fr-to-bottom:hover,.fr-to-bottom:focus-visible{background:#7a5c14;color:#fff;',
     'outline:2px solid #c5a253;outline-offset:2px}',
+    '@media(max-width:640px){.fr-to-bottom{right:calc(64px + env(safe-area-inset-right,0px));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}',
     '@media print{.fr-comfort-toggle,.fr-to-bottom{display:none}}',
     /* Keep page text clear of the floating bottom buttons (Adam,
        Dec 28, 2026): reserve room below the footer so the last lines
