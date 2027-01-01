@@ -1246,3 +1246,8 @@ section.alt.rap{background:var(--bg)}
 @media print{
   #home .hero h1 em{background:none;-webkit-text-fill-color:currentColor;color:inherit;filter:none}
 }
+
+/* Time's Running Out tab (Jan 1, 2027): deep red so it stands apart
+   from the quiet tabs. Batched locally; not live until Adam says push. */
+.nav a.nav-urgent{background:#7a1616;color:#fff7ea;box-shadow:0 2px 10px rgba(122,22,22,.35)}
+.nav a.nav-urgent:hover{background:#5c0f0f;color:#fff}
